@@ -91,3 +91,10 @@ Essa separação em pacotes (`model`, `app`, `util`, `exception`) é uma conven�
 ## Público-alvo
 
 Estudantes de tecnologia e iniciantes em Java que queiram aprender POO de forma aplicada, além de quem deseja revisar os fundamentos com uma progressão organizada.
+
+## Licença
+
+- **Conteúdo** (textos, exercícios e materiais didáticos): [CC BY-NC-SA 4.0](LICENSE-CONTEUDO.md). Uso e adaptação livres com crédito, sem fins comerciais, e compartilhando sob a mesma licença.
+- **Código** (exemplos e scripts): [MIT](LICENSE).
+
+Autor: [Mateus Redivo](https://github.com/Mateus-Redivo).
