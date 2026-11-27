@@ -1,6 +1,6 @@
 # Programação Orientada a Objetos com TypeScript
 
-> **Branch `ts`: versão em TypeScript (em construção).** Esta é a trilha de POO reescrita para Node.js + TypeScript. Os módulos **00 a 03** já estão prontos; os demais ainda contêm o material original em Java e serão convertidos aos poucos, na ordem. A trilha em Java continua na branch `main`.
+> **Branch `ts`: versão em TypeScript (em construção).** Esta é a trilha de POO reescrita para Node.js + TypeScript. Os módulos **00 a 04** já estão prontos; os demais ainda contêm o material original em Java e serão convertidos aos poucos, na ordem. A trilha em Java continua na branch `main`.
 
 Bem-vindo! Este repositório é a trilha oficial da disciplina de POO. Ele foi organizado como uma **sequência de módulos**: cada módulo é uma aula autocontida, com teoria, exemplo comentado, exercícios e um checklist para você saber se está pronto para avançar.
 
@@ -44,7 +44,7 @@ flowchart TD
 | [01](modulo-01-tipos/) | Tipos | `string`, `number`, `boolean`, listas, `interface`, união literal, `types/` e `import type` | Pronto |
 | [02](modulo-02-por-que-poo/) | Por que POO? | O problema que a orientação a objetos resolve, comparando o procedural bem escrito com a classe | Pronto |
 | [03](modulo-03-classes-e-objetos/) | Classes e objetos | Classe, objeto, atributo, método, construtor, `this` | Pronto |
-| [04](modulo-04-construtores-e-sobrecarga/) | Construtores e sobrecarga | Mais de um jeito de criar objetos e a regra da sobrecarga | Em conversão (Java) |
+| [04](modulo-04-construtores-e-sobrecarga/) | Construtores e sobrecarga | Valores padrão, assinaturas de sobrecarga e métodos estáticos de fábrica | Pronto |
 | [05](modulo-05-encapsulamento/) | Encapsulamento | `private`, acesso controlado, `toString()` | Em conversão (Java) |
 | [06](modulo-06-validacao-e-integridade/) | Validação e integridade | Recusar valores inválidos, construtor que valida | Em conversão (Java) |
 | [07](modulo-07-static-e-classes-utilitarias/) | static e classes utilitárias | Membros `static`, constantes, classes utilitárias | Em conversão (Java) |

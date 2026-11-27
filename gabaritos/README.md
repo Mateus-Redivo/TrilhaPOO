@@ -36,7 +36,8 @@ Exercícios de leitura/análise (sem código para escrever do zero) têm gabarit
 | [01 — Tipos](../modulo-01-tipos/) | [ex01-ficha-de-produto](modulo-01/ex01-ficha-de-produto/) · [ex02-pedido-de-lanchonete](modulo-01/ex02-pedido-de-lanchonete/) · [ex03-lendo-o-tsc](modulo-01/ex03-lendo-o-tsc/) (RESPOSTAS.md) |
 | [02 — Por que POO](../modulo-02-por-que-poo/) | [ex01-prevendo-o-no](modulo-02/ex01-prevendo-o-no/) (RESPOSTAS.md + programa) · [ex02-identificando-abstracao](modulo-02/ex02-identificando-abstracao/) · [ex03-os-4-pilares](modulo-02/ex03-os-4-pilares/) (RESPOSTAS.md) |
 | [03 — Classes e objetos](../modulo-03-classes-e-objetos/) | [ex01-lampada](modulo-03/ex01-lampada/) · [ex02-estacionamento](modulo-03/ex02-estacionamento/) · [ex03-semaforo](modulo-03/ex03-semaforo/) |
-| 04 a 18 | Em conversão: as pastas `modulo-04` a `modulo-17` ainda têm os gabaritos originais em Java e serão convertidas junto com seus módulos. O módulo 18 (projeto integrador) não tem gabarito, de propósito. |
+| [04 — Construtores e sobrecarga](../modulo-04-construtores-e-sobrecarga/) | [ex01-retangulo](modulo-04/ex01-retangulo/) · [ex02-pedido-de-pizza](modulo-04/ex02-pedido-de-pizza/) · [ex03-desconto](modulo-04/ex03-desconto/) |
+| 05 a 18 | Em conversão: as pastas `modulo-05` a `modulo-17` ainda têm os gabaritos originais em Java e serão convertidas junto com seus módulos. O módulo 18 (projeto integrador) não tem gabarito, de propósito. |
 
 Todo módulo de conteúdo tem exatamente 3 exercícios, em ordem crescente de dificuldade (fixação → aplicação → desafio). O módulo 18 não tem exercícios próprios: ele é, inteiro, o exercício final.
 

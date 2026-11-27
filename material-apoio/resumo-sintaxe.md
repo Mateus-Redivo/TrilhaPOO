@@ -2,7 +2,7 @@
 
 Consulta rápida da sintaxe usada nos módulos, na ordem em que aparece. Para os conceitos, veja o [GLOSSARIO](../GLOSSARIO.md); aqui é só o "como se escreve".
 
-> Esta cola cobre os módulos **00 a 03**, já convertidos. As seções dos demais módulos entram aqui conforme cada módulo for convertido.
+> Esta cola cobre os módulos **00 a 04**, já convertidos. As seções dos demais módulos entram aqui conforme cada módulo for convertido.
 
 ## Verificar e executar (módulo 00)
 
@@ -133,7 +133,34 @@ ana.fazerAniversario();                      // chamar metodo
 
 Sem o atalho `constructor(private nome: string)`: o `tsconfig.json` da trilha o proíbe (`erasableSyntaxOnly`).
 
-## Quando o `tsc` reclama (módulos 00 a 03)
+## Mais de um jeito de criar objetos (módulo 04)
+
+Só existe **um** `constructor` com corpo por classe. Três ferramentas no lugar da sobrecarga do Java:
+
+```ts
+// 1. Parametro com valor padrao (o mais simples)
+constructor(nome: string, idade: number, altura: number = 1.70) { /* ... */ }
+constructor(largura: number = 1, altura: number = largura) { /* ... */ }  // padrao pode usar parametro anterior
+constructor(nome: string, altura?: number) { this.altura = altura ?? 1.70; }  // opcional sem padrao
+
+// 2. Assinaturas de sobrecarga + UMA implementacao
+constructor(minutos: number);                       // assinatura (sem corpo, termina em ;)
+constructor(horas: number, minutos: number);        // assinatura
+constructor(horasOuMinutos: number, minutos?: number) {   // implementacao (invisivel para quem chama)
+    /* ... */
+}
+
+// 3. Metodo estatico de fabrica (nome conta o que e criado)
+private constructor(tipo: TipoDesconto, valor: number) { /* ... */ }   // so a classe usa
+static fixo(valor: number): Desconto {
+    return new Desconto("fixo", valor);
+}
+const d = Desconto.fixo(15);        // chamado pela CLASSE, nao por um objeto
+```
+
+Regras: parâmetro opcional vai sempre no fim; não existe `this(...)` para encadear construtores; `10` e `10.0` são o mesmo `number`, então não dá para sobrecarregar por `int` x `double`.
+
+## Quando o `tsc` reclama (módulos 00 a 04)
 
 | Código | Mensagem (resumo) | Causa comum |
 | --- | --- | --- |
@@ -150,7 +177,14 @@ Sem o atalho `constructor(private nome: string)`: o `tsconfig.json` da trilha o 
 | `TS1484` | X is a type and must be imported using a type-only import | Faltou `import type` |
 | `TS1294` | This syntax is not allowed when erasableSyntaxOnly is enabled | Usou `enum`, `namespace` ou atalho de construtor |
 | `TS2835` | Relative import paths need explicit file extensions | Faltou o `.ts` no `import` (ignore a sugestão de `.js`) |
+| `TS2392` | Multiple constructor implementations are not allowed | Dois `constructor` com corpo na mesma classe |
+| `TS1016` | A required parameter cannot follow an optional parameter | Parâmetro obrigatório depois de um opcional |
+| `TS2394` | This overload signature is not compatible with its implementation signature | Implementação incompatível com uma assinatura de sobrecarga |
+| `TS2390` | Constructor implementation is missing | Assinaturas de sobrecarga sem a implementação |
+| `TS2576` | Property X does not exist on type Y. Did you mean to access the static member | Chamou método `static` pelo objeto em vez da classe |
+| `TS2673` | Constructor of class X is private | `new` fora da classe com `private constructor` |
+| `TS2349` | This expression is not callable | Tentou `this(...)`, que não existe em TypeScript |
 
 ## Seções dos próximos módulos
 
-Construtores e sobrecarga, encapsulamento, validação, `static`, coleções, entrada de dados, igualdade, herança, polimorfismo, abstração, interfaces e exceções serão adicionados conforme os módulos 04 a 15 forem convertidos.
+Encapsulamento, validação, `static`, coleções, entrada de dados, igualdade, herança, polimorfismo, abstração, interfaces e exceções serão adicionados conforme os módulos 05 a 15 forem convertidos.

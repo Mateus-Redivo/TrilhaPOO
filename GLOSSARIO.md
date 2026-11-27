@@ -106,7 +106,15 @@ A classe filha fornece uma nova implementação para um método herdado, mantend
 
 ## Sobrecarga (Overload)
 
-Vários jeitos de chamar a mesma função ou método com parâmetros diferentes. Em TypeScript não existem dois métodos com o mesmo nome na classe: usa-se uma única implementação, com parâmetros opcionais ou assinaturas de sobrecarga. Não confundir com sobrescrita. Visto no módulo 04, revisado no módulo 12.
+Vários jeitos de chamar a mesma função ou método com parâmetros diferentes. Em TypeScript não existem dois corpos com o mesmo nome na classe: escrevem-se **assinaturas de sobrecarga** (sem corpo) seguidas de **uma única implementação**. Só o `tsc` confere as assinaturas; na execução existe uma implementação só. Não confundir com sobrescrita. Visto no módulo 04, revisado no módulo 12.
+
+## Parâmetro com valor padrão
+
+Parâmetro que ganha um valor quando quem chama o omite: `altura: number = 1.70`. É a forma mais simples de oferecer mais de um jeito de criar um objeto ou chamar um método. Visto no módulo 04.
+
+## Método estático de fábrica
+
+Método `static` que monta e devolve um objeto da própria classe, com nome que explica o que está sendo criado (`Pessoa.anonima()`, `Desconto.fixo(15)`). Pertence à classe, não a um objeto. Costuma ser combinado com um `private constructor`. Visto no módulo 04, o `static` é aprofundado no módulo 07.
 
 ## Classe abstrata
 
@@ -154,7 +162,7 @@ Leitura do que o usuário digita no terminal, feita com o módulo `node:readline
 
 ## static
 
-Marca atributos e métodos que pertencem à **classe**, não a cada objeto. Uma chamada como `Validacoes.validarIdade(20)` não precisa criar objeto. Visto no módulo 07. Cuidado: programa só com `static` é programa procedural disfarçado (o módulo 02 explica).
+Marca atributos e métodos que pertencem à **classe**, não a cada objeto. Uma chamada como `Validacoes.validarIdade(20)` não precisa criar objeto. Aparece primeiro no módulo 04, nos métodos estáticos de fábrica, e é aprofundado no módulo 07. Cuidado: programa só com `static` é programa procedural disfarçado (o módulo 02 explica).
 
 ## toString()
 
