@@ -2,77 +2,65 @@
 
 | Nível | Tempo estimado | Conceitos |
 | --- | --- | --- |
-| 2 de 3 | 30 min | leitura de mensagem de erro do `javac`, depuração |
+| 2 de 3 | 30 min | leitura de mensagem de erro do `tsc`, depuração |
 
 ## Objetivo
 
-Ler cinco mensagens de erro de compilação e consertar os programas que as produziram. É a habilidade mais útil da primeira semana, e a que ninguém ensina de propósito.
+Ler cinco mensagens de erro apontadas pelo `tsc` e consertar os programas que as produziram. É a habilidade mais útil da primeira semana, e a que ninguém ensina de propósito.
 
 ## Como fazer
 
-Para cada programa abaixo:
+Trabalhe em **um programa por vez**, dentro de `minhas-solucoes/modulo-00/`. O `tsc` verifica o projeto inteiro, então os erros de um programa aparecem misturados com os do outro se você deixar vários quebrados ao mesmo tempo. Para cada programa abaixo:
 
 1. **Antes de rodar**, leia o código e escreva o que você acha que vai acontecer.
-2. Copie para um arquivo com o nome indicado e compile com `javac`.
-3. Anote: **qual linha** o `javac` apontou e **qual foi a mensagem** (a primeira linha do erro).
-4. Conserte e compile de novo, até funcionar.
+2. Copie para um arquivo com o nome indicado e rode `npx tsc --noEmit` na raiz do repositório.
+3. Anote: **qual linha** (e coluna) o `tsc` apontou e **qual foi a mensagem** (o código `TSxxxx` e o texto).
+4. Rode também `node minhas-solucoes/modulo-00/ProgramaX.ts` e anote o que aconteceu.
+5. Conserte e verifique de novo, até o `tsc` ficar em silêncio.
 
 Entregue um arquivo `decifrando_erros.md` (ou o formato que o professor pedir) com as cinco respostas, e os cinco programas corrigidos.
 
+> O `tsc` mostra a posição assim: `ProgramaA.ts(2,1)` significa **linha 2, coluna 1**.
+
 ---
 
-## Programa A (`ProgramaA.java`)
+## Programa A (`ProgramaA.ts`)
 
-```java
-public class ProgramaA {
-    public static void main(String[] args) {
-        System.out.println("Bem-vindo ao sistema")
-        System.out.println("Digite seus dados");
-    }
-}
+```ts
+console.log("Bem-vindo ao sistema"
+console.log("Digite seus dados");
 ```
 
-## Programa B (`ProgramaB.java`)
+## Programa B (`ProgramaB.ts`)
 
-```java
-public class ProgramaB {
-    public static void main(String[] args) {
-        String nome = "Marcos";
-        Systm.out.println("Ola, " + nome);
-    }
-}
+```ts
+const nome: string = "Marcos";
+consol.log("Ola, " + nome);
 ```
 
-## Programa C (`ProgramaC.java`)
+## Programa C (`ProgramaC.ts`)
 
-```java
-public class ProgramaC {
-    public static void main(String[] args) {
-        System.out.println("Calculando o total da compra);
-        System.out.println("Total: 150");
-    }
-}
+```ts
+console.log("Calculando o total da compra);
+console.log("Total: 150");
 ```
 
-## Programa D (`ProgramaD.java`)
+## Programa D (`ProgramaD.ts`)
 
-```java
-public class ProgramaD {
-    public static void main(String[] args) {
-        System.out.println("Linha 1");
-        System.out.println("Linha 2");
-        System.out.println("Linha 3");
-    }
+```ts
+function exibirLinhas(): void {
+    console.log("Linha 1");
+    console.log("Linha 2");
+    console.log("Linha 3");
+
+exibirLinhas();
 ```
 
-## Programa E (`Programae.java`, salvo com esse nome de arquivo mesmo)
+## Programa E (`ProgramaE.ts`)
 
-```java
-public class ProgramaE {
-    public static void main(String[] args) {
-        System.out.println("Ola!");
-    }
-}
+```ts
+const idade: number = "vinte e cinco";
+console.log("Idade: " + idade);
 ```
 
 ---
@@ -81,27 +69,27 @@ public class ProgramaE {
 
 | Pergunta | O que você deve anotar |
 | --- | --- |
-| Que linha o `javac` apontou? | o número depois de `.java:` na mensagem |
-| Qual a mensagem de erro? | a primeira linha, resumida com suas palavras |
+| Que linha o `tsc` apontou? | os números dentro dos parênteses, logo depois de `.ts` |
+| Qual a mensagem de erro? | o código `TSxxxx` e a primeira mensagem, resumida com suas palavras |
+| O que o `node` fez? | executou tudo, executou até quebrar, ou nem começou? |
 | Como consertar? | a linha corrigida |
 
-## A pergunta que amarra o exercício
+## As perguntas que amarram o exercício
 
-Em um desses cinco programas, a linha que o `javac` aponta **não é** a linha onde você realmente cometeu o erro: o compilador só percebe que algo está errado bem depois, ao chegar no fim do arquivo sem encontrar o que esperava.
-
-**Qual programa é esse? Por que o compilador só "percebe" o problema tão mais tarde?**
+1. Em **dois** desses cinco programas, a linha que o `tsc` aponta **não é** a linha onde você realmente cometeu o erro: o verificador só percebe que algo está errado depois, ao encontrar o próximo trecho de código (ou o fim do arquivo) sem achar o que esperava. **Quais programas são esses? Por que o `tsc` só "percebe" tão tarde?**
+2. Em **um** dos cinco programas, o `node` executa o código normalmente, mesmo com o `tsc` reclamando. **Qual é? Por que o `node` não se importa?**
 
 ## Critérios de aceitação
 
-- [ ] As cinco previsões foram escritas **antes** de compilar
-- [ ] As cinco mensagens de erro estão identificadas corretamente
+- [ ] As cinco previsões foram escritas **antes** de rodar
+- [ ] As cinco mensagens do `tsc` estão identificadas corretamente (linha, coluna e código do erro)
 - [ ] As explicações estão com suas próprias palavras, não copiadas da mensagem
-- [ ] Os cinco programas corrigidos compilam e executam sem erro
-- [ ] A pergunta final está respondida com a observação que a comprova
+- [ ] Os cinco programas corrigidos passam no `npx tsc --noEmit` e executam sem erro
+- [ ] As duas perguntas finais estão respondidas com a observação que as comprova
 
 ## Dica sobre o Programa E
 
-Repare no nome do arquivo pedido: `Programae.java`, com "e" minúsculo, enquanto a classe dentro dele é `ProgramaE`. Essa letra sozinha já é o problema.
+Repare que o erro dele não é de digitação: o código está "bem escrito", mas guarda um texto onde o tipo declarado (`number`) exige um número. É o tipo de erro que só existe porque você **declarou um tipo**, e que só o `tsc` consegue ver.
 
 ---
 

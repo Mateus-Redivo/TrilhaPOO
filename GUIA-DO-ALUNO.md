@@ -1,91 +1,92 @@
 # Guia do Aluno
 
-Este guia resolve a parte chata antes da parte divertida: deixar seu computador pronto para compilar e executar Java, e ensinar o fluxo de trabalho que usaremos em todos os módulos.
+Este guia resolve a parte chata antes da parte divertida: deixar seu computador pronto para verificar e executar TypeScript, e ensinar o fluxo de trabalho que usaremos em todos os módulos.
 
 ## 1. Instalando o que é necessário
 
-### JDK (Java Development Kit)
+### Node.js
 
-O JDK é o kit que contém o compilador (`javac`) e a máquina virtual (`java`). Recomendamos o **JDK 21 ou mais recente**.
+O Node.js executa o seu código. A trilha foi escrita pensando no **Node 26 (LTS)**; versões a partir da **22.18** também funcionam.
 
-1. Baixe o [Eclipse Temurin](https://adoptium.net/) (gratuito) ou o JDK da Oracle.
-2. Instale aceitando as opções padrão (no Windows, marque a opção de adicionar ao PATH se aparecer).
-3. Confirme no terminal:
+1. Baixe a versão **LTS** em [nodejs.org](https://nodejs.org/) e instale aceitando as opções padrão.
+2. Confirme no terminal:
 
 ```bash
-java -version
-javac -version
+node -v
+npm -v
 ```
 
-Se os dois comandos mostrarem a versão, está tudo certo. Se aparecer "comando não encontrado", o JDK não está no PATH: peça ajuda ao professor ou procure "adicionar JDK ao PATH" para seu sistema.
+Se os dois comandos mostrarem a versão, está tudo certo. Se aparecer "comando não encontrado", o Node não está no PATH: peça ajuda ao professor ou procure "adicionar Node ao PATH" para seu sistema.
+
+### As dependências do repositório
+
+Na **raiz do repositório** (a pasta que contém o arquivo `package.json`), rode uma vez:
+
+```bash
+npm install
+```
+
+Isso instala o TypeScript (o `tsc`). Você só repete se o professor avisar que algo mudou.
 
 ### Editor: VS Code
 
 1. Instale o [Visual Studio Code](https://code.visualstudio.com/).
-2. Dentro dele, instale a extensão **Extension Pack for Java** (da Microsoft).
-3. Com essa extensão, um botão "Run" aparece em cima de todo método `main`, o jeito mais fácil de executar os exemplos.
+2. Abra a **pasta do repositório** (não um arquivo solto). O VS Code já entende TypeScript sozinho: os sublinhados vermelhos que aparecem são o `tsc` trabalhando em tempo real.
 
-## 2. Como compilar e executar os exemplos
+## 2. Como verificar e executar os exemplos
 
-Todos os módulos seguem a mesma estrutura, então o processo é sempre igual. Exemplo com o módulo 02:
+Todos os módulos seguem a mesma estrutura, então o processo é sempre igual. Sempre **na raiz do repositório**:
 
 ```bash
-cd modulo-02-classes-e-objetos/exemplo
+# 1) Verificar os tipos do projeto inteiro (silêncio = tudo certo)
+npx tsc --noEmit
 
-# Compilar (o -d bin manda os .class para a pasta bin)
-javac -d bin model/*.java app/*.java
-
-# Executar (repare que usamos o nome completo: pacote.Classe)
-java -cp bin app.TestePessoa
+# 2) Executar um programa (exemplo do módulo 01)
+node modulo-01-tipos/exemplo/app/TesteBoletim.ts
 ```
 
 Regras gerais:
 
-- Compile **a partir da pasta `exemplo/`** do módulo, nunca de dentro de `model/` ou `app/`.
-- Se o módulo tiver `util/` ou `exception/`, inclua no `javac`: `javac -d bin model/*.java util/*.java app/*.java`
-- A classe executável (a que tem `main`) está sempre no pacote `app`.
-- Nos módulos 00, 01 e 15 (versão "antes") os arquivos não têm pacote: basta `javac Arquivo.java` e `java Arquivo`.
+- Verifique **antes** de executar. O `node` não confere tipos (veja o [módulo 00](modulo-00-preparacao/)).
+- Rode o `tsc` **sem** nome de arquivo (`npx tsc --noEmit`). Com nome de arquivo ele ignora o `tsconfig.json` e recusa.
+- O programa executável (o que começa a execução) está sempre numa pasta `app/`.
+- Os caminhos de `import` sempre terminam em `.ts`, e tipos são importados com `import type`.
 
-Pelo VS Code é ainda mais simples: abra o arquivo da pasta `app/` e clique em "Run" sobre o método `main`.
+Para conferir **tudo** de uma vez (tipos mais a execução de todos os exemplos e gabaritos), existe um atalho:
+
+```bash
+npm run verificar
+```
 
 ## 3. Como escrever o código: a convenção do repositório
 
-Todos os exemplos e gabaritos seguem a mesma regra de acentuação, e espera-se o mesmo dos seus exercícios:
-
-| Onde | Acento | Por quê |
+| Onde | Convenção | Por quê |
 | --- | --- | --- |
-| Comentários e Javadoc | **Com acento**, português correto | O comentário existe para ser lido por gente. Ele nunca vai para a tela, então nada pode embaralhar |
-| Mensagens de `System.out.println` | **Sem acento** | O texto vai para o console, e console é terreno traiçoeiro (veja abaixo) |
-| Nomes de classes, métodos e variáveis | Sem acento, como manda o Java | `calcularMedia`, nunca `calcularMédia` |
+| Comentários | **Com acento**, português correto | O comentário existe para ser lido por gente. Ele nunca vai para a tela |
+| Mensagens de `console.log` | **Sem acento** | O texto vai para o terminal, e terminal é terreno traiçoeiro: dependendo do sistema, `"Olá"` pode aparecer como `OlÃ¡` |
+| Nomes de classes e tipos | `PascalCase`, sem acento | `Pessoa`, `StatusPedido` |
+| Nomes de variáveis, funções e métodos | `camelCase`, sem acento | `calcularMedia`, nunca `calcularMédia` |
+| Arquivos | O mesmo nome do tipo ou classe que guardam (`Aluno.ts`); arquivos só de funções em `camelCase` (`boletim.ts`) | Fica fácil achar o que cada arquivo contém |
 
-```java
-// Define uma nova idade para a pessoa, se ela passar na validação
-public void setIdade(int idade) {
-    if (!Validacoes.idadeValida(idade)) {
-        System.out.println("Erro: a idade nao pode ser negativa!");
-        return;
+```ts
+// Calcula a média de uma lista de notas. Lista vazia tem média 0.
+export function calcularMedia(notas: number[]): number {
+    if (notas.length === 0) {
+        console.log("Aviso: nao ha notas para calcular a media.");
+        return 0;
     }
-    this.idade = idade;
+    // ...
 }
 ```
 
-Parece um detalhe bobo, mas resolve um problema real: no Windows, o terminal e o Java nem sempre combinam sobre a tabela de caracteres, e um `System.out.println("Olá")` pode aparecer como `Ol�`. Sem acento na string, **seu programa sai igual em qualquer computador do laboratório**, e você não perde meia aula caçando um erro que não é seu.
-
-Se ainda assim você quiser acentos nas mensagens (no seu projeto final, por exemplo), use:
-
-```bash
-javac -encoding UTF-8 -d bin model/*.java app/*.java
-java -Dstdout.encoding=UTF-8 -cp bin app.TestePessoa
-```
-
-Pelo botão "Run" do VS Code isso normalmente já vem resolvido.
+Parece um detalhe bobo, mas resolve um problema real: sem acento na string, **seu programa sai igual em qualquer computador do laboratório**, e você não perde meia aula caçando um erro que não é seu. Se quiser acentos nas mensagens (no seu projeto final, por exemplo), teste no terminal que você usa: no Windows Terminal e no terminal do VS Code, normalmente funciona.
 
 ## 4. Como fazer os exercícios
 
 1. Leia o enunciado em `modulo-XX/exercicios/`.
-2. Crie uma pasta para a sua solução **fora** das pastas de exemplo (sugestão: `minhas-solucoes/modulo-XX/` na raiz do repositório, essa pasta é sua).
-3. Siga a estrutura de pacotes pedida no enunciado (geralmente `model/` e `app/`).
-4. Compare a saída do seu programa com o "Exemplo de saída" do enunciado.
+2. Crie uma pasta para a sua solução **fora** das pastas de exemplo, em `minhas-solucoes/modulo-XX/exNN/` na raiz do repositório (essa pasta é sua).
+3. Siga a estrutura de pastas pedida no enunciado (geralmente `types/`, `model/`, `util/` e `app/`).
+4. Rode `npx tsc --noEmit`, depois execute com `node` e compare a saída com o "Exemplo de saída" do enunciado.
 5. Passe pelos "Critérios de aceitação" do enunciado, um por um.
 6. Só depois disso, se quiser, compare com o [gabarito](gabaritos/).
 
@@ -101,10 +102,10 @@ flowchart LR
     E -->|"Travou em algo"| A
 ```
 
-O passo C é sério: altere valores, remova um `private`, apague um `@Override`, veja o que o compilador reclama. Entender os erros é metade do aprendizado.
+O passo C é sério: altere valores, remova um `readonly`, troque um tipo, veja o que o `tsc` reclama. Entender os erros é metade do aprendizado.
 
 ## 6. Onde pedir ajuda
 
 - Releia a seção "Erros comuns" do módulo: provavelmente seu problema está lá.
 - Consulte o [GLOSSARIO.md](GLOSSARIO.md) quando um termo não fizer sentido.
-- Traga a dúvida para a aula: erro de compilação é assunto de aula, não motivo de vergonha.
+- Traga a dúvida para a aula: erro do `tsc` é assunto de aula, não motivo de vergonha.

@@ -1,6 +1,10 @@
-# Programação Orientada a Objetos com Java
+# Programação Orientada a Objetos com TypeScript
+
+> **Branch `ts` — versão em TypeScript (em construção).** Esta é a trilha de POO reescrita para Node.js + TypeScript. Os módulos **00 a 03** já estão prontos; os demais ainda contêm o material original em Java e serão convertidos aos poucos, na ordem. A trilha em Java continua na branch `main`.
 
 Bem-vindo! Este repositório é a trilha oficial da disciplina de POO. Ele foi organizado como uma **sequência de módulos**: cada módulo é uma aula autocontida, com teoria, exemplo comentado, exercícios e um checklist para você saber se está pronto para avançar.
+
+A trilha ensina POO com **TypeScript**, executado direto pelo **Node.js** (versão LTS). Você vai trabalhar com uma regra simples em todos os módulos: **tipo primeiro**. Antes de escrever o código que faz o trabalho, você descreve os dados com tipos; só depois constrói as funções e as classes em cima deles.
 
 ## Como estudar com este repositório
 
@@ -8,51 +12,55 @@ Bem-vindo! Este repositório é a trilha oficial da disciplina de POO. Ele foi o
 2. Em cada módulo, **leia o README primeiro** (a teoria), depois **execute o código de `exemplo/`** e só então **faça os exercícios** de `exercicios/`.
 3. Use o **checklist de auto-avaliação** no fim de cada módulo. Se algum item falhar, revise antes de seguir.
 4. Só consulte a pasta [gabaritos/](gabaritos/) **depois de tentar de verdade**. Errar tentando ensina mais do que ler a resposta.
-5. Nunca programou ou nunca configurou o Java? Comece pelo [GUIA-DO-ALUNO.md](GUIA-DO-ALUNO.md).
+5. Nunca programou ou nunca instalou o Node? Comece pelo [GUIA-DO-ALUNO.md](GUIA-DO-ALUNO.md).
 
 ## A trilha de aprendizagem
 
 ```mermaid
 flowchart TD
-    M0["00 - Preparação do ambiente"] --> M1["01 - Por que POO?"]
-    M1 --> M2["02 - Classes e objetos"]
-    M2 --> M3["03 - Construtores e sobrecarga"]
-    M3 --> M4["04 - Encapsulamento"]
-    M4 --> M5["05 - Validação e integridade"]
-    M5 --> M6["06 - static e classes utilitárias"]
-    M6 --> M7["07 - Coleções"]
-    M7 --> M8["08 - Scanner e menus"]
-    M8 --> M9["09 - Igualdade de objetos"]
-    M9 --> M10["10 - Herança"]
-    M10 --> M11["11 - Sobrescrita e polimorfismo"]
-    M11 --> M12["12 - Abstração"]
-    M12 --> M13["13 - Interfaces"]
-    M13 --> M14["14 - Exceções"]
-    M14 --> M15["15 - Refatoração"]
-    M15 --> M16["16 - Estudo de caso: banco"]
-    M16 --> M17["17 - Projeto integrador"]
+    M0["00 - Preparação do ambiente"] --> M1["01 - Tipos"]
+    M1 --> M2["02 - Por que POO?"]
+    M2 --> M3["03 - Classes e objetos"]
+    M3 --> M4["04 - Construtores e sobrecarga"]
+    M4 --> M5["05 - Encapsulamento"]
+    M5 --> M6["06 - Validação e integridade"]
+    M6 --> M7["07 - static e classes utilitárias"]
+    M7 --> M8["08 - Coleções"]
+    M8 --> M9["09 - Entrada de dados e menus"]
+    M9 --> M10["10 - Igualdade de objetos"]
+    M10 --> M11["11 - Herança"]
+    M11 --> M12["12 - Sobrescrita e polimorfismo"]
+    M12 --> M13["13 - Abstração"]
+    M13 --> M14["14 - Interfaces"]
+    M14 --> M15["15 - Exceções"]
+    M15 --> M16["16 - Refatoração"]
+    M16 --> M17["17 - Estudo de caso: banco"]
+    M17 --> M18["18 - Projeto integrador"]
 ```
 
-| Módulo | Tema | O que você vai aprender |
-| --- | --- | --- |
-| [00](modulo-00-preparacao/) | Preparação do ambiente | Instalar o JDK, compilar e executar seu primeiro programa |
-| [01](modulo-01-por-que-poo/) | Por que POO? | O problema que a orientação a objetos resolve, comparando o mesmo programa em duas versões |
-| [02](modulo-02-classes-e-objetos/) | Classes e objetos | Classe, objeto, atributo, método, construtor, `this` |
-| [03](modulo-03-construtores-e-sobrecarga/) | Construtores e sobrecarga | Mais de um construtor, a regra da sobrecarga |
-| [04](modulo-04-encapsulamento/) | Encapsulamento | `private`, getters e setters, `toString()` |
-| [05](modulo-05-validacao-e-integridade/) | Validação e integridade | Setters que recusam valores inválidos, construtor que valida |
-| [06](modulo-06-static-e-classes-utilitarias/) | static e classes utilitárias | Métodos `static`, `static final`, `this(...)` encadeado |
-| [07](modulo-07-colecoes/) | Coleções | `ArrayList`, for-each |
-| [08](modulo-08-scanner-e-menus/) | Scanner e menus | `Scanner`, menus interativos, CRUD em memória |
-| [09](modulo-09-igualdade-de-objetos/) | Igualdade de objetos | `==` vs `equals`, contrato `equals`/`hashCode` |
-| [10](modulo-10-heranca/) | Herança | `extends`, `super`, `@Override`, reaproveitamento de código |
-| [11](modulo-11-sobrescrita-e-polimorfismo/) | Sobrescrita e polimorfismo | Sobrecarga × sobrescrita, ligação dinâmica, polimorfismo |
-| [12](modulo-12-abstracao/) | Abstração | Classes e métodos abstratos |
-| [13](modulo-13-interfaces/) | Interfaces | Contratos entre classes, `implements`, múltiplas interfaces |
-| [14](modulo-14-excecoes/) | Exceções | `try/catch/finally`, `throw`, `throws`, exceções personalizadas |
-| [15](modulo-15-refatoracao/) | Refatoração | Extrair métodos e classes, eliminar repetição, melhorar nomes |
-| [16](modulo-16-estudo-de-caso-banco/) | Estudo de caso: banco | Um sistema completo que integra tudo que foi visto |
-| [17](modulo-17-projeto-integrador/) | Projeto integrador | Você constrói seu próprio sistema, do zero |
+| Módulo | Tema | O que você vai aprender | Situação |
+| --- | --- | --- | --- |
+| [00](modulo-00-preparacao/) | Preparação do ambiente | Instalar o Node, verificar com `tsc`, executar com `node` | Pronto |
+| [01](modulo-01-tipos/) | Tipos | `string`, `number`, `boolean`, listas, `interface`, união literal, `types/` e `import type` | Pronto |
+| [02](modulo-02-por-que-poo/) | Por que POO? | O problema que a orientação a objetos resolve, comparando o procedural bem escrito com a classe | Pronto |
+| [03](modulo-03-classes-e-objetos/) | Classes e objetos | Classe, objeto, atributo, método, construtor, `this` | Pronto |
+| [04](modulo-04-construtores-e-sobrecarga/) | Construtores e sobrecarga | Mais de um jeito de criar objetos e a regra da sobrecarga | Em conversão (Java) |
+| [05](modulo-05-encapsulamento/) | Encapsulamento | `private`, acesso controlado, `toString()` | Em conversão (Java) |
+| [06](modulo-06-validacao-e-integridade/) | Validação e integridade | Recusar valores inválidos, construtor que valida | Em conversão (Java) |
+| [07](modulo-07-static-e-classes-utilitarias/) | static e classes utilitárias | Membros `static`, constantes, classes utilitárias | Em conversão (Java) |
+| [08](modulo-08-colecoes/) | Coleções | Listas tipadas, `for...of`, `Map`, `Set` | Em conversão (Java) |
+| [09](modulo-09-scanner-e-menus/) | Entrada de dados e menus | Leitura do teclado, menus interativos, CRUD em memória | Em conversão (Java) |
+| [10](modulo-10-igualdade-de-objetos/) | Igualdade de objetos | `===` vs igualdade por conteúdo, objetos em `Map` e `Set` | Em conversão (Java) |
+| [11](modulo-11-heranca/) | Herança | `extends`, `super`, `override`, reaproveitamento de código | Em conversão (Java) |
+| [12](modulo-12-sobrescrita-e-polimorfismo/) | Sobrescrita e polimorfismo | Sobrecarga × sobrescrita, polimorfismo | Em conversão (Java) |
+| [13](modulo-13-abstracao/) | Abstração | Classes e métodos abstratos | Em conversão (Java) |
+| [14](modulo-14-interfaces/) | Interfaces | Contratos entre classes, `implements`, múltiplas interfaces | Em conversão (Java) |
+| [15](modulo-15-excecoes/) | Exceções | `try/catch/finally`, `throw`, classes de erro personalizadas | Em conversão (Java) |
+| [16](modulo-16-refatoracao/) | Refatoração | Extrair funções e classes, eliminar repetição, melhorar nomes | Em conversão (Java) |
+| [17](modulo-17-estudo-de-caso-banco/) | Estudo de caso: banco | Um sistema completo que integra tudo que foi visto | Em conversão (Java) |
+| [18](modulo-18-projeto-integrador/) | Projeto integrador | Você constrói seu próprio sistema, do zero | Em conversão (Java) |
+
+> Os módulos marcados "Em conversão (Java)" ainda têm código Java e textos da versão original. Os temas listados para eles são o plano da versão TypeScript e podem ser ajustados conforme a conversão avança.
 
 ## Os 4 pilares da POO e onde eles aparecem
 
@@ -60,37 +68,49 @@ A orientação a objetos se apoia em quatro ideias centrais. Elas são apresenta
 
 | Pilar | Em uma frase | Módulos |
 | --- | --- | --- |
-| Encapsulamento | Cada objeto protege seus dados e só expõe o necessário | 04, 05, 06 |
-| Herança | Classes podem reaproveitar e especializar outras classes | 10 |
-| Polimorfismo | O mesmo comando se comporta diferente conforme o objeto real | 11, 13 |
-| Abstração | Modelar só o que importa do problema, escondendo detalhes | 01, 12, 13 |
+| Encapsulamento | Cada objeto protege seus dados e só expõe o necessário | 05, 06, 07 |
+| Herança | Classes podem reaproveitar e especializar outras classes | 11 |
+| Polimorfismo | O mesmo comando se comporta diferente conforme o objeto real | 12, 14 |
+| Abstração | Modelar só o que importa do problema, escondendo detalhes | 02, 13, 14 |
 
 ## Estrutura de cada módulo
 
 ```text
 modulo-XX-nome/
 ├── README.md        <- a aula: teoria, exemplo explicado, erros comuns
-├── exemplo/         <- código pronto para compilar e estudar
+├── exemplo/         <- código pronto para verificar, executar e estudar
+│   ├── types/       <- os tipos do problema (interface, type), um arquivo por tipo
 │   ├── model/       <- as classes de domínio (Pessoa, Conta, Aluno...)
-│   ├── app/         <- as classes executáveis (com o método main)
-│   ├── util/        <- classes auxiliares (validações), quando houver
-│   └── exception/   <- exceções personalizadas, quando houver
+│   ├── util/        <- funções auxiliares (validações, cálculos), quando houver
+│   ├── exception/   <- classes de erro personalizadas, quando houver
+│   └── app/         <- os programas executáveis (o que você roda com `node`)
 └── exercicios/      <- enunciados para você resolver
 ```
 
-Essa separação em pacotes (`model`, `app`, `util`, `exception`) é uma convenção usada em todos os módulos e muito parecida com a que você encontrará em projetos profissionais.
+Essa separação em pastas (`types`, `model`, `util`, `exception`, `app`) é uma convenção usada em todos os módulos e muito parecida com a que você encontrará em projetos profissionais. Ela também segue a receita da trilha: **tipos primeiro**, depois o código que os usa, por último o programa que executa tudo.
+
+## Verificar e executar
+
+Na raiz do repositório:
+
+```bash
+npm install                  # uma vez só
+npx tsc --noEmit             # verifica os tipos (nao executa nada)
+node caminho/do/arquivo.ts   # executa um programa
+npm run verificar            # verifica tudo e roda todos os programas de entrada
+```
 
 ## Material de apoio
 
-- [GUIA-DO-ALUNO.md](GUIA-DO-ALUNO.md): como instalar tudo e como compilar e executar os projetos.
+- [GUIA-DO-ALUNO.md](GUIA-DO-ALUNO.md): como instalar tudo e como verificar e executar os projetos.
 - [GLOSSARIO.md](GLOSSARIO.md): todos os termos de POO explicados em linguagem simples.
-- [material-apoio/resumo-sintaxe.md](material-apoio/resumo-sintaxe.md): cola rápida da sintaxe Java usada nos módulos.
+- [material-apoio/resumo-sintaxe.md](material-apoio/resumo-sintaxe.md): cola rápida da sintaxe TypeScript usada nos módulos.
 - [material-apoio/rubrica-avaliacao.md](material-apoio/rubrica-avaliacao.md): como os exercícios são avaliados.
 - [gabaritos/](gabaritos/): resoluções comentadas dos exercícios (use com responsabilidade).
 
 ## Público-alvo
 
-Estudantes de tecnologia e iniciantes em Java que queiram aprender POO de forma aplicada, além de quem deseja revisar os fundamentos com uma progressão organizada.
+Estudantes de tecnologia e iniciantes em programação que queiram aprender POO de forma aplicada com TypeScript, além de quem deseja revisar os fundamentos com uma progressão organizada.
 
 ## Licença
 

@@ -1,2 +1,2 @@
-bin/
-*.class
+node_modules/
+*.tsbuildinfo

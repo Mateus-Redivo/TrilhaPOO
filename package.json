@@ -1,0 +1,20 @@
+{
+  "name": "trilha-poo-ts",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Trilha de Programação Orientada a Objetos com TypeScript e Node.js",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "check": "tsc --noEmit",
+    "verificar": "node scripts/verificar.ts"
+  },
+  "author": "Mateus Redivo",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
+  }
+}

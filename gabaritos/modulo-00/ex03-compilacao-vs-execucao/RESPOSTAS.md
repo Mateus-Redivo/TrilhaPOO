@@ -1,45 +1,42 @@
-# Gabarito — Compilação vs. execução
+# Gabarito — Verificação vs. execução
 
 ## O que aconteceu com cada um
 
 | | ProgramaF | ProgramaG |
 | --- | --- | --- |
-| Compilou? | Sim | Não: `';' expected` na linha 3 |
-| O que apareceu na tela | `Calculando a media da turma...`, depois a stack trace da exceção | Nada, nem a primeira linha |
-| Tipo do erro | `ArithmeticException: / by zero`, na linha 6 (a divisão) | Erro de compilação, sintaxe |
-| Quando aconteceu | Durante a EXECUÇÃO (o `.class` já existia e a JVM estava rodando) | Durante a COMPILAÇÃO (o `javac` nunca gerou o `.class`) |
+| O `tsc` reclamou? | **Não**: ficou em silêncio | Sim: `TS1005: ')' expected.` em `(3,1)` |
+| O que apareceu ao executar com `node` | `Calculando a media da turma...`, depois a mensagem do erro | Nada, nem a primeira linha: `SyntaxError [ERR_INVALID_TYPESCRIPT_SYNTAX]` |
+| Tipo do erro | `TypeError: Cannot read properties of undefined (reading 'toFixed')`, na linha 4 | Erro de sintaxe |
+| Quando aconteceu | Durante a EXECUÇÃO (o Node já estava rodando o programa) | ANTES de executar (o arquivo foi recusado inteiro) |
 
-## A pergunta que amarra o exercício
+## As perguntas que amarram o exercício
 
-`ProgramaF` mostra parte da saída porque ele **compilou com sucesso**: existe um `ProgramaF.class` e a JVM começa a executar, linha por linha, de cima para baixo. O `println` da linha 3 já rodou e já imprimiu na tela quando a JVM chega na linha 6 e a divisão por zero derruba o programa. Tudo que rodou ANTES da linha que quebrou já aconteceu de verdade.
+**1. Por que um mostra parte da saída e o outro não?**
 
-`ProgramaG` não mostra nada porque ele **nunca chegou a compilar**. O `javac` lê o arquivo inteiro procurando erros de sintaxe antes de gerar qualquer `.class`. Como a linha 3 está com erro, o `javac` para, não gera o `.class`, e o comando `java ProgramaG` nem tem o que executar. Não importa que a linha `"Iniciando o programa..."` esteja perfeita: o arquivo inteiro é rejeitado de uma vez.
+`ProgramaF` mostra parte da saída porque o **arquivo é sintaticamente válido**: o `node` apaga os tipos e começa a executar o código, linha por linha, de cima para baixo. O `console.log` da linha 1 já rodou e já imprimiu na tela quando o Node chega na linha 4 e o programa quebra. Tudo que rodou ANTES da linha que quebrou já aconteceu de verdade.
 
-Resumo da regra: **erro de compilação impede qualquer execução; erro de execução só impede o que vem DEPOIS da linha que quebrou.**
+`ProgramaG` não mostra nada porque o arquivo **nunca chegou a ser entendido**. O `node` precisa ler o arquivo inteiro antes de executar qualquer coisa, e, como a linha 2 está com a abertura de parêntese sem fechamento, ele recusa o arquivo todo. Não importa que a linha `"Iniciando o programa..."` esteja perfeita: o arquivo inteiro é rejeitado de uma vez.
+
+Resumo da regra: **erro de sintaxe impede qualquer execução; erro de execução só impede o que vem DEPOIS da linha que quebrou.**
+
+**2. Por que o `tsc` não viu o problema do `ProgramaF`?**
+
+O `tsc` conhece os **tipos**: ele sabe que `notas` é uma lista de números (`number[]`) e que `notas[0]` seria, nesse caso, um número, então `.toFixed(1)` parece perfeitamente válido. O que ele **não pode saber** é que, na hora de rodar, a lista estará **vazia**, ou seja, que `notas[0]` não existe e vale `undefined`. Valores só existem durante a execução. Tipos descrevem o que se espera; só rodando o programa descobrimos o que de fato aconteceu. É por isso que o `tsc` não substitui os testes, e por isso é tão importante ler as mensagens de erro de execução também.
 
 ## Programas corrigidos
 
-### ProgramaF.java
+### ProgramaF.ts
 
-```java
-public class ProgramaF {
-    public static void main(String[] args) {
-        System.out.println("Calculando a media da turma...");
-        int totalDeAlunos = 2;
-        int somaDasNotas = 50;
-        int media = somaDasNotas / totalDeAlunos;
-        System.out.println("Media: " + media);
-    }
-}
+```ts
+console.log("Calculando a media da turma...");
+const notas: number[] = [8.5];
+const primeiraNota = notas[0];
+console.log("Primeira nota: " + primeiraNota.toFixed(1));
 ```
 
-### ProgramaG.java
+### ProgramaG.ts
 
-```java
-public class ProgramaG {
-    public static void main(String[] args) {
-        System.out.println("Iniciando o programa...");
-        System.out.println("Processando dados...");
-    }
-}
+```ts
+console.log("Iniciando o programa...");
+console.log("Processando dados...");
 ```

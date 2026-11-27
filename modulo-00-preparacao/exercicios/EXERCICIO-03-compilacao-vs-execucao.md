@@ -1,66 +1,59 @@
-# Exercício 03 — Compilação vs. execução
+# Exercício 03 — Verificação vs. execução
 
 | Nível | Tempo estimado | Conceitos |
 | --- | --- | --- |
-| 3 de 3 | 30 min | erro de compilação × erro de execução, leitura de stack trace |
+| 3 de 3 | 30 min | erro de sintaxe × erro de execução, leitura de mensagem de erro do Node |
 
 ## Objetivo
 
-Você já viu erros que o `javac` recusa (módulo 00 e exercício 02). Agora você vai ver um tipo diferente: um programa que **compila perfeitamente** e só quebra quando está **rodando**. Entender a diferença entre as duas fases é a base de qualquer depuração daqui pra frente.
+Você já viu erros que o `tsc` aponta (módulo 00 e exercício 02). Agora você vai ver um tipo diferente: um programa que **passa limpo pelo `tsc`** e só quebra quando está **rodando**, e outro que **nem chega a começar** a rodar. Entender a diferença entre as duas fases é a base de qualquer depuração daqui pra frente.
 
 ## Os dois programas
 
-### ProgramaF.java
+### ProgramaF.ts
 
-```java
-public class ProgramaF {
-    public static void main(String[] args) {
-        System.out.println("Calculando a media da turma...");
-        int totalDeAlunos = 0;
-        int somaDasNotas = 50;
-        int media = somaDasNotas / totalDeAlunos;
-        System.out.println("Media: " + media);
-    }
-}
+```ts
+console.log("Calculando a media da turma...");
+const notas: number[] = [];
+const primeiraNota = notas[0];
+console.log("Primeira nota: " + primeiraNota.toFixed(1));
 ```
 
-### ProgramaG.java
+### ProgramaG.ts
 
-```java
-public class ProgramaG {
-    public static void main(String[] args) {
-        System.out.println("Iniciando o programa...")
-        System.out.println("Processando dados...");
-    }
-}
+```ts
+console.log("Iniciando o programa...")
+console.log("Processando dados..."
 ```
 
 ## O que fazer
 
-1. Copie os dois para arquivos com esses nomes.
-2. Para cada um: primeiro compile com `javac`, só depois execute com `java` (se a compilação passar).
+1. Copie os dois para arquivos com esses nomes, em `minhas-solucoes/modulo-00/` (um de cada vez, o `tsc` verifica a pasta inteira).
+2. Para cada um: primeiro rode `npx tsc --noEmit`, depois `node minhas-solucoes/modulo-00/ProgramaX.ts`.
 3. Anote, para cada programa:
-   - Compilou ou não?
-   - O que apareceu na tela (nada, tudo, ou só uma parte)?
-   - Se deu erro, em que momento ele aconteceu: ao compilar ou ao executar?
-4. Conserte os dois (o `ProgramaF` precisa de uma divisão que não quebre; o `ProgramaG` tem um erro de sintaxe) e confirme que os dois rodam do início ao fim.
+   - O `tsc` reclamou ou ficou em silêncio?
+   - O que apareceu na tela quando você executou com o `node` (nada, tudo, ou só uma parte)?
+   - Se deu erro, em que momento ele aconteceu: antes de executar (sintaxe) ou durante a execução?
+4. Conserte os dois (o `ProgramaF` precisa de uma lista que realmente tenha uma nota; o `ProgramaG` tem um erro de sintaxe) e confirme que os dois rodam do início ao fim.
 
-## A pergunta que amarra o exercício
+## As perguntas que amarram o exercício
 
-O `ProgramaF` imprime `"Calculando a media da turma..."` antes de quebrar. O `ProgramaG` **não imprime nada**, nem `"Iniciando o programa..."`, mesmo essa linha não tendo nada de errado nela.
-
-**Por que um mostra parte da saída antes de falhar, e o outro não mostra nada?** Use o que o módulo explicou sobre `javac` e `java` serem duas etapas separadas para responder.
+1. O `ProgramaF` imprime `"Calculando a media da turma..."` antes de quebrar. O `ProgramaG` **não imprime nada**, nem `"Iniciando o programa..."`, mesmo essa linha não tendo nada de errado nela. **Por que um mostra parte da saída antes de falhar, e o outro não mostra nada?**
+2. O `ProgramaF` **passa** pelo `tsc` sem nenhuma reclamação e mesmo assim quebra. **Por que o `tsc` não viu o problema?** (Pense no que ele sabe sobre a lista `notas` e no que ele **não** pode saber.)
 
 ## Critérios de aceitação
 
-- [ ] Identificou corretamente que `ProgramaF` falha ao EXECUTAR e `ProgramaG` falha ao COMPILAR
-- [ ] Leu a stack trace do `ProgramaF` e identificou o tipo da exceção (`ArithmeticException`) e a linha
-- [ ] Os dois programas corrigidos compilam e executam do início ao fim
-- [ ] A pergunta final está respondida citando a diferença entre as duas etapas (`javac` compila o arquivo INTEIRO antes de qualquer execução começar)
+- [ ] Identificou corretamente que `ProgramaF` falha ao EXECUTAR e `ProgramaG` falha antes, por erro de SINTAXE
+- [ ] Leu a mensagem do `ProgramaF` e identificou o tipo do erro (`TypeError`) e a linha
+- [ ] Os dois programas corrigidos passam no `tsc` e executam do início ao fim
+- [ ] A pergunta 1 está respondida citando a diferença entre as duas situações (um arquivo com erro de sintaxe é recusado INTEIRO antes de qualquer linha rodar)
+- [ ] A pergunta 2 está respondida distinguindo o que o `tsc` sabe (os tipos) do que só existe durante a execução (os valores)
 
 ## Dica
 
-Se `ProgramaG` tivesse compilado, ele também rodaria até o fim sem problema: o erro dele é só de digitação, não de lógica. É justamente por isso que ele nunca chega a rodar: o `javac` para no arquivo inteiro antes de gerar qualquer `.class`.
+Se `ProgramaG` não tivesse o erro de sintaxe, ele rodaria até o fim sem problema: o erro dele é só de digitação, não de lógica. É justamente por isso que ele nunca chega a rodar: o arquivo inteiro precisa ser entendido antes de a primeira linha executar.
+
+Curiosidade: em JavaScript/TypeScript, `50 / 0` **não** dá erro: o resultado é `Infinity`. Por isso o exemplo do `ProgramaF` usa uma lista vazia em vez de uma divisão por zero.
 
 ---
 

@@ -1,225 +1,156 @@
-# Resumo de sintaxe — cola rápida de POO em Java
+# Resumo de sintaxe — cola rápida de POO em TypeScript
 
 Consulta rápida da sintaxe usada nos módulos, na ordem em que aparece. Para os conceitos, veja o [GLOSSARIO](../GLOSSARIO.md); aqui é só o "como se escreve".
 
-## Classe, atributos, construtor (módulos 02 e 03)
+> Esta cola cobre os módulos **00 a 03**, já convertidos. As seções dos demais módulos entram aqui conforme cada módulo for convertido.
 
-```java
-package model;
+## Verificar e executar (módulo 00)
 
-public class Pessoa {
-    private String nome;                 // atributo privado
-    private int idade;
+```bash
+npm install                        # uma vez so, na raiz
+npx tsc --noEmit                   # VERIFICA os tipos (nao executa nada)
+node caminho/do/Programa.ts        # EXECUTA (apaga os tipos, nao confere)
+npm run verificar                  # verifica e roda todos os programas de entrada
+```
 
-    public Pessoa(String nome, int idade) {   // construtor
-        this.nome = nome;                // this = este objeto
+Regra da trilha: **verifique antes de executar**.
+
+## Variáveis, tipos e listas (módulo 01)
+
+```ts
+const nome: string = "Ana";          // texto
+let idade: number = 20;              // qualquer numero (inteiro ou decimal)
+const ativo: boolean = true;         // verdadeiro ou falso
+const peso = 62.5;                   // tipo inferido: number
+
+const notas: number[] = [8, 9, 7.5]; // lista tipada
+notas.push(6);                       // adiciona no fim
+notas.length;                        // quantidade
+notas[0];                            // primeiro (indice comeca em 0)
+
+for (const nota of notas) {          // percorre a lista
+    console.log(nota);
+}
+```
+
+`const` por padrão; `let` só quando o valor muda.
+
+## Textos (módulo 01)
+
+```ts
+const msg = `Ola, ${nome}! Voce tem ${idade} anos.`;   // template literal
+const media = 8.2345;
+media.toFixed(1);                    // "8.2" (texto com 1 casa decimal)
+```
+
+## Funções com tipos (módulo 01)
+
+```ts
+function calcularMedia(notas: number[]): number {      // parametros e retorno tipados
+    let soma = 0;
+    for (const nota of notas) {
+        soma += nota;
+    }
+    return soma / notas.length;
+}
+
+function avisar(texto: string): void {                 // void = nao devolve nada
+    console.log(texto);
+}
+```
+
+## interface, tipo opcional e `readonly` (módulo 01)
+
+```ts
+export interface Aluno {
+    readonly nome: string;           // so recebe valor na criacao
+    notas: number[];
+    observacao?: string;             // opcional: string | undefined
+}
+
+const ana: Aluno = { nome: "Ana", notas: [8, 9, 7.5] };
+
+if (ana.observacao !== undefined) {  // checar antes de usar
+    console.log(ana.observacao);
+}
+console.log(ana.observacao ?? "sem observacao");   // valor padrao com ??
+```
+
+## União literal (módulo 01)
+
+```ts
+export type Situacao = "aprovado" | "recuperacao" | "reprovado";
+
+let s: Situacao = "aprovado";        // "aprovada" seria erro de tipo
+```
+
+## Um tipo por arquivo, importando com `import type` (módulo 01)
+
+```ts
+// types/Aluno.ts
+export interface Aluno { /* ... */ }
+
+// util/boletim.ts
+import type { Aluno } from "../types/Aluno.ts";   // tipo: import type + extensao .ts
+import { calcularMedia } from "./outro.ts";       // valor (funcao, classe): import normal
+```
+
+Receita: `types/` (descrever) → `util/` ou `model/` (funções e classes) → `app/` (programa que executa).
+
+## Comparar valores
+
+```ts
+a === b          // igualdade (use sempre ===, nunca ==)
+a !== b          // diferente
+```
+
+## Classe, atributos, construtor e `new` (módulo 03)
+
+```ts
+// model/Pessoa.ts
+export class Pessoa {
+    private nome: string;                    // atributos tipados, no topo
+    private idade: number;
+
+    constructor(nome: string, idade: number) {   // sempre "constructor"
+        this.nome = nome;                    // this = este objeto (obrigatorio)
         this.idade = idade;
     }
 
-    public Pessoa() {                    // sobrecarga de construtor
-        this("Sem nome", 0);             // chama o outro construtor
-    }
-
-    public String getNome() { return nome; }          // getter
-    public void setNome(String nome) {                // setter
-        this.nome = nome;
-    }
-
-    @Override
-    public String toString() {
-        return "Pessoa [nome=" + nome + ", idade=" + idade + "]";
+    fazerAniversario(): void {               // metodo: sem "function"
+        this.idade = this.idade + 1;         // this. tambem nos metodos
     }
 }
 ```
 
-```java
-Pessoa p = new Pessoa("Ana", 30);        // instanciar
-System.out.println(p);                   // imprime via toString()
+```ts
+// app/Teste.ts
+import { Pessoa } from "../model/Pessoa.ts";
+
+const ana = new Pessoa("Ana", 30);           // instanciar (new chama o constructor)
+ana.fazerAniversario();                      // chamar metodo
 ```
 
-## Validação em setter (módulo 05)
+Sem o atalho `constructor(private nome: string)`: o `tsconfig.json` da trilha o proíbe (`erasableSyntaxOnly`).
 
-```java
-public void setIdade(int idade) {
-    if (idade < 0 || idade > 150) {
-        System.out.println("Idade invalida: " + idade);
-        return;                          // recusa: atributo nao muda
-    }
-    this.idade = idade;
-}
-```
+## Quando o `tsc` reclama (módulos 00 a 03)
 
-## Método e classe utilitária static (módulo 06)
+| Código | Mensagem (resumo) | Causa comum |
+| --- | --- | --- |
+| `TS2322` | Type X is not assignable to type Y | Valor de tipo errado numa variável ou campo |
+| `TS2339` | Property X does not exist on type Y | Nome de campo ou método errado |
+| `TS2540` | Cannot assign to X because it is a read-only property | Mudou um campo `readonly` |
+| `TS2554` | Expected N arguments, but got M | Argumentos a mais ou a menos na chamada |
+| `TS2564` | Property X has no initializer | Atributo sem valor ao fim do construtor |
+| `TS2663` | Cannot find name X. Did you mean the instance member this.X? | Faltou o `this.` |
+| `TS2348` | Value of type typeof X is not callable | Faltou o `new` |
+| `TS2341` | Property X is private | Acessou atributo `private` fora da classe |
+| `TS2454` | Variable X is used before being assigned | Usou variável antes de dar valor |
+| `TS18048` | X is possibly undefined | Usou campo opcional sem checar |
+| `TS1484` | X is a type and must be imported using a type-only import | Faltou `import type` |
+| `TS1294` | This syntax is not allowed when erasableSyntaxOnly is enabled | Usou `enum`, `namespace` ou atalho de construtor |
+| `TS2835` | Relative import paths need explicit file extensions | Faltou o `.ts` no `import` (ignore a sugestão de `.js`) |
 
-```java
-public class Validacoes {
-    public static boolean validarIdade(int idade) {
-        return idade >= 0 && idade <= 150;
-    }
-}
-// uso, sem new:
-if (Validacoes.validarIdade(20)) { ... }
-```
+## Seções dos próximos módulos
 
-## ArrayList e Scanner (módulos 07 e 08)
-
-```java
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Scanner;
-
-List<Aluno> alunos = new ArrayList<>();
-alunos.add(new Aluno("Ana", 25, 1));
-alunos.get(0);                           // acesso por indice
-alunos.size();                           // tamanho
-alunos.remove(0);                        // remover por indice
-
-for (Aluno a : alunos) {                 // for-each
-    System.out.println(a);
-}
-
-Scanner sc = new Scanner(System.in);
-int op = sc.nextInt();
-sc.nextLine();                           // limpa o Enter do buffer!
-String nome = sc.nextLine();
-```
-
-## equals e hashCode (módulo 09)
-
-```java
-@Override
-public boolean equals(Object o) {
-    if (this == o) return true;                       // mesmo objeto
-    if (o == null || getClass() != o.getClass()) return false;
-    Aluno outro = (Aluno) o;
-    return idade == outro.idade && nome.equals(outro.nome);
-}
-
-@Override
-public int hashCode() {                               // MESMOS campos do equals
-    return java.util.Objects.hash(nome, idade);
-}
-```
-
-```java
-a == b          // compara REFERENCIAS (mesmo objeto?)
-a.equals(b)     // compara CONTEUDO (se sobrescrito)
-lista.contains(x)   // usa equals por baixo dos panos
-```
-
-## Menu padrão (módulo 08)
-
-```java
-int op;
-do {
-    exibirMenu();
-    op = lerOpcao();
-    switch (op) {
-        case 1 -> cadastrar();
-        case 2 -> listar();
-        case 0 -> System.out.println("Saindo...");
-        default -> System.out.println("Opcao invalida.");
-    }
-} while (op != 0);
-```
-
-## Herança (módulo 10)
-
-```java
-public class Carro extends Veiculo {                 // Carro E UM Veiculo
-    public Carro(String marca, String modelo, int ano, int portas) {
-        super(marca, modelo, ano);                   // construtor da mae PRIMEIRO
-        this.portas = portas;
-    }
-
-    @Override                                        // sempre use
-    public void exibirInfo() {
-        super.exibirInfo();                          // versao da mae...
-        System.out.println("Portas: " + portas);     // ...mais o extra
-    }
-}
-```
-
-Visibilidade: `private` (só a classe) | `protected` (classe + filhas) | `public` (todos).
-
-## Classe abstrata (módulo 12)
-
-```java
-public abstract class Forma {                        // new Forma() NAO compila
-    public abstract double calcularArea();           // sem corpo: filha implementa
-
-    public void exibirInfo() {                       // concreto: filhas herdam pronto
-        System.out.println("Area: " + calcularArea());
-    }
-}
-```
-
-## Sobrecarga × sobrescrita (módulos 03 e 11)
-
-```java
-// SOBRECARGA: mesma classe, mesmo nome, parametros diferentes
-public void pintar() { ... }
-public void pintar(String cor) { ... }
-
-// SOBRESCRITA: filha redefine metodo da mae, mesma assinatura
-@Override
-public double calcularArea() { ... }
-```
-
-## Polimorfismo (módulos 11 e 13)
-
-```java
-List<Forma> formas = new ArrayList<>();
-formas.add(new Circulo(...));
-formas.add(new Retangulo(...));
-for (Forma f : formas) {
-    f.calcularArea();    // executa a versao do objeto REAL, em cada volta
-}
-```
-
-## Interface (módulo 13)
-
-```java
-public interface Pagavel {
-    double calcularPagamento();          // public abstract por padrao
-}
-
-public class Freelancer implements Pagavel, Avaliavel {   // varias de uma vez
-    @Override
-    public double calcularPagamento() { ... }
-    // + obrigacoes de Avaliavel
-}
-```
-
-## Exceções (módulo 14)
-
-```java
-// personalizada checked (obriga tratamento)
-public class SaldoInsuficienteException extends Exception {
-    public SaldoInsuficienteException(String msg) { super(msg); }
-}
-
-// lancar e declarar
-public void sacar(double valor) throws SaldoInsuficienteException {
-    if (valor > saldo) {
-        throw new SaldoInsuficienteException("Faltou dinheiro");
-    }
-}
-
-// tratar
-try {
-    conta.sacar(500);
-} catch (SaldoInsuficienteException e) {
-    System.out.println("Falhou: " + e.getMessage());
-} finally {
-    System.out.println("Sempre executa");
-}
-```
-
-## Compilar e executar (todos os módulos)
-
-```bash
-cd modulo-XX-nome/exemplo
-javac -d bin model/*.java util/*.java app/*.java   # inclua so as pastas que existirem
-java -cp bin app.NomeDaClasseComMain
-```
+Construtores e sobrecarga, encapsulamento, validação, `static`, coleções, entrada de dados, igualdade, herança, polimorfismo, abstração, interfaces e exceções serão adicionados conforme os módulos 04 a 15 forem convertidos.
