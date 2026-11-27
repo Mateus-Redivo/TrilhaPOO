@@ -1,6 +1,6 @@
 # Programação Orientada a Objetos com TypeScript
 
-> **Branch `ts` — versão em TypeScript (em construção).** Esta é a trilha de POO reescrita para Node.js + TypeScript. Os módulos **00 a 03** já estão prontos; os demais ainda contêm o material original em Java e serão convertidos aos poucos, na ordem. A trilha em Java continua na branch `main`.
+> **Branch `ts`: versão em TypeScript (em construção).** Esta é a trilha de POO reescrita para Node.js + TypeScript. Os módulos **00 a 03** já estão prontos; os demais ainda contêm o material original em Java e serão convertidos aos poucos, na ordem. A trilha em Java continua na branch `main`.
 
 Bem-vindo! Este repositório é a trilha oficial da disciplina de POO. Ele foi organizado como uma **sequência de módulos**: cada módulo é uma aula autocontida, com teoria, exemplo comentado, exercícios e um checklist para você saber se está pronto para avançar.
 
@@ -18,24 +18,24 @@ A trilha ensina POO com **TypeScript**, executado direto pelo **Node.js** (vers�
 
 ```mermaid
 flowchart TD
-    M0["00 - Preparação do ambiente"] --> M1["01 - Tipos"]
-    M1 --> M2["02 - Por que POO?"]
-    M2 --> M3["03 - Classes e objetos"]
-    M3 --> M4["04 - Construtores e sobrecarga"]
-    M4 --> M5["05 - Encapsulamento"]
-    M5 --> M6["06 - Validação e integridade"]
-    M6 --> M7["07 - static e classes utilitárias"]
-    M7 --> M8["08 - Coleções"]
-    M8 --> M9["09 - Entrada de dados e menus"]
-    M9 --> M10["10 - Igualdade de objetos"]
-    M10 --> M11["11 - Herança"]
-    M11 --> M12["12 - Sobrescrita e polimorfismo"]
-    M12 --> M13["13 - Abstração"]
-    M13 --> M14["14 - Interfaces"]
-    M14 --> M15["15 - Exceções"]
-    M15 --> M16["16 - Refatoração"]
-    M16 --> M17["17 - Estudo de caso: banco"]
-    M17 --> M18["18 - Projeto integrador"]
+    M0["00: Preparação do ambiente"] --> M1["01: Tipos"]
+    M1 --> M2["02: Por que POO?"]
+    M2 --> M3["03: Classes e objetos"]
+    M3 --> M4["04: Construtores e sobrecarga"]
+    M4 --> M5["05: Encapsulamento"]
+    M5 --> M6["06: Validação e integridade"]
+    M6 --> M7["07: static e classes utilitárias"]
+    M7 --> M8["08: Coleções"]
+    M8 --> M9["09: Entrada de dados e menus"]
+    M9 --> M10["10: Igualdade de objetos"]
+    M10 --> M11["11: Herança"]
+    M11 --> M12["12: Sobrescrita e polimorfismo"]
+    M12 --> M13["13: Abstração"]
+    M13 --> M14["14: Interfaces"]
+    M14 --> M15["15: Exceções"]
+    M15 --> M16["16: Refatoração"]
+    M16 --> M17["17: Estudo de caso: banco"]
+    M17 --> M18["18: Projeto integrador"]
 ```
 
 | Módulo | Tema | O que você vai aprender | Situação |

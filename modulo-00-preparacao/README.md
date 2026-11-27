@@ -99,4 +99,4 @@ Antes de ir ao módulo 01, confirme:
 
 ---
 
-Próxima parada: [Módulo 01 — Tipos](../modulo-01-tipos/)
+Próxima parada: [Módulo 01: Tipos](../modulo-01-tipos/)
