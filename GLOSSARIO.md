@@ -84,9 +84,27 @@ Referência ao "próprio objeto". Em TypeScript é **obrigatório** para acessar
 
 Proteger os dados do objeto (`private`) e controlar o acesso por métodos. Impede que qualquer parte do programa coloque um valor inválido direto no atributo. Visto nos módulos 05 e 06.
 
+## private e #campo
+
+Duas formas de esconder um atributo. `private` é uma conferência do `tsc`: some na execução, e `objeto["_campo"]` ainda passa. `#campo` é do próprio JavaScript e vale na execução: de fora da classe o campo não existe, e escrever `objeto.#campo` é `SyntaxError`. A trilha usa `private` (tem `protected` para a herança) e reserva o `#` para o que precisa ser blindado de verdade. Visto no módulo 05.
+
+```ts
+private _saldo: number;   // regra do tsc
+#saldo: number;           // regra do JavaScript, vale na execucao
+```
+
 ## Getter e Setter
 
-Métodos de leitura e escrita de um atributo privado. O setter é o lugar ideal para validar: um `setIdade(-5)` pode recusar o valor. A forma exata de escrevê-los em TypeScript (métodos comuns ou os `get`/`set` da linguagem) é definida no módulo 05.
+Acessores escritos com `get` e `set`: de fora da classe parecem um atributo (`pessoa.nome`, `pessoa.nome = "Ana"`), mas executam um método. O campo guardado fica `private` com um `_` na frente (`_nome`). Um `get` sem `set` cria uma propriedade só de leitura (escrever nela é `TS2540`), e um `get` pode calcular o valor em vez de devolver um campo guardado. O setter é o lugar ideal para validar. Um `set` não pode devolver valor. Visto nos módulos 05 e 06.
+
+```ts
+get nome(): string { return this._nome; }
+set nome(novoNome: string) { this._nome = novoNome; }
+```
+
+## Validação
+
+Conferir o **sentido** de um valor antes de aceitá-lo, dentro do setter e do construtor. O tipo (`number`) só confere a forma: `-50` e `NaN` são `number`, e só a regra os barra. Visto no módulo 06.
 
 ## Herança
 
@@ -166,7 +184,7 @@ Marca atributos e métodos que pertencem à **classe**, não a cada objeto. Uma 
 
 ## toString()
 
-Método comum que devolve a representação em texto do objeto. Em TypeScript, ao contrário do Java, nem `console.log(objeto)` nem um texto com `${objeto}` o chamam sozinhos: o `console.log` mostra os campos do objeto e o texto vira `[object Object]`. Por isso o chamamos explicitamente. Visto no módulo 05.
+Método comum que devolve a representação em texto do objeto. É chamado sozinho quando o objeto vira texto: `` `${objeto}` ``, `"texto" + objeto` e `String(objeto)`. Sem ele, o resultado é `[object Object]`. Já `console.log(objeto)` **não** o chama: o Node mostra os campos guardados do objeto. Não leva `override`, porque a classe não herda de nenhuma outra. Visto no módulo 05.
 
 ## Igualdade (`===`)
 

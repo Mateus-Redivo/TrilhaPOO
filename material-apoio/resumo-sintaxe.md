@@ -2,7 +2,7 @@
 
 Consulta rápida da sintaxe usada nos módulos, na ordem em que aparece. Para os conceitos, veja o [GLOSSARIO](../GLOSSARIO.md); aqui é só o "como se escreve".
 
-> Esta cola cobre os módulos **00 a 04**, já convertidos. As seções dos demais módulos entram aqui conforme cada módulo for convertido.
+> Esta cola cobre os módulos **00 a 06**, já convertidos. As seções dos demais módulos entram aqui conforme cada módulo for convertido.
 
 ## Verificar e executar (módulo 00)
 
@@ -160,7 +160,87 @@ const d = Desconto.fixo(15);        // chamado pela CLASSE, nao por um objeto
 
 Regras: parâmetro opcional vai sempre no fim; não existe `this(...)` para encadear construtores; `10` e `10.0` são o mesmo `number`, então não dá para sobrecarregar por `int` x `double`.
 
-## Quando o `tsc` reclama (módulos 00 a 04)
+## Encapsulamento: get, set, toString e `#` (módulo 05)
+
+```ts
+export class Pessoa {
+    private _nome: string;                   // campo guardado: private e com "_"
+    private _idade: number;
+
+    constructor(nome: string, idade: number) {
+        this._nome = nome;
+        this._idade = idade;
+    }
+
+    get nome(): string {                     // lido como atributo: pessoa.nome
+        return this._nome;
+    }
+    set nome(novoNome: string) {             // escrito como atributo: pessoa.nome = "Ana"
+        this._nome = novoNome;
+    }
+
+    get idade(): number {                    // sem "set idade": so leitura
+        return this._idade;
+    }
+
+    get dobroDaIdade(): number {             // getter que CALCULA (nao existe campo guardado)
+        return this._idade * 2;
+    }
+
+    toString(): string {                     // sem "override": a classe nao tem extends
+        return `Pessoa [nome=${this._nome}, idade=${this._idade}]`;
+    }
+}
+```
+
+```ts
+console.log(`${pessoa}`);          // chama o toString()
+console.log("x: " + pessoa);       // chama o toString()
+console.log(String(pessoa));       // chama o toString()
+console.log(pessoa);               // NAO chama: mostra os campos guardados
+```
+
+```ts
+class Conta {
+    #saldo: number = 0;              // "private" garantido pelo JavaScript, na execucao
+    get saldo(): number {            // sem conflito de nome: o campo e "#saldo"
+        return this.#saldo;
+    }
+}
+```
+
+`private` e só do `tsc` (`conta["_saldo"]` passa); `#` vale na execução, mas não tem versão `protected`. A trilha usa `private`.
+
+## Validação nos setters (módulo 06)
+
+```ts
+export class Pessoa {
+    private _idade: number = 0;                  // valor seguro de partida (evita TS2564)
+
+    constructor(idade: number) {
+        this.idade = idade;                      // SEM o "_": passa pelo setter e valida
+    }
+
+    set idade(novaIdade: number) {
+        if (!Number.isInteger(novaIdade) || novaIdade < 0 || novaIdade > 150) {
+            console.log(`Erro: idade invalida: ${novaIdade}`);
+            return;                              // recusa: o campo nao muda (set nao devolve valor)
+        }
+        this._idade = novaIdade;
+    }
+}
+```
+
+| Preciso conferir | Use |
+| --- | --- |
+| Inteiro (barra `NaN`, `Infinity`, `30.5`) | `Number.isInteger(x)` |
+| Número finito (barra `NaN` e `Infinity`) | `Number.isFinite(x)` |
+| Texto vazio, ignorando espaços | `texto.trim() === ""` |
+| Texto com algum dígito | `/\d/.test(texto)` |
+
+`NaN < 0` e `NaN > 150` são ambos `false`: só comparar limites deixa o `NaN` passar.
+
+## Quando o `tsc` reclama (módulos 00 a 06)
 
 | Código | Mensagem (resumo) | Causa comum |
 | --- | --- | --- |
@@ -184,7 +264,15 @@ Regras: parâmetro opcional vai sempre no fim; não existe `this(...)` para enca
 | `TS2576` | Property X does not exist on type Y. Did you mean to access the static member | Chamou método `static` pelo objeto em vez da classe |
 | `TS2673` | Constructor of class X is private | `new` fora da classe com `private constructor` |
 | `TS2349` | This expression is not callable | Tentou `this(...)`, que não existe em TypeScript |
+| `TS2300` | Duplicate identifier X | Campo e acessor com o mesmo nome (use `_nome` no campo) |
+| `TS6234` | This expression is not callable because it is a 'get' accessor | Escreveu `pessoa.nome()` em vez de `pessoa.nome` |
+| `TS4112` | This member cannot have an 'override' modifier because its containing class does not extend another class | Escreveu `override toString()` numa classe sem `extends` |
+| `TS18013` | Property #X is not accessible outside class | Leu ou escreveu um `#campo` fora da classe |
+| `TS1095` | A 'set' accessor cannot have a return type annotation | Declarou tipo de retorno num `set` |
+| `TS2408` | Setters cannot return a value | Usou `return false` (ou outro valor) dentro de um `set` |
+
+Já `TS2540` (escrever numa propriedade só de leitura) e `TS2564` (campo sem valor inicial) valem também para getters sem setter e para campos preenchidos só por setters.
 
 ## Seções dos próximos módulos
 
-Encapsulamento, validação, `static`, coleções, entrada de dados, igualdade, herança, polimorfismo, abstração, interfaces e exceções serão adicionados conforme os módulos 05 a 15 forem convertidos.
+`static`, coleções, entrada de dados, igualdade, herança, polimorfismo, abstração, interfaces e exceções serão adicionados conforme os módulos 07 a 15 forem convertidos.

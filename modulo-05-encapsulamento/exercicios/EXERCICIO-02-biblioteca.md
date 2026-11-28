@@ -2,42 +2,43 @@
 
 | Nível | Tempo estimado | Conceitos |
 | --- | --- | --- |
-| 2 de 3 | 1h | classes, objetos, construtores, estado do objeto, getters/setters |
+| 2 de 3 | 1h | classes, objetos, estado do objeto, `get`/`set`, propriedade só de leitura |
 
 ## Objetivo
 
-Modelar duas classes que representam entidades reais e fazer o estado de um objeto mudar ao longo do programa (livro emprestado / devolvido).
+Modelar duas classes que representam entidades reais e fazer o estado de um objeto mudar ao longo do programa (livro emprestado / devolvido). Você também vai decidir qual atributo **não** deve ter setter.
 
 ## Requisitos
 
-### Classe Livro (pacote `model`)
+### Classe Livro (pasta `model/`)
 
-Atributos:
+Atributos (`private`, com `_`):
 
-- `titulo` (String)
-- `autor` (String)
-- `numeroPaginas` (int)
-- `disponivel` (boolean), valor inicial `true`
+- `_titulo` (`string`)
+- `_autor` (`string`)
+- `_numeroPaginas` (`number`)
+- `_disponivel` (`boolean`), valor inicial `true`
 
 Construtor:
 
 - Receba `titulo`, `autor` e `numeroPaginas` como parâmetros.
-- Configure `disponivel` como `true` automaticamente (o chamador não passa esse valor).
+- Configure `_disponivel` como `true` automaticamente (o chamador não passa esse valor).
 
 Métodos:
 
-- `emprestar()`: altera `disponivel` para `false` e imprime mensagem de sucesso; se o livro já estiver emprestado, apenas avisa
-- `devolver()`: altera `disponivel` para `true` e imprime mensagem
+- `emprestar()`: altera `_disponivel` para `false` e imprime mensagem de sucesso; se o livro já estiver emprestado, apenas avisa
+- `devolver()`: altera `_disponivel` para `true` e imprime mensagem; se já estiver disponível, apenas avisa
 - `exibirInfo()`: mostra todas as informações do livro em uma linha
-- Getters e setters para todos os atributos
+- Getters para todos os atributos
+- Setters para `titulo`, `autor` e `numeroPaginas`. **`disponivel` fica só com o getter**: quem muda esse estado são `emprestar()` e `devolver()`, que conferem a situação do livro antes. Um setter deixaria qualquer código de fora marcar um livro como emprestado sem passar por essas regras.
 
-### Classe Usuario (pacote `model`)
+### Classe Usuario (pasta `model/`)
 
-Atributos:
+Atributos (`private`, com `_`):
 
-- `nome` (String)
-- `email` (String)
-- `idade` (int)
+- `_nome` (`string`)
+- `_email` (`string`)
+- `_idade` (`number`)
 
 Construtor:
 
@@ -48,21 +49,23 @@ Métodos:
 - `exibirDados()`: mostra as informações do usuário
 - Getters e setters para todos os atributos
 
-### Classe TesteBiblioteca (pacote `app`)
+### Programa TesteBiblioteca (pasta `app/`)
 
-1. Crie 2 livros diferentes.
-2. Teste emprestar e devolver, imprimindo o livro após cada operação.
-3. Tente emprestar um livro já emprestado.
-4. Crie 1 usuário e exiba seus dados.
+1. Crie 2 livros diferentes e exiba os dois.
+2. Empreste um livro e imprima-o depois da operação.
+3. Tente emprestar de novo o mesmo livro.
+4. Devolva o livro e imprima-o.
+5. Crie 1 usuário e exiba seus dados.
 
 ## Estrutura de pastas
 
 ```text
-model/
-  Livro.java
-  Usuario.java
-app/
-  TesteBiblioteca.java
+minhas-solucoes/modulo-05/ex02/
+  model/
+    Livro.ts
+    Usuario.ts
+  app/
+    TesteBiblioteca.ts
 ```
 
 ## Exemplo de saída
@@ -71,18 +74,21 @@ app/
 === SISTEMA DE BIBLIOTECA ===
 
 1. Criando livros:
-Livro: Programacao em JAVA | Autor: Desconhecido | Paginas: 1024 | Disponivel: true
+Livro: Programacao em TypeScript | Autor: Desconhecido | Paginas: 1024 | Disponivel: true
 Livro: Python | Autor: Floresta | Paginas: 25 | Disponivel: true
 
-2. Testando emprestimos:
-O livro 'Programacao em JAVA' foi emprestado com sucesso!
-Livro: Programacao em JAVA | Autor: Desconhecido | Paginas: 1024 | Disponivel: false
+2. Testando emprestimo:
+O livro 'Programacao em TypeScript' foi emprestado com sucesso!
+Livro: Programacao em TypeScript | Autor: Desconhecido | Paginas: 1024 | Disponivel: false
 
-3. Testando devolucao:
-O livro 'Programacao em JAVA' foi devolvido com sucesso!
-Livro: Programacao em JAVA | Autor: Desconhecido | Paginas: 1024 | Disponivel: true
+3. Emprestando de novo o mesmo livro:
+O livro 'Programacao em TypeScript' nao esta disponivel para emprestimo.
 
-4. Dados do usuario:
+4. Testando devolucao:
+O livro 'Programacao em TypeScript' foi devolvido com sucesso!
+Livro: Programacao em TypeScript | Autor: Desconhecido | Paginas: 1024 | Disponivel: true
+
+5. Dados do usuario:
 Nome: Joao Silva | Email: joao@email.com | Idade: 25
 
 === FIM DO TESTE ===
@@ -90,12 +96,17 @@ Nome: Joao Silva | Email: joao@email.com | Idade: 25
 
 ## Critérios de aceitação
 
+- [ ] `npx tsc --noEmit` passa sem erros e o programa executa com `node`
 - [ ] `disponivel` nasce `true` sem ser passado no construtor
 - [ ] `emprestar()` em livro já emprestado avisa e não "empresta duas vezes"
 - [ ] As mensagens usam o título do livro (nada de mensagem genérica)
-- [ ] Estrutura de pacotes respeitada
+- [ ] `livro.disponivel = false` fora da classe é recusado pelo `tsc` (teste, leia a mensagem e apague a linha)
 - [ ] A saída bate com o roteiro do teste (os textos podem variar, o comportamento não)
 
 ## Desafio extra (opcional)
 
-Adicione um atributo `Livro livroEmprestado` ao `Usuario` e métodos `pegarEmprestado(Livro l)` / `devolverLivro()`, fazendo o usuário só poder ter um livro por vez. É um gostinho de como objetos se relacionam, tema que cresce nos próximos módulos.
+Adicione um atributo `_livroEmprestado` ao `Usuario`, do tipo `Livro | undefined`, e os métodos `pegarEmprestado(livro: Livro)` e `devolverLivro()`, fazendo o usuário só poder ter um livro por vez (antes de usar o atributo, confira se ele é diferente de `undefined`). É um gostinho de como objetos se relacionam, tema que cresce nos próximos módulos.
+
+---
+
+Gabarito: [gabaritos/modulo-05/ex02-biblioteca/](../../gabaritos/modulo-05/ex02-biblioteca/), depois de tentar, não antes.
