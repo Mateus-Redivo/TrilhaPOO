@@ -86,6 +86,14 @@ Roteiro de leitura sugerido:
 
 4. Experimente: crie uma terceira `Pessoa` no `TestePessoa`, chame `fazerAniversario()` nela e prove que as outras duas não mudaram.
 
+> **Novidade do Java 22:** dá para executar um programa de vários arquivos sem chamar o `javac`, apontando para o arquivo que tem o `main`. Dentro da pasta `exemplo`:
+>
+> ```bash
+> java app/TestePessoa.java
+> ```
+>
+> O Java encontra `model/Pessoa.java` e compila tudo na memória. Nas versões anteriores, e para gerar os `.class`, siga com o `javac` do roteiro.
+
 ## Exercícios
 
 1. [EXERCICIO-01-lampada.md](exercicios/EXERCICIO-01-lampada.md) (fixação): uma classe única, com um método que muda o estado do objeto.

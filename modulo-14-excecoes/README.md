@@ -61,6 +61,18 @@ Três blocos, três papéis:
 - `catch`: o plano B; recebe o objeto-exceção com os detalhes do erro.
 - `finally`: a arrumação final, executa COM ou SEM erro (fechar Scanner, arquivo, conexão).
 
+> **Novidade do Java 22:** quando o `catch` não usa o objeto da exceção, o nome da variável pode ser `_`:
+>
+> ```java
+> try {
+>     Integer.parseInt("abc");
+> } catch (NumberFormatException _) {
+>     System.out.println("Isso nao e um numero.");
+> }
+> ```
+>
+> Quem lê entende na hora que o detalhe do erro foi ignorado de propósito. No Java 17 o `catch` precisa de um nome, como `e`, e é assim que a trilha escreve.
+
 ### Exceções são objetos (e isso é ótimo)
 
 Uma exceção personalizada é uma classe como outra qualquer, pode ter atributos, construtor e métodos:

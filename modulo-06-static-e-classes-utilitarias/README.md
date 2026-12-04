@@ -69,7 +69,16 @@ public Pessoa(String nome, int idade) {
 
 Em vez de repetir a lógica de inicialização (e o risco de esquecer de atualizar uma cópia quando mudar a outra), um construtor delega para o outro. Escreva o `this(...)` na **primeira** linha do construtor.
 
-> **E no Java 25?** Do Java 17 ao 24, o compilador exige que `this(...)` venha primeiro. O Java 25 passou a aceitar instruções antes dele, desde que não usem o objeto. A trilha mantém `this(...)` na primeira linha para o código funcionar nas duas versões.
+> **Novidade do Java 25:** o construtor aceita instruções antes do `this(...)`, desde que não usem o objeto:
+>
+> ```java
+> public Pessoa(String nome, int idade) {
+>     System.out.println("Criando " + nome);   // Antes do this(...): só no Java 25
+>     this(nome, idade, ALTURA_PADRAO);
+> }
+> ```
+>
+> Do Java 17 ao 24 o compilador exige que `this(...)` venha primeiro, e a trilha escreve assim para o código funcionar em todas essas versões.
 
 ### Duas camadas de validação (lembrete do módulo anterior)
 

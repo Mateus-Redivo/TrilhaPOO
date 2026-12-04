@@ -42,6 +42,15 @@ flowchart LR
 
 Regra de ouro: **não existe caminho para o atributo que passe por fora da validação**. É isso que garante que o objeto nunca fica num estado inválido.
 
+> **Novidade do Java 21:** quando a regra é **ajustar** o valor ao limite em vez de recusar, `Math.clamp(valor, minimo, maximo)` resolve numa linha:
+>
+> ```java
+> int volume = Math.clamp(150, 0, 100);   // 100
+> int brilho = Math.clamp(-20, 0, 100);   // 0
+> ```
+>
+> No Java 17 o mesmo se escreve `Math.max(0, Math.min(150, 100))`. Escolha com cuidado: ajustar esconde o engano de quem chamou, recusar com mensagem avisa.
+
 ### O construtor também precisa validar
 
 Se só o setter validasse, o construtor ainda poderia criar um objeto com dados inválidos direto, e a validação viraria decoração. A solução: o construtor **não atribui os atributos diretamente**, ele chama os próprios setters:

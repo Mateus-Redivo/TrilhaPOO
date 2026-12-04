@@ -62,6 +62,25 @@ Você poderia escrever uma `Forma` normal, com `calcularArea()` retornando `0` p
 
 Você já viu "abstrair é decidir o que entra no modelo" no [módulo 01](../modulo-01-por-que-poo/). Aqui os dois lados se encontram: além de modelar só o que importa, abstrair também é **programar contra o conceito geral** (`Forma`) sem depender dos detalhes de cada caso (`Circulo`, `Retangulo`). Uma `List<Forma>` aceita qualquer forma futura sem precisar saber, hoje, quais formas vão existir.
 
+> **Novidade do Java 21:** quando as formas são apenas dados, o `switch` consegue abrir um `record` e entregar os valores de dentro dele:
+>
+> ```java
+> sealed interface Figura permits Disco, Placa {}
+>
+> record Disco(double raio) implements Figura {}
+>
+> record Placa(double base, double altura) implements Figura {}
+>
+> static double area(Figura figura) {
+>     return switch (figura) {
+>         case Disco(double raio) -> Math.PI * raio * raio;
+>         case Placa(double base, double altura) -> base * altura;
+>     };
+> }
+> ```
+>
+> `record` declara uma classe só de dados, e `sealed` fecha a lista de tipos aceitos (a `interface` é o assunto do [módulo 13](../modulo-13-interfaces/)). Repare que não há `default`: se entrar um tipo novo no `permits` e faltar o `case`, o código não compila. `record` e `sealed` já existem no 17. O que chegou no 21 foi usá-los dentro do `switch`.
+
 ## Exemplo guiado
 
 - [model/Forma.java](exemplo/model/Forma.java): abstrata, com dois métodos abstratos e dois concretos.

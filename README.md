@@ -18,6 +18,8 @@ Nunca programou antes? Comece pelo [Guia do aluno](GUIA-DO-ALUNO.md).
 | JDK | 17 | 25 (LTS) |
 | Editor | Qualquer editor de texto | VS Code com a extensão Extension Pack for Java |
 
+O código da trilha funciona a partir do JDK 17. Os quadros **Novidade do Java** dentro dos módulos mostram recursos mais novos da linguagem e dizem a versão em que chegaram.
+
 O passo a passo de instalação está no [Guia do aluno](GUIA-DO-ALUNO.md).
 
 ## A trilha de aprendizagem

@@ -38,6 +38,22 @@ for (Aluno aluno : alunos) {
 }
 ```
 
+> **Novidade do Java 21:** as listas ganharam atalhos para as pontas:
+>
+> ```java
+> alunos.getFirst();    // O primeiro, como alunos.get(0)
+> alunos.getLast();     // O último, sem escrever alunos.get(alunos.size() - 1)
+> alunos.reversed();    // A lista vista de trás para frente
+> ```
+
+> **Novidade do Java 25:** `import module java.base;` importa de uma vez os pacotes do módulo `java.base`, entre eles o `java.util`:
+>
+> ```java
+> import module java.base;   // Já traz List e ArrayList
+> ```
+>
+> A trilha segue com um `import` por classe, que funciona no 17 e deixa claro de onde vem cada coisa.
+
 ## Exemplo guiado
 
 - [model/Aluno.java](exemplo/model/Aluno.java): nome, idade e plano, com `toString()`.

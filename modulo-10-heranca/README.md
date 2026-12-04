@@ -68,6 +68,22 @@ public void exibirInfo() {
 
 O padrão "chama `super.metodo()` e acrescenta" é extremamente comum: a filha não reescreve o trabalho da mãe, só o estende.
 
+> **Novidade do Java 25:** o construtor da filha aceita instruções antes do `super(...)`, desde que não usem o objeto. Serve, por exemplo, para ajustar um argumento antes de entregá-lo à mãe:
+>
+> ```java
+> public Carro(String marca, String modelo, int ano, int portas, String combustivel) {
+>     if (ano < 1886) {
+>         System.out.println("Erro: ano invalido: " + ano);
+>         ano = 1886;
+>     }
+>     super(marca, modelo, ano);
+>     this.numeroPortas = portas;
+>     this.tipoCombustivel = combustivel;
+> }
+> ```
+>
+> Do Java 17 ao 24 o `super(...)` precisa ser a primeira linha, e a trilha escreve assim.
+
 ### @Override: o cinto de segurança
 
 A anotação `@Override` pede ao compilador: "confira que estou mesmo sobrescrevendo algo". Sem ela, um erro de digitação (`exibirinfo` com "i" minúsculo) criaria silenciosamente um método NOVO, e a versão da mãe continuaria sendo chamada. Com ela, o compilador acusa na hora. Use sempre.

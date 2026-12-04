@@ -51,6 +51,20 @@ Por enquanto, aceite o `public static void main(String[] args)` como "a porta de
 
 > **Regra de ouro:** o nome do arquivo é igual ao nome da classe `public`. A classe `OlaTurma` mora em `OlaTurma.java`.
 
+> **Novidade do Java 25:** o primeiro programa pode ser bem mais curto. Um arquivo `OlaCurto.java` só com isto já executa:
+>
+> ```java
+> void main() {
+>     IO.println("Ola, turma de POO!");
+> }
+> ```
+>
+> ```bash
+> java OlaCurto.java
+> ```
+>
+> A classe fica implícita e `IO.println` faz o papel do `System.out.println`. A trilha usa a forma completa porque ela funciona desde o Java 17 e mostra a classe, que é o assunto daqui em diante.
+
 ## Exemplo guiado
 
 O código está em [exemplo/](exemplo/):

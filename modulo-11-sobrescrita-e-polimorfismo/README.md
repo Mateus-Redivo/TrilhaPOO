@@ -60,6 +60,18 @@ flowchart TD
 > Trocar escada de `if` por polimorfismo é uma das refatorações do
 > [módulo 15](../modulo-15-refatoracao/).
 
+> **Novidade do Java 21:** o `switch` consegue testar o tipo real do objeto e já entregar uma variável desse tipo:
+>
+> ```java
+> switch (v) {
+>     case Carro carro -> carro.buzinar(2);   // carro já chega com o tipo Carro
+>     case Moto moto -> moto.buzinar();       // moto já chega com o tipo Moto
+>     default -> v.exibirInfo();
+> }
+> ```
+>
+> É a escada de `instanceof` escrita de forma mais limpa. A pergunta do quadro acima continua valendo: se cada tipo faz uma coisa diferente, o lugar disso costuma ser um método sobrescrito.
+
 ## Exemplo guiado
 
 - [model/Veiculo.java](exemplo/model/Veiculo.java): agora com `buzinar()` sobrecarregado (revisão do módulo 03).
