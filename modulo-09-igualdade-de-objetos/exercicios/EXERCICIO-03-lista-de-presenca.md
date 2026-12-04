@@ -45,6 +45,16 @@ Métodos:
 3. Tente registrar de novo um aluno que já está na lista (mesma matrícula, pode ser um objeto `Aluno` novo, não precisa ser o mesmo objeto). Deve avisar e não duplicar.
 4. Crie uma lista solta (`List<Aluno>`) com 5 alunos, sendo que duas matrículas se repetem (crie objetos `Aluno` novos para as repetições, não reaproveite a referência). Passe essa lista para `removerDuplicatas` e imprima o resultado, mostrando que a lista nova tem só 3 alunos.
 
+## Estrutura de pastas
+
+```text
+model/
+  Aluno.java
+  ListaDePresenca.java
+app/
+  TesteListaDePresenca.java
+```
+
 ## Exemplo de saída (trecho)
 
 ```text

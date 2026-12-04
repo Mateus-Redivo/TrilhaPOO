@@ -8,7 +8,7 @@ public class TesteFormas {
     public static void main(String[] args) {
         System.out.println("=== ABSTRACAO EM ACAO ===\n");
 
-        // "new Forma(...)" nao compilaria -- so as filhas concretas podem ser instanciadas.
+        // "new Forma(...)" não compilaria -- só as filhas concretas podem ser instanciadas.
         Forma[] formas = {
             new Retangulo(4.0, 6.0, "Amarelo"),
             new Circulo(3.0, "Rosa"),
@@ -17,7 +17,7 @@ public class TesteFormas {
 
         for (int i = 0; i < formas.length; i++) {
             System.out.println("Forma " + (i + 1) + ":");
-            formas[i].exibirInfo(); // cada uma calcula area/perimetro do seu proprio jeito
+            formas[i].exibirInfo(); // Cada uma calcula área/perímetro do seu próprio jeito
             System.out.println();
         }
 

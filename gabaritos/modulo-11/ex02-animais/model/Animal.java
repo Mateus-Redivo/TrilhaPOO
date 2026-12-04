@@ -13,7 +13,7 @@ public class Animal {
         System.out.println(nome + " faz um som generico.");
     }
 
-    // Sobrecarga: repete emitirSom() varias vezes
+    // Sobrecarga: repete emitirSom() várias vezes
     public void emitirSom(int vezes) {
         for (int i = 0; i < vezes; i++) {
             emitirSom();

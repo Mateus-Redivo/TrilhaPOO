@@ -14,9 +14,9 @@ public class Estacionamento {
         this.vaga3 = new Vaga(3);
     }
 
-    // Repare: nao precisamos perguntar a nenhuma Vaga qual e o seu numero
-    // (isso exigiria um getter). O Estacionamento ja sabe, porque foi ele
-    // mesmo quem criou cada vaga com aquele numero no construtor.
+    // Repare: não precisamos perguntar a nenhuma Vaga qual é o seu número
+    // (isso exigiria um getter). O Estacionamento já sabe, porque foi ele
+    // mesmo quem criou cada vaga com aquele número no construtor.
     public void estacionarEm(int numeroDaVaga, String placa) {
         if (numeroDaVaga == 1) {
             vaga1.ocupar(placa);

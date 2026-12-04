@@ -11,10 +11,10 @@ public class ContaCorrente extends Conta {
 
     /*
      * Decisão do item 3 do enunciado: tratamos AQUI com try/catch, em vez de
-     * propagar com throws. Motivo: o fechamento mensal processa varias contas em
+     * propagar com throws. Motivo: o fechamento mensal processa várias contas em
      * sequência — uma conta sem saldo para a tarifa não deve interromper as
      * demais. A tarifa não descontada vira um aviso (num sistema real, seria
-     * registrada como pendencia). Se propagassemos, o throws contaminaria
+     * registrada como pendência). Se propagássemos, o throws contaminaria
      * processarFimDeMes, o Banco e o Main, espalhando um problema que sabemos
      * resolver aqui mesmo.
      */

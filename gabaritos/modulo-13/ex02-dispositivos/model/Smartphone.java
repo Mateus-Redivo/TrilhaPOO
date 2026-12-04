@@ -45,7 +45,7 @@ public class Smartphone implements Conectavel, Carregavel {
         }
         nivelBateria += minutos; // 1% por minuto
         if (nivelBateria > 100) {
-            nivelBateria = 100; // trava em 100
+            nivelBateria = 100; // Trava em 100
         }
     }
 

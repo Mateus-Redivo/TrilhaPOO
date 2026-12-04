@@ -36,6 +36,15 @@ Métodos:
 5. Crie `Ponto c = new Ponto(5, 4);` (só o `x` diferente) e imprima `a.equals(c)` (deve ser `false`).
 6. Compare `a.equals(null)`: deve devolver `false`, não lançar exceção.
 
+## Estrutura de pastas
+
+```text
+model/
+  Ponto.java
+app/
+  TestePonto.java
+```
+
 ## Exemplo de saída
 
 ```text

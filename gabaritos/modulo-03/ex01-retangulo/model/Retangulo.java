@@ -9,13 +9,13 @@ public class Retangulo {
         this.altura = altura;
     }
 
-    // Sobrecarga: um valor so, vira quadrado
+    // Sobrecarga: um valor só, vira quadrado
     public Retangulo(double lado) {
         this.largura = lado;
         this.altura = lado;
     }
 
-    // Sobrecarga: sem parametros, valores padrao
+    // Sobrecarga: sem parâmetros, valores padrão
     public Retangulo() {
         this.largura = 1.0;
         this.altura = 1.0;

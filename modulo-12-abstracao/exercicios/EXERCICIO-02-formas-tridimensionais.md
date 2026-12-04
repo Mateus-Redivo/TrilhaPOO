@@ -52,6 +52,28 @@ Método concreto:
 3. Num único laço, chame `exibirInfo()` de cada um.
 4. No mesmo laço (ou em outro), some o volume de todos e exiba o volume total.
 
+## Estrutura de pastas
+
+```text
+model/
+  FormaTridimensional.java
+  Cubo.java
+  Esfera.java
+  Cilindro.java
+app/
+  TesteFormas3D.java
+```
+
+## Exemplo de saída
+
+```text
+Cubo | volume: 27.0 | area: 54.0
+Esfera | volume: 33.510321638291124 | area: 50.26548245743669
+Cilindro | volume: 62.83185307179586 | area: 87.96459430051421
+
+Volume total: 123.342174710087
+```
+
 ## Critérios de aceitação
 
 - [ ] `FormaTridimensional` tem DOIS métodos abstratos, ambos implementados nas três filhas

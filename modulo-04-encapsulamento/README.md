@@ -21,7 +21,7 @@ Ao final deste módulo você será capaz de:
 Se `idade` fosse `public`, qualquer linha do programa poderia fazer:
 
 ```java
-maria.idade = -50;   // e nada impede
+maria.idade = -50;   // E nada impede
 ```
 
 Num programa com milhares de linhas, encontrar QUEM estragou o dado é um pesadelo. O encapsulamento resolve invertendo o controle: **o próprio objeto é o guardião dos seus dados**, e o acesso de fora só acontece através de métodos que o objeto escolhe expor.

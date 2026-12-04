@@ -19,11 +19,11 @@ public class TesteEletrodomesticos {
         microondas.exibirInfo();
 
         System.out.println();
-        geladeira.resfriar(3); // de 4 para 1, ok
-        geladeira.resfriar(15); // deixaria -14, recusa
+        geladeira.resfriar(3); // De 4 para 1, ok
+        geladeira.resfriar(15); // Deixaria -14, recusa
 
         System.out.println();
-        microondas.aquecer(5); // ok
-        microondas.aquecer(20); // acima do maximo, recusa
+        microondas.aquecer(5); // Ok
+        microondas.aquecer(20); // Acima do máximo, recusa
     }
 }

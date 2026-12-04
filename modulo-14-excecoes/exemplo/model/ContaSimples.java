@@ -3,7 +3,7 @@ package model;
 import exception.SaldoInsuficienteException;
 import exception.ValorInvalidoException;
 
-// Compare com a Conta do módulo 10: lá, um saque inválido é IGNORADO
+// Compare com a Conta do módulo 16: lá, um saque inválido é IGNORADO
 // silenciosamente (o if simplesmente não faz nada). Aqui, a conta AVISA
 // quem chamou que algo deu errado, lançando uma exceção.
 public class ContaSimples {

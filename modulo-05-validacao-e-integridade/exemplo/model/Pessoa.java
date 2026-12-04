@@ -7,13 +7,13 @@ public class Pessoa {
     private double altura;
 
     /*
-     * O construtor NAO atribui os atributos diretamente: ele passa pelos
-     * setters, que sao os unicos donos da validacao. E isso que garante que
-     * a pessoa nunca nasce num estado invalido.
+     * O construtor NÃO atribui os atributos diretamente: ele passa pelos
+     * setters, que são os únicos donos da validação. É isso que garante que
+     * a pessoa nunca nasce num estado inválido.
      */
     public Pessoa(String nome, int idade, double altura) {
         // Valores seguros de partida: se algum argumento for recusado,
-        // o objeto continua integro em vez de ficar com nome nulo ou idade errada
+        // o objeto continua íntegro em vez de ficar com nome nulo ou idade errada
         this.nome = "Sem nome";
         this.idade = 0;
         this.altura = 1.70;
@@ -40,14 +40,14 @@ public class Pessoa {
     }
 
     /*
-     * Setters: a "alfandega" do objeto.
-     * Valor invalido e recusado com uma mensagem e o atributo NAO muda.
+     * Setters: a "alfândega" do objeto.
+     * Valor inválido é recusado com uma mensagem e o atributo NÃO muda.
      */
 
     public void setNome(String nome) {
         if (nome == null || nome.trim().isEmpty() || nome.matches(".*\\d+.*")) {
             System.out.println("Erro: nome invalido (vazio ou com numeros).");
-            return; // recusa o valor, o atributo nao muda
+            return; // Recusa o valor, o atributo não muda
         }
         this.nome = nome;
     }

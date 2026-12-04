@@ -16,9 +16,9 @@ public class Livro {
     public void emprestar() {
         if (disponivel) {
             disponivel = false;
-            System.out.println("Livro '" + titulo + "' foi emprestado com sucesso!");
+            System.out.println("O livro '" + titulo + "' foi emprestado com sucesso!");
         } else {
-            System.out.println("Livro '" + titulo + "' nao esta disponivel para emprestimo.");
+            System.out.println("O livro '" + titulo + "' nao esta disponivel para emprestimo.");
         }
     }
     

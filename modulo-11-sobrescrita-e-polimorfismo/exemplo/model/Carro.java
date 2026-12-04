@@ -8,7 +8,7 @@ public class Carro extends Veiculo {
         this.numeroPortas = numeroPortas;
     }
 
-    // Sobrescrita: mesma assinatura de Veiculo.acelerar, comportamento proprio
+    // Sobrescrita: mesma assinatura de Veiculo.acelerar, comportamento próprio
     @Override
     public void acelerar(double incremento) {
         System.out.println("Carro " + marca + " " + modelo + " esta acelerando...");

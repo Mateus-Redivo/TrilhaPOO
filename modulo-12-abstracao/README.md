@@ -20,7 +20,7 @@ Ao final deste módulo você será capaz de:
 
 ```java
 public abstract class Forma {
-    public abstract double calcularArea();   // sem corpo: cada filha implementa
+    public abstract double calcularArea();   // Sem corpo: cada filha implementa
 }
 ```
 

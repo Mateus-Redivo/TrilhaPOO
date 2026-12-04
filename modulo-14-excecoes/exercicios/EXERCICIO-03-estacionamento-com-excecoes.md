@@ -41,12 +41,37 @@ Métodos:
 4. Saia usando `"TK-012"` (deve funcionar, liberando a vaga 12).
 5. Tente sair usando um ticket mal formatado, como `"abc"`. Como `TicketInvalidoException` é unchecked, decida: você vai deixar o programa quebrar aqui de propósito, ou vai colocar um `try/catch` mesmo sem ser obrigado? Justifique sua escolha num comentário.
 
+## Estrutura de pastas
+
+```text
+exception/
+  VagaOcupadaException.java
+  TicketInvalidoException.java
+model/
+  Estacionamento.java
+app/
+  TesteEstacionamento.java
+```
+
+## Exemplo de saída
+
+```text
+Entrada confirmada na vaga 12.
+Falha na vaga 12
+Saida confirmada da vaga 12.
+Erro: Ticket invalido: abc
+```
+
 ## Critérios de aceitação
 
 - [ ] `VagaOcupadaException` é checked e tem um atributo próprio (`numeroDaVaga`) acessível por getter
 - [ ] `TicketInvalidoException` é unchecked; o método `sair` NÃO precisa (nem deve) declarar `throws` para ela
 - [ ] O `catch` do passo 3 usa `e.getNumeroDaVaga()`, não um número reescrito manualmente
 - [ ] O comentário do passo 5 justifica a decisão de tratar ou não a exceção unchecked
+
+## Dica
+
+Para conferir o formato do ticket e extrair o número dele, olhe os métodos `matches` e `substring` de `String`.
 
 ## Para pensar (traga para a aula)
 

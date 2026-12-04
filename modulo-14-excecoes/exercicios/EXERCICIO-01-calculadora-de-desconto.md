@@ -27,6 +27,17 @@ Método:
 2. Chame `aplicarDesconto(200.0, 150.0)` (percentual inválido) do mesmo jeito, e confirme que o `catch` captura a exceção e imprime a mensagem dela (`e.getMessage()`).
 3. Em AMBOS os casos (sucesso e erro), um bloco `finally` deve imprimir `"Calculo finalizado."`. Confirme isso rodando os dois cenários.
 
+## Estrutura de pastas
+
+```text
+exception/
+  PercentualInvalidoException.java
+model/
+  CalculadoraDeDesconto.java
+app/
+  TesteCalculadora.java
+```
+
 ## Exemplo de saída
 
 ```text

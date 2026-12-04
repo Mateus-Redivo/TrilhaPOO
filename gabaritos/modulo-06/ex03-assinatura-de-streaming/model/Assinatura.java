@@ -10,7 +10,7 @@ public class Assinatura {
     private double precoMensal;
     private int diasTesteGratis;
 
-    // Construtor completo: o unico que atribui direto, o "fim" da cadeia
+    // Construtor completo: o único que atribui direto, o "fim" da cadeia
     public Assinatura(String plano, double precoMensal, int diasTesteGratis) {
         if (!ValidacoesAssinatura.planoValido(plano)) {
             System.out.println("Erro: plano \"" + plano + "\" invalido, usando Padrao.");
@@ -21,12 +21,12 @@ public class Assinatura {
         this.diasTesteGratis = diasTesteGratis;
     }
 
-    // Nivel 2 da cadeia: preenche preco padrao do plano e usa a constante de dias
+    // Nível 2 da cadeia: preenche preço padrão do plano e usa a constante de dias
     public Assinatura(String plano) {
         this(plano, ValidacoesAssinatura.precoPadraoDoPlano(plano), DIAS_TESTE_PADRAO);
     }
 
-    // Nivel 1 da cadeia (topo): delega tudo para o de um parametro
+    // Nível 1 da cadeia (topo): delega tudo para o de um parâmetro
     public Assinatura() {
         this("Padrao");
     }

@@ -1,4 +1,4 @@
-// CODIGO INICIAL DO EXERCICIO. Sua missao esta em EXERCICIO-01-recibo-de-compra.md.
+// CÓDIGO INICIAL DO EXERCÍCIO. Sua missão está em EXERCICIO-01-recibo-de-compra.md.
 public class ReciboDeCompra {
 
     public static void main(String[] args) {

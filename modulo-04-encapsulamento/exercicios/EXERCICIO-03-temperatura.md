@@ -35,6 +35,15 @@ Métodos:
 3. Use `setCelsius` para mudar a temperatura para `0.0`.
 4. Imprima de novo e confirme que `getFahrenheit()` e `getKelvin()` mudaram junto, mesmo sem você ter "setado" Fahrenheit ou Kelvin em lugar nenhum.
 
+## Estrutura de pastas
+
+```text
+model/
+  Temperatura.java
+app/
+  TesteTemperatura.java
+```
+
 ## Exemplo de saída
 
 ```text
@@ -53,6 +62,10 @@ Temperatura [celsius=0.0, fahrenheit=32.0, kelvin=273.15]
 - [ ] `getFahrenheit()` e `getKelvin()` calculam o valor toda vez que são chamados, a partir de `celsius`
 - [ ] Depois de `setCelsius(0.0)`, os três getters refletem o novo valor sem nenhuma outra chamada
 - [ ] `toString()` reaproveita os getters em vez de repetir as fórmulas
+
+## Dica
+
+Se bater a vontade de criar um atributo `fahrenheit`, pare: o getter pode fazer a conta na hora de responder.
 
 ## Por que isso importa
 

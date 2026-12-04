@@ -8,11 +8,13 @@
 
 Este é o refatoramento que o [módulo 11](../../modulo-11-sobrescrita-e-polimorfismo/) só apontou como "cheiro de código", sem resolver. Agora você tem as ferramentas (herança, classe abstrata, polimorfismo) para resolver de verdade.
 
-## O ponto de partida
+## Requisitos
+
+### O ponto de partida
 
 Abra [codigo-inicial-formas/CalculadoraDeFormas.java](codigo-inicial-formas/CalculadoraDeFormas.java). Repare: a mesma escada `if (tipo.equals("circulo")) { ... } else if (tipo.equals("quadrado")) { ... }` aparece **duas vezes**, uma para área, outra para perímetro. Se alguém adicionar um `"triangulo"` e esquecer de atualizar uma das duas escadas, o programa continua compilando e rodando, só que mente sobre um dos dois valores.
 
-## O que fazer
+### O que fazer
 
 1. Compile e execute o código inicial. Anote a saída exata (ela é a sua referência).
 2. Crie uma classe abstrata `Forma` (pacote `model`) com atributo `medida` (double), construtor, e dois métodos abstratos: `calcularArea()` e `calcularPerimetro()`.
@@ -33,12 +35,26 @@ app/
   TesteFormas.java
 ```
 
+## Exemplo de saída
+
+Saída do código inicial, que serve de referência para os números:
+
+```text
+circulo (medida=3.0): area=28.274333882308138, perimetro=18.84955592153876
+quadrado (medida=4.0): area=16.0, perimetro=16.0
+circulo (medida=5.0): area=78.53981633974483, perimetro=31.41592653589793
+```
+
 ## Critérios de aceitação
 
 - [ ] Não existe mais NENHUM `if (tipo.equals(...))` no projeto refatorado
 - [ ] Os números de área e perímetro batem com a saída original, forma por forma
 - [ ] `Triangulo` foi adicionada sem alterar `Forma`, `Circulo`, `Quadrado` nem o laço do `main`
 - [ ] O laço do `main` usa só o tipo `Forma`
+
+## Dica
+
+Escreva `Forma` e `Circulo` primeiro e compare os números do primeiro círculo com a saída anotada antes de seguir.
 
 ## Para pensar (traga para a aula)
 

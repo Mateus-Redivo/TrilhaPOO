@@ -22,10 +22,10 @@ Um array comum (`Aluno[10]`) tem tamanho fixo. O `ArrayList` cresce sozinho:
 
 ```java
 List<Aluno> alunos = new ArrayList<>();
-alunos.add(new Aluno("Ana", 25, 1));   // guarda
-alunos.get(0);                          // pega pelo indice
-alunos.size();                          // quantos tem
-alunos.remove(0);                       // remove pelo indice
+alunos.add(new Aluno("Ana", 25, 1));   // Guarda
+alunos.get(0);                          // Pega pelo índice
+alunos.size();                          // Quantos tem
+alunos.remove(0);                       // Remove pelo índice
 ```
 
 O `<Aluno>` (generics) avisa ao compilador: "esta lista só aceita `Aluno`". Tentar adicionar outra coisa nem compila: mais um erro pego de graça, antes de executar.
@@ -34,7 +34,7 @@ Para percorrer, o for-each é o mais legível:
 
 ```java
 for (Aluno aluno : alunos) {
-    System.out.println(aluno);   // usa o toString() de Aluno
+    System.out.println(aluno);   // Usa o toString() de Aluno
 }
 ```
 
@@ -48,6 +48,14 @@ cd exemplo
 javac -d bin model/*.java app/*.java
 java -cp bin app.TesteColecoes
 ```
+
+Roteiro de leitura:
+
+1. Em `Aluno.java`, veja o `toString()`, que é o que aparece quando a lista é impressa.
+2. Em `TesteColecoes.java`, acompanhe quantos alunos a lista tem depois de cada operação.
+3. Preveja o que sobra depois do `remove`, execute e confira.
+
+Experimente: peça `alunos.get(10)` numa lista que tem poucos alunos, execute e leia a exceção. Depois tente `alunos.add("Ana")` e veja o compilador recusar antes de executar.
 
 ## Exercícios
 

@@ -54,14 +54,14 @@ Duas formas, dois usos:
 
 ```java
 public Carro(String marca, String modelo, int ano, int portas, String combustivel) {
-    super(marca, modelo, ano);   // 1) executa o construtor de Veiculo PRIMEIRO
+    super(marca, modelo, ano);   // 1) Executa o construtor de Veiculo PRIMEIRO
     this.numeroPortas = portas;
     this.tipoCombustivel = combustivel;
 }
 
 @Override
 public void exibirInfo() {
-    super.exibirInfo();          // 2) reaproveita a versao da mae...
+    super.exibirInfo();          // 2) Reaproveita a versão da mãe...
     System.out.println("Portas: " + numeroPortas);   // ...e complementa
 }
 ```
@@ -84,7 +84,13 @@ javac -d bin model/*.java app/*.java
 java -cp bin app.TesteHeranca
 ```
 
-Experimentos que valem a pena:
+Roteiro de leitura:
+
+1. Em `Veiculo.java`, anote o que toda filha vai receber pronto.
+2. Em `Carro.java`, separe o que é herdado, o que é sobrescrito e o que é novo.
+3. Em `TesteHeranca.java`, preveja qual versão de cada método será executada, execute e confira.
+
+Experimente:
 
 1. Comente o `super(marca, modelo, ano)` no construtor de `Carro` e compile. Leia o erro: o Java EXIGE que a mãe seja construída.
 2. Remova o `@Override` de `acelerar` e renomeie para `acellerar`. Compila? Sim. Funciona como esperado? Não. Recoloque o `@Override` e veja o compilador salvar você.

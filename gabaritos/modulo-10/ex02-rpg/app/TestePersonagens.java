@@ -47,7 +47,9 @@ public class TestePersonagens {
         System.out.println("Personagem criado como Guerreiro:");
         guerreiroPolimorfico.exibirInfo();
         System.out.println("Usando habilidade:");
-        guerreiroPolimorfico.usarHabilidade(); // Chama a versão do Guerreiro
+        // Executa a versão do Guerreiro: o que decide é o objeto real (criado com
+        // new Guerreiro), e não o tipo da variável (Personagem).
+        guerreiroPolimorfico.usarHabilidade();
 
         System.out.println("\n=== FIM DO TESTE ===");
     }

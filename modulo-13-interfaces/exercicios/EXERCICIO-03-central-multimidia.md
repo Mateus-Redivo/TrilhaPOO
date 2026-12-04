@@ -47,12 +47,45 @@ Combinar três interfaces numa única classe, usar uma constante declarada na in
 3. Monte uma `List<Gravavel>` com quem pode gravar (`Microfone` e `Smartphone`) e chame `gravar(...)` de cada um.
 4. Chame `compartilhar(...)` diretamente no `Smartphone` (só ele tem essa capacidade).
 
+## Estrutura de pastas
+
+```text
+model/
+  Reproduzivel.java
+  Gravavel.java
+  Compartilhavel.java
+  CaixaDeSom.java
+  Microfone.java
+  Smartphone.java
+app/
+  TesteCentral.java
+```
+
+## Exemplo de saída
+
+```text
+--- Reproduzivel ---
+Caixa JBL tocando (volume maximo suportado: 100)
+Galaxy S24 tocando (volume maximo suportado: 100)
+
+--- Gravavel ---
+Microfone de estudio gravando: nota de voz
+Galaxy S24 gravando: nota de voz
+
+--- Compartilhavel (so o Smartphone) ---
+Galaxy S24 compartilhando com grupo da familia
+```
+
 ## Critérios de aceitação
 
 - [ ] `Smartphone` implementa as três interfaces e todos os métodos delas
 - [ ] `VOLUME_MAXIMO` é usado a partir de `CaixaDeSom` sem `Reproduzivel.VOLUME_MAXIMO` explícito (o nome sozinho já funciona, por herança de interface)
 - [ ] As listas dos passos 2 e 3 usam só os tipos de interface, sem `instanceof`
 - [ ] Cada uma das três classes tem um comentário explicando por que interface foi a ferramenta certa (em vez de classe abstrata), usando a tabela de decisão do módulo
+
+## Dica
+
+Declare as três interfaces primeiro. Ao escrever o `Smartphone`, agrupe os métodos com um comentário indicando de qual contrato cada grupo veio.
 
 ## Para pensar (traga para a aula)
 

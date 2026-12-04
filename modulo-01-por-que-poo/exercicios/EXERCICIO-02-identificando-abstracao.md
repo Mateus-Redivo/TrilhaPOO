@@ -1,4 +1,4 @@
-# Exercício 02 — Identificando abstração
+# Exercício 02 — Identificando abstração (aplicação)
 
 | Nível | Tempo estimado | Conceitos |
 | --- | --- | --- |
@@ -40,6 +40,10 @@ Mesma tarefa.
 - [ ] Cada domínio tem pelo menos dois atributos explicitamente excluídos, com justificativa
 - [ ] A pergunta sobre o atributo "universal" está respondida com um exemplo concreto
 - [ ] A pergunta sobre o atributo "exclusivo de um domínio" está respondida com um exemplo concreto
+
+## Dica
+
+Para cada atributo, pergunte: o sistema deixaria de cumprir a tarefa se este dado fosse apagado? Se a resposta for não, ele provavelmente fica de fora.
 
 ---
 

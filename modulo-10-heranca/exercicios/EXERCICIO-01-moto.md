@@ -39,9 +39,36 @@ app/
   TesteMoto.java (novo)
 ```
 
+## Exemplo de saída
+
+```text
+Marca: Honda
+Modelo: CB 500
+Ano: 2024
+Velocidade: 0.0 km/h
+Cilindradas: 500
+Tem bau: Sim
+Vrum vrum vrum!
+
+Velocidade baixa demais para empinar: acelere acima de 20 km/h.
+
+Acelerando... Velocidade atual: 30.0 km/h
+A moto empinou! Segura firme!
+
+Freando... Velocidade atual: 20.0 km/h
+```
+
 ## Critérios de aceitação
 
 - [ ] `Moto` não redeclara nenhum atributo que já existe em `Veiculo`
 - [ ] Construtor usa `super(...)` na primeira linha
 - [ ] As duas sobrescritas têm `@Override`
 - [ ] `empinar()` usa o getter/atributo herdado de velocidade para decidir
+
+## Dica
+
+Escreva primeiro o construtor e compile: se o `super(...)` estiver errado, o erro aparece logo. Para `empinar()`, veja o que a classe mãe oferece para consultar a velocidade.
+
+---
+
+Gabarito: [gabaritos/modulo-10/ex01-moto/](../../gabaritos/modulo-10/ex01-moto/), depois de tentar, não antes.

@@ -1,8 +1,8 @@
 package model;
 
-// Interface, e nao classe abstrata: Smartphone precisa de TRES capacidades
-// ao mesmo tempo (tocar, gravar, compartilhar). Com classe abstrata so
-// poderia herdar de uma; com interface, implementa as tres sem conflito.
+// Interface, e não classe abstrata: Smartphone precisa de TRÊS capacidades
+// ao mesmo tempo (tocar, gravar, compartilhar). Com classe abstrata só
+// poderia herdar de uma; com interface, implementa as três sem conflito.
 public class Smartphone implements Reproduzivel, Gravavel, Compartilhavel {
     private String nome;
 

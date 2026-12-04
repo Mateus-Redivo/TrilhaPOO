@@ -13,6 +13,6 @@ public class ContaCorrente extends Conta {
 
     @Override
     public void processarFimDeMes() {
-        descontarTarifaMensal(); // reaproveita o método que já existia
+        descontarTarifaMensal(); // Reaproveita o método que já existia
     }
 }

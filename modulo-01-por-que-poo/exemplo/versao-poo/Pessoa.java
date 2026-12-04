@@ -5,8 +5,8 @@
 public class Pessoa {
 
     private String nome;
-    private double peso;   // em quilogramas
-    private double altura; // em metros
+    private double peso;   // Em quilogramas
+    private double altura; // Em metros
 
     public Pessoa(String nome, double peso, double altura) {
         this.nome = nome;

@@ -1,6 +1,6 @@
 package model;
 
-// Adicionada no passo 6 do exercicio, sem tocar em Forma, Circulo,
+// Adicionada no passo 6 do exercício, sem tocar em Forma, Circulo,
 // Quadrado nem no laço do main -- a prova de que o "cheiro" sumiu.
 public class Triangulo extends Forma {
     private double base;
@@ -10,7 +10,7 @@ public class Triangulo extends Forma {
     private double lado3;
 
     public Triangulo(double base, double altura, double lado1, double lado2, double lado3) {
-        super(base); // "medida" herdada nao e usada aqui, o triangulo tem seus proprios campos
+        super(base); // "medida" herdada não é usada aqui, o triângulo tem seus próprios campos
         this.base = base;
         this.altura = altura;
         this.lado1 = lado1;

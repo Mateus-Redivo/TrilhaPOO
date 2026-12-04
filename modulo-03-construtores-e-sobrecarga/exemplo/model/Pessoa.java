@@ -6,22 +6,22 @@ public class Pessoa {
     private int idade;
     private double altura;
 
-    // Construtor que recebe nome e idade; altura fica com um valor padrao
+    // Construtor que recebe nome e idade; altura fica com um valor padrão
     public Pessoa(String nome, int idade) {
         this.nome = nome;
         this.idade = idade;
         this.altura = 1.70;
     }
 
-    // Construtor sobrecarregado: mesmo nome "Pessoa", mas com um parametro a mais.
-    // O Java escolhe qual construtor chamar pelo NUMERO e TIPO dos argumentos.
+    // Construtor sobrecarregado: mesmo nome "Pessoa", mas com um parâmetro a mais.
+    // O Java escolhe qual construtor chamar pelo NÚMERO e TIPO dos argumentos.
     public Pessoa(String nome, int idade, double altura) {
         this.nome = nome;
         this.idade = idade;
         this.altura = altura;
     }
 
-    // Outra sobrecarga: sem nenhum parametro, valores padrao para tudo
+    // Outra sobrecarga: sem nenhum parâmetro, valores padrão para tudo
     public Pessoa() {
         this.nome = "Carlos";
         this.idade = 20;

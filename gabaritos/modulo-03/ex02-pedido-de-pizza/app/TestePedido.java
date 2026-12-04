@@ -6,9 +6,9 @@ import model.Pizza;
 public class TestePedido {
 
     public static void main(String[] args) {
-        Pizza calabresa = new Pizza("Calabresa", "grande");  // construtor (String, String)
-        Pizza marguerita = new Pizza("Marguerita");           // construtor (String) -- tamanho vira "media"
-        Pizza padrao = new Pizza();                           // construtor () -- Mussarela, media
+        Pizza calabresa = new Pizza("Calabresa", "grande");  // Construtor (String, String)
+        Pizza marguerita = new Pizza("Marguerita");           // Construtor (String) -- tamanho vira "media"
+        Pizza padrao = new Pizza();                           // Construtor () -- Mussarela, media
 
         Pedido pedido = new Pedido(1001, calabresa, marguerita);
         pedido.exibirPedido();

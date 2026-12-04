@@ -10,7 +10,7 @@ public class TesteProduto {
         Produto caderno = new Produto("Caderno", 25.9, 10);
         Produto caneta = new Produto("Caneta", 3.5, 100);
 
-        // 2. Impressao via toString
+        // 2. Impressão via toString
         System.out.println(caderno);
         System.out.println(caneta);
 

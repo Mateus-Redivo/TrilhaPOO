@@ -12,7 +12,7 @@ public class TesteEstacionamento {
         System.out.println();
 
         estacionamento.estacionarEm(2, "ABC1234");
-        estacionamento.estacionarEm(2, "XYZ9876"); // deve avisar que ja esta ocupada
+        estacionamento.estacionarEm(2, "XYZ9876"); // Deve avisar que já está ocupada
         System.out.println();
 
         estacionamento.liberarVaga(2);

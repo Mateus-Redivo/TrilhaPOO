@@ -77,6 +77,7 @@ Livro: Python | Autor: Floresta | Paginas: 25 | Disponivel: true
 2. Testando emprestimos:
 O livro 'Programacao em JAVA' foi emprestado com sucesso!
 Livro: Programacao em JAVA | Autor: Desconhecido | Paginas: 1024 | Disponivel: false
+O livro 'Programacao em JAVA' nao esta disponivel para emprestimo.
 
 3. Testando devolucao:
 O livro 'Programacao em JAVA' foi devolvido com sucesso!
@@ -96,6 +97,14 @@ Nome: Joao Silva | Email: joao@email.com | Idade: 25
 - [ ] Estrutura de pacotes respeitada
 - [ ] A saída bate com o roteiro do teste (os textos podem variar, o comportamento não)
 
+## Dica
+
+Comece pelo `Livro` sozinho e teste `emprestar()` e `devolver()` antes de criar o `Usuario`. Dentro de `emprestar()`, a primeira coisa a fazer é olhar o valor atual de `disponivel`.
+
 ## Desafio extra (opcional)
 
 Adicione um atributo `Livro livroEmprestado` ao `Usuario` e métodos `pegarEmprestado(Livro l)` / `devolverLivro()`, fazendo o usuário só poder ter um livro por vez. É um gostinho de como objetos se relacionam, tema que cresce nos próximos módulos.
+
+---
+
+Gabarito: [gabaritos/modulo-04/ex02-biblioteca/](../../gabaritos/modulo-04/ex02-biblioteca/), depois de tentar, não antes.

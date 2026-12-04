@@ -1,23 +1,23 @@
 package model;
 
-// Classe base para construir formas geometricas
+// Classe base para construir formas geométricas
 public abstract class Forma {
     protected String nome;
     protected String cor;
 
-    // Construtor protegido para evitar instancia direta
+    // Construtor protegido para evitar instância direta
     protected Forma(String nome, String cor) {
         this.nome = nome;
         this.cor = cor;
     }
 
-    // Metodos abstratos: a Forma generica NAO SABE calcular area nem perimetro.
-    // Cada classe filha (Circulo, Retangulo...) e OBRIGADA a implementar os dois.
+    // Métodos abstratos: a Forma genérica NÃO SABE calcular área nem perímetro.
+    // Cada classe filha (Circulo, Retangulo...) é OBRIGADA a implementar os dois.
     public abstract double calcularArea();
 
     public abstract double calcularPerimetro();
 
-    // Sobrecarga (revisao do modulo 03)
+    // Sobrecarga (revisão do módulo 03)
     public void pintar(String novaCor) {
         this.cor = novaCor;
         System.out.println(nome + " foi pintado(a) de " + novaCor);
@@ -28,7 +28,7 @@ public abstract class Forma {
         System.out.println(nome + " foi pintado(a) de Branco (cor padrao)");
     }
 
-    // Metodo concreto que pode ser sobrescrito (revisao do modulo 11)
+    // Método concreto que pode ser sobrescrito (revisão do módulo 11)
     public void exibirInfo() {
         System.out.println("=== Informacoes da Forma ===");
         System.out.println("Nome: " + nome);

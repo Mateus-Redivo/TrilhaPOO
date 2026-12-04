@@ -62,6 +62,24 @@ app/
   TesteLoja.java
 ```
 
+## Exemplo de saída
+
+```text
+--- Estoque de Papelaria Central ---
+Produto [nome=Caderno, preco=25.9, quantidadeEmEstoque=10]
+Produto [nome=Caneta, preco=3.5, quantidadeEmEstoque=100]
+
+Vendidas 4 unidades de Caderno. Total: 103.6
+Venda recusada: estoque insuficiente de Caderno (disponivel: 6, pedido: 50).
+
+Erro: preco invalido (-5.0). Deve ser maior que zero.
+Produto com preco invalido nasceu como: Produto [nome=Borracha, preco=0.01, quantidadeEmEstoque=20]
+
+--- Estoque de Papelaria Central ---
+Produto [nome=Caderno, preco=25.9, quantidadeEmEstoque=6]
+Produto [nome=Caneta, preco=3.5, quantidadeEmEstoque=100]
+```
+
 ## Critérios de aceitação
 
 - [ ] `Produto` nunca aceita `preco <= 0` nem `quantidadeEmEstoque < 0`, nem pelo construtor nem pelo setter

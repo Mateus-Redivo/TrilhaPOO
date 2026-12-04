@@ -42,11 +42,38 @@ Método concreto:
 3. Para uma distância de `60` km, calcule e exiba o tempo de viagem de cada um.
 4. Crie um array ou lista de `MeioDeTransporte` com os dois, e num único laço, exiba `exibirInfo()` e o tempo de viagem de cada um para uma distância de `100` km.
 
+## Estrutura de pastas
+
+```text
+model/
+  MeioDeTransporte.java
+  Carro.java
+  Bicicleta.java
+app/
+  TesteTransportes.java
+```
+
+## Exemplo de saída
+
+```text
+Tempo de carro para 60km: 1.0h
+Tempo de bicicleta para 60km: 4.6h
+
+Carro popular (velocidade media: 60.0 km/h)
+Tempo para 100km: 1.6666666666666667h
+Bicicleta urbana (velocidade media: 15.0 km/h)
+Tempo para 100km: 7.666666666666666h
+```
+
 ## Critérios de aceitação
 
 - [ ] `MeioDeTransporte` não compila com `new` direto (você confirmou isso no passo 1)
 - [ ] `Bicicleta.calcularTempoViagem` aplica o ajuste de 15%, `Carro` não
 - [ ] O laço do passo 4 usa só o tipo `MeioDeTransporte`
+
+## Dica
+
+Separe o que é comum a qualquer meio de transporte (vai para a mãe) do que cada um calcula do seu jeito (vira método abstrato).
 
 ---
 

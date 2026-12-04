@@ -14,7 +14,7 @@ public class TesteListaDePresenca {
         lista.registrarPresenca(new Aluno("Ana", "001"));
         lista.registrarPresenca(new Aluno("Bruno", "002"));
         lista.registrarPresenca(new Aluno("Carla", "003"));
-        lista.registrarPresenca(new Aluno("Ana Outra Pessoa", "001")); // mesma matricula, objeto novo
+        lista.registrarPresenca(new Aluno("Ana Outra Pessoa", "001")); // Mesma matrícula, objeto novo
 
         List<Aluno> comRepeticoes = new ArrayList<>();
         comRepeticoes.add(new Aluno("Ana", "001"));

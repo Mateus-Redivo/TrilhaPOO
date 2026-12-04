@@ -32,7 +32,7 @@ public class Aluno {
         return soma / notas.size();
     }
 
-    // A regra de negócio esta centralizada: se mudar a nota de corte,
+    // A regra de negócio está centralizada: se mudar a nota de corte,
     // alteramos apenas este método.
     public String getSituacao() {
         double media = calcularMedia();

@@ -3,8 +3,8 @@ package app;
 import model.Termostato;
 
 /**
- * Roteiro de ataque do enunciado. A ideia nao e ver o programa funcionar:
- * e tentar quebrar o objeto de todas as formas e ver que ele resiste.
+ * Roteiro de ataque do enunciado. A ideia não é ver o programa funcionar:
+ * é tentar quebrar o objeto de todas as formas e ver que ele resiste.
  */
 public class TesteTermostato {
 
@@ -15,21 +15,21 @@ public class TesteTermostato {
         System.out.println(sala);
 
         System.out.println("\n=== 2 e 3. Faixa invadindo a si mesma ===");
-        sala.setTemperaturaMinima(30);   // invadiria a maxima (28)
-        sala.setTemperaturaMaxima(10);   // invadiria a minima (16)
+        sala.setTemperaturaMinima(30);   // Invadiria a máxima (28)
+        sala.setTemperaturaMaxima(10);   // Invadiria a mínima (16)
 
         System.out.println("\n=== 4. Fora da faixa absoluta do aparelho ===");
         sala.setTemperaturaMinima(-80);
 
         System.out.println("\n=== 5. Aquecendo ===");
-        sala.aquecer(3);    // 22 -> 25, dentro da maxima
-        sala.aquecer(50);   // passaria de 28: recusado
+        sala.aquecer(3);    // 22 -> 25, dentro da máxima
+        sala.aquecer(50);   // Passaria de 28: recusado
 
         System.out.println("\n=== 6. Resfriando demais ===");
-        sala.resfriar(20);  // ficaria abaixo de 16: recusado
+        sala.resfriar(20);  // Ficaria abaixo de 16: recusado
 
         System.out.println("\n=== 7. Aquecer com numero negativo ===");
-        sala.aquecer(-5);   // resfriar disfarcado: recusado
+        sala.aquecer(-5);   // Resfriar disfarçado: recusado
 
         System.out.println("\n=== 8. Construtor com trio impossivel ===");
         Termostato quebrado = new Termostato(40, 10, 100);
@@ -41,8 +41,8 @@ public class TesteTermostato {
     }
 
     /*
-     * Um teste de verdade nao olha so a saida na tela: ele afirma as regras.
-     * Se algum invariante cair, este metodo denuncia.
+     * Um teste de verdade não olha só a saída na tela: ele afirma as regras.
+     * Se algum invariante cair, este método denuncia.
      */
     private static void conferirInvariantes(Termostato t) {
         boolean regra1 = t.getTemperaturaMinima() >= -50 && t.getTemperaturaMaxima() <= 60;

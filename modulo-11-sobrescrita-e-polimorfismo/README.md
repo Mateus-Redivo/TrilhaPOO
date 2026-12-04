@@ -37,7 +37,7 @@ veiculos.add(new Carro("Toyota", "Corolla", 2022, 4));
 veiculos.add(new Moto("Honda", "CG", 2021, true));
 
 for (Veiculo v : veiculos) {
-    v.acelerar(10);   // <- a linha magica
+    v.acelerar(10);   // <- a linha mágica
 }
 ```
 

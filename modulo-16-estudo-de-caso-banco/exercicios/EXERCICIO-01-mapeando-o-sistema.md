@@ -60,6 +60,10 @@ No passo 4 da Parte 1, você tentou sacar mais do que o saldo.
 - [ ] A Parte 3 identifica corretamente a cadeia de `instanceof` e prevê o comportamento com uma conta nova
 - [ ] A Parte 4 aponta a linha exata do saque silencioso e descreve o que a tela mostrou
 
+## Dica
+
+Anote o saldo antes e depois de cada operação. Um número que não mudou também é informação.
+
 ---
 
 Gabarito: não há, e é de propósito. Este exercício produz **o seu** mapa do sistema. Compare suas respostas com as de um colega: onde vocês divergiram, alguém enxergou algo que o outro não viu. As Partes 3 e 4 são exatamente os dois problemas que os exercícios 2 e 3 deste módulo vão resolver.

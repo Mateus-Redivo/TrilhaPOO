@@ -18,8 +18,8 @@ public class Estacionamento {
         System.out.println("Entrada confirmada na vaga " + numeroDaVaga + ".");
     }
 
-    // Unchecked: nao declara "throws" -- e um erro de formato, nao uma
-    // situacao de negocio que o chamador precisa necessariamente prever.
+    // Unchecked: não declara "throws" -- é um erro de formato, não uma
+    // situação de negócio que o chamador precisa necessariamente prever.
     public void sair(String ticket) {
         if (ticket == null || !ticket.matches("TK-\\d+")) {
             throw new TicketInvalidoException("Ticket invalido: " + ticket);

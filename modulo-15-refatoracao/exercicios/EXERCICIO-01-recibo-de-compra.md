@@ -8,7 +8,7 @@
 
 Sua primeira refatoração: só extração de método, sem extração de classe ainda (isso vem no próximo exercício). A fórmula `preco * quantidade` está repetida três vezes: resolva com UM método.
 
-## O que fazer
+## Requisitos
 
 1. Compile e execute [codigo-inicial-recibo/ReciboDeCompra.java](codigo-inicial-recibo/ReciboDeCompra.java) e anote a saída exata.
 2. Crie um método `static double calcularSubtotal(double preco, int quantidade)` que devolve `preco * quantidade`.
@@ -19,6 +19,20 @@ Sua primeira refatoração: só extração de método, sem extração de classe 
 
 ```text
 ReciboDeCompra.java   (sem pacote, mesmo padrão do código inicial)
+```
+
+## Exemplo de saída
+
+A saída é a mesma antes e depois da refatoração.
+
+```text
+=== RECIBO ===
+
+Caderno x3 = 38.7
+Caneta x5 = 12.5
+Mochila x1 = 89.9
+
+Total: 141.10000000000002
 ```
 
 ## Critérios de aceitação

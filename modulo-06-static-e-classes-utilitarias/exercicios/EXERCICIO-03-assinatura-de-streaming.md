@@ -46,6 +46,17 @@ Métodos:
 4. Crie `new Assinatura("Vip", 99.0, 30)` (plano inválido) e exiba, confirmando que o plano virou `"Padrao"`.
 5. Num comentário, desenhe a cadeia de chamadas do passo 3: qual construtor chama qual, em ordem.
 
+## Estrutura de pastas
+
+```text
+util/
+  ValidacoesAssinatura.java
+model/
+  Assinatura.java
+app/
+  TesteAssinatura.java
+```
+
 ## Exemplo de saída
 
 ```text
@@ -65,7 +76,7 @@ Assinatura [plano=Padrao, precoMensal=99.0, diasTesteGratis=30]
 
 ## Dica
 
-`this(...)` só pode ser a PRIMEIRA linha de um construtor. Se você quiser validar `plano` e DEPOIS chamar outro construtor, a validação precisa acontecer dentro do construtor que é o "final" da cadeia (o completo), não no meio.
+Escreva `this(...)` como a PRIMEIRA linha do construtor (até o Java 24 o compilador exige). Se você quiser validar `plano` e DEPOIS chamar outro construtor, a validação precisa acontecer dentro do construtor que é o "final" da cadeia (o completo), não no meio.
 
 ---
 

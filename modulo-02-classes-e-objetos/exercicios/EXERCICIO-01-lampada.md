@@ -75,3 +75,7 @@ Lampada Quarto: desligada, intensidade 0
 ## Dica
 
 Se travar no `ajustarIntensidade`, pense em português antes do Java: "SE a lampada estiver ligada, troca a intensidade; SENAO, avisa que nao da".
+
+---
+
+Gabarito: [gabaritos/modulo-02/ex01-lampada/](../../gabaritos/modulo-02/ex01-lampada/), depois de tentar, não antes.

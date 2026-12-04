@@ -2,26 +2,26 @@
 
 Consulta rápida da sintaxe usada nos módulos, na ordem em que aparece. Para os conceitos, veja o [GLOSSARIO](../GLOSSARIO.md); aqui é só o "como se escreve".
 
-## Classe, atributos, construtor (módulos 02 e 03)
+## Classe, atributos, construtor (módulos 02 a 04)
 
 ```java
 package model;
 
 public class Pessoa {
-    private String nome;                 // atributo privado
+    private String nome;                 // Atributo privado
     private int idade;
 
-    public Pessoa(String nome, int idade) {   // construtor
+    public Pessoa(String nome, int idade) {   // Construtor
         this.nome = nome;                // this = este objeto
         this.idade = idade;
     }
 
-    public Pessoa() {                    // sobrecarga de construtor
-        this("Sem nome", 0);             // chama o outro construtor
+    public Pessoa() {                    // Sobrecarga de construtor
+        this("Sem nome", 0);             // Chama o outro construtor
     }
 
-    public String getNome() { return nome; }          // getter
-    public void setNome(String nome) {                // setter
+    public String getNome() { return nome; }          // Getter
+    public void setNome(String nome) {                // Setter
         this.nome = nome;
     }
 
@@ -33,8 +33,8 @@ public class Pessoa {
 ```
 
 ```java
-Pessoa p = new Pessoa("Ana", 30);        // instanciar
-System.out.println(p);                   // imprime via toString()
+Pessoa p = new Pessoa("Ana", 30);        // Instanciar
+System.out.println(p);                   // Imprime via toString()
 ```
 
 ## Validação em setter (módulo 05)
@@ -43,7 +43,7 @@ System.out.println(p);                   // imprime via toString()
 public void setIdade(int idade) {
     if (idade < 0 || idade > 150) {
         System.out.println("Idade invalida: " + idade);
-        return;                          // recusa: atributo nao muda
+        return;                          // Recusa: atributo não muda
     }
     this.idade = idade;
 }
@@ -57,7 +57,7 @@ public class Validacoes {
         return idade >= 0 && idade <= 150;
     }
 }
-// uso, sem new:
+// Uso, sem new:
 if (Validacoes.validarIdade(20)) { ... }
 ```
 
@@ -70,9 +70,9 @@ import java.util.Scanner;
 
 List<Aluno> alunos = new ArrayList<>();
 alunos.add(new Aluno("Ana", 25, 1));
-alunos.get(0);                           // acesso por indice
-alunos.size();                           // tamanho
-alunos.remove(0);                        // remover por indice
+alunos.get(0);                           // Acesso por índice
+alunos.size();                           // Tamanho
+alunos.remove(0);                        // Remover por índice
 
 for (Aluno a : alunos) {                 // for-each
     System.out.println(a);
@@ -80,7 +80,7 @@ for (Aluno a : alunos) {                 // for-each
 
 Scanner sc = new Scanner(System.in);
 int op = sc.nextInt();
-sc.nextLine();                           // limpa o Enter do buffer!
+sc.nextLine();                           // Limpa o Enter do buffer!
 String nome = sc.nextLine();
 ```
 
@@ -89,7 +89,7 @@ String nome = sc.nextLine();
 ```java
 @Override
 public boolean equals(Object o) {
-    if (this == o) return true;                       // mesmo objeto
+    if (this == o) return true;                       // Mesmo objeto
     if (o == null || getClass() != o.getClass()) return false;
     Aluno outro = (Aluno) o;
     return idade == outro.idade && nome.equals(outro.nome);
@@ -102,9 +102,9 @@ public int hashCode() {                               // MESMOS campos do equals
 ```
 
 ```java
-a == b          // compara REFERENCIAS (mesmo objeto?)
-a.equals(b)     // compara CONTEUDO (se sobrescrito)
-lista.contains(x)   // usa equals por baixo dos panos
+a == b          // Compara REFERÊNCIAS (mesmo objeto?)
+a.equals(b)     // Compara CONTEÚDO (se sobrescrito)
+lista.contains(x)   // Usa equals por baixo dos panos
 ```
 
 ## Menu padrão (módulo 08)
@@ -126,15 +126,15 @@ do {
 ## Herança (módulo 10)
 
 ```java
-public class Carro extends Veiculo {                 // Carro E UM Veiculo
+public class Carro extends Veiculo {                 // Carro É UM Veiculo
     public Carro(String marca, String modelo, int ano, int portas) {
-        super(marca, modelo, ano);                   // construtor da mae PRIMEIRO
+        super(marca, modelo, ano);                   // Construtor da mãe PRIMEIRO
         this.portas = portas;
     }
 
-    @Override                                        // sempre use
+    @Override                                        // Sempre use
     public void exibirInfo() {
-        super.exibirInfo();                          // versao da mae...
+        super.exibirInfo();                          // Versão da mãe...
         System.out.println("Portas: " + portas);     // ...mais o extra
     }
 }
@@ -145,10 +145,10 @@ Visibilidade: `private` (só a classe) | `protected` (classe + filhas) | `public
 ## Classe abstrata (módulo 12)
 
 ```java
-public abstract class Forma {                        // new Forma() NAO compila
-    public abstract double calcularArea();           // sem corpo: filha implementa
+public abstract class Forma {                        // new Forma() NÃO compila
+    public abstract double calcularArea();           // Sem corpo: filha implementa
 
-    public void exibirInfo() {                       // concreto: filhas herdam pronto
+    public void exibirInfo() {                       // Concreto: filhas herdam pronto
         System.out.println("Area: " + calcularArea());
     }
 }
@@ -157,11 +157,11 @@ public abstract class Forma {                        // new Forma() NAO compila
 ## Sobrecarga × sobrescrita (módulos 03 e 11)
 
 ```java
-// SOBRECARGA: mesma classe, mesmo nome, parametros diferentes
+// SOBRECARGA: mesma classe, mesmo nome, parâmetros diferentes
 public void pintar() { ... }
 public void pintar(String cor) { ... }
 
-// SOBRESCRITA: filha redefine metodo da mae, mesma assinatura
+// SOBRESCRITA: filha redefine método da mãe, mesma assinatura
 @Override
 public double calcularArea() { ... }
 ```
@@ -173,7 +173,7 @@ List<Forma> formas = new ArrayList<>();
 formas.add(new Circulo(...));
 formas.add(new Retangulo(...));
 for (Forma f : formas) {
-    f.calcularArea();    // executa a versao do objeto REAL, em cada volta
+    f.calcularArea();    // Executa a versão do objeto REAL, em cada volta
 }
 ```
 
@@ -181,32 +181,32 @@ for (Forma f : formas) {
 
 ```java
 public interface Pagavel {
-    double calcularPagamento();          // public abstract por padrao
+    double calcularPagamento();          // public abstract por padrão
 }
 
-public class Freelancer implements Pagavel, Avaliavel {   // varias de uma vez
+public class Freelancer implements Pagavel, Avaliavel {   // Várias de uma vez
     @Override
     public double calcularPagamento() { ... }
-    // + obrigacoes de Avaliavel
+    // + obrigações de Avaliavel
 }
 ```
 
 ## Exceções (módulo 14)
 
 ```java
-// personalizada checked (obriga tratamento)
+// Personalizada checked (obriga tratamento)
 public class SaldoInsuficienteException extends Exception {
     public SaldoInsuficienteException(String msg) { super(msg); }
 }
 
-// lancar e declarar
+// Lançar e declarar
 public void sacar(double valor) throws SaldoInsuficienteException {
     if (valor > saldo) {
         throw new SaldoInsuficienteException("Faltou dinheiro");
     }
 }
 
-// tratar
+// Tratar
 try {
     conta.sacar(500);
 } catch (SaldoInsuficienteException e) {
@@ -220,6 +220,6 @@ try {
 
 ```bash
 cd modulo-XX-nome/exemplo
-javac -d bin model/*.java util/*.java app/*.java   # inclua so as pastas que existirem
+javac -d bin model/*.java util/*.java app/*.java   # Inclua só as pastas que existirem
 java -cp bin app.NomeDaClasseComMain
 ```

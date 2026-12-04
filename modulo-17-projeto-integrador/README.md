@@ -65,12 +65,12 @@ Não comece pelo código. Siga as fases:
 
 ```mermaid
 flowchart TD
-    A["1. Escolher o dominio e escrever<br>em 5 linhas o que o sistema faz"] --> B["2. Modelar: diagrama de classes<br>no papel ou Mermaid"]
+    A["1. Escolher o domínio e escrever<br>em 5 linhas o que o sistema faz"] --> B["2. Modelar: diagrama de classes<br>no papel ou Mermaid"]
     B --> C["3. Validar o modelo com o professor"]
     C --> D["4. Implementar o model,<br>classe por classe, testando"]
     D --> E["5. Implementar o menu (app)"]
-    E --> F["6. Adicionar excecoes e validacoes"]
-    F --> G["7. Refatorar: cacar duplicacao<br>e nomes ruins"]
+    E --> F["6. Adicionar exceções e validações"]
+    F --> G["7. Refatorar: caçar duplicação<br>e nomes ruins"]
     G --> H["8. Testar todos os fluxos e entregar"]
 ```
 

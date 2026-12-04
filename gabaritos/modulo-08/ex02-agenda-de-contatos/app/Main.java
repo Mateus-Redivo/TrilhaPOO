@@ -72,7 +72,7 @@ public class Main {
         }
         String termo = Validacoes.validarString(scanner, "Buscar por: ").toLowerCase();
 
-        // Busca por trecho, ignorando maiusculas: "ana" acha "Mariana"
+        // Busca por trecho, ignorando maiúsculas: "ana" acha "Mariana"
         boolean encontrou = false;
         for (Contato contato : contatos) {
             if (contato.getNome().toLowerCase().contains(termo)) {

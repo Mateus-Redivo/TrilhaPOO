@@ -53,6 +53,32 @@ Métodos:
 5. Tente vender um jogo que está com quantidade `0` (mensagem de "sem estoque").
 6. Tente vender um jogo com título que não existe (mensagem de "não encontrado", diferente da anterior).
 
+## Estrutura de pastas
+
+```text
+model/
+  Jogo.java
+  Estoque.java
+app/
+  TesteEstoque.java
+```
+
+## Exemplo de saída
+
+```text
+Valor total do estoque: 1468.0
+
+--- Jogos de Corrida ---
+Corrida Extrema | Corrida | R$ 99.9 | qtd: 5
+Velocidade Maxima | Corrida | R$ 79.9 | qtd: 0
+Corrida Noturna | Corrida | R$ 89.9 | qtd: 2
+
+--- Vendas ---
+Vendida 1 unidade de Corrida Extrema. Restam: 4
+Sem estoque de Velocidade Maxima
+Jogo nao encontrado: Jogo Inexistente
+```
+
 ## Critérios de aceitação
 
 - [ ] `venderUnidade` distingue corretamente "não encontrado" de "sem estoque" (são mensagens diferentes, testadas nos passos 5 e 6)

@@ -31,7 +31,7 @@ public class Pessoa {
     }
 
     // Setters: escrita controlada dos atributos privados
-    // (ainda SEM validação — isso e o assunto do proximo modulo)
+    // (ainda SEM validação — isso é o assunto do próximo módulo)
 
     public void setNome(String nome) {
         this.nome = nome;
@@ -45,7 +45,7 @@ public class Pessoa {
         this.altura = altura;
     }
 
-    // Sobrescrita do metodo toString para uma representacao textual do objeto
+    // Sobrescrita do método toString para uma representação textual do objeto
     @Override
     public String toString() {
         return "Pessoa [nome=" + nome + ", idade=" + idade + ", altura=" + altura + "]";

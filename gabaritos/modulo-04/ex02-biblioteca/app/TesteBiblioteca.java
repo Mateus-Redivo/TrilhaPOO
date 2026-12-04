@@ -21,6 +21,8 @@ public class TesteBiblioteca {
         System.out.println("2. Testando emprestimos:");
         livro1.emprestar();
         livro1.exibirInfo();
+        // Emprestar de novo o mesmo livro: o objeto recusa e avisa
+        livro1.emprestar();
         System.out.println();
         
         // 3. Testando devolução

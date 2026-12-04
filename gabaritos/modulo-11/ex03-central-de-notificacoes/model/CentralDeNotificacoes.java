@@ -11,8 +11,8 @@ public class CentralDeNotificacoes {
         fila.add(notificacao);
     }
 
-    // Nenhum instanceof, nenhum cast -- e por isso que PushNotificacao
-    // funciona aqui sem precisar mudar nada deste metodo.
+    // Nenhum instanceof, nenhum cast -- é por isso que PushNotificacao
+    // funciona aqui sem precisar mudar nada deste método.
     public void enviarTodas() {
         for (Notificacao notificacao : fila) {
             notificacao.enviar();

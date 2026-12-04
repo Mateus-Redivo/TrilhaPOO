@@ -72,6 +72,41 @@ Métodos:
 4. Resfrie a geladeira em `15` graus (a partir de `4`, deve recusar por passar de `-5`... ajuste o teste para um valor que funcione e um que recuse).
 5. Aqueça o micro-ondas por um tempo válido, depois tente por um tempo além do máximo.
 
+## Estrutura de pastas
+
+```text
+model/
+  Eletrodomestico.java
+  AparelhoCozinha.java
+  Geladeira.java
+  Microondas.java
+app/
+  TesteEletrodomesticos.java
+```
+
+## Exemplo de saída
+
+```text
+Brastemp ligado.
+Electrolux ligado.
+
+--- Geladeira ---
+Marca: Brastemp | Voltagem: 220V | Ligado: true
+Potencia: 150W
+Temperatura atual: 4 graus
+
+--- Microondas ---
+Marca: Electrolux | Voltagem: 110V | Ligado: true
+Potencia: 1200W
+Tempo maximo: 10 minutos
+
+Geladeira resfriada para 1 graus.
+Erro: nao e possivel resfriar abaixo de -5 graus.
+
+Aquecendo por 5 minutos.
+Erro: o maximo permitido e 10 minutos.
+```
+
 ## Critérios de aceitação
 
 - [ ] Existe uma hierarquia de 3 níveis: `Eletrodomestico` → `AparelhoCozinha` → (`Geladeira` e `Microondas`)

@@ -16,7 +16,7 @@ public class FoneBluetooth implements Carregavel {
             System.out.println("Tempo de carga invalido: deve ser positivo.");
             return;
         }
-        nivelBateria += 2 * minutos; // carrega 2% por minuto
+        nivelBateria += 2 * minutos; // Carrega 2% por minuto
         if (nivelBateria > 100) {
             nivelBateria = 100;
         }

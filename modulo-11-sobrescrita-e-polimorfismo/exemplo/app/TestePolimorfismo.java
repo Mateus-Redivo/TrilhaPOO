@@ -22,8 +22,8 @@ public class TestePolimorfismo {
         veiculos.add(new Veiculo("Generico", "Y", 2019));
 
         for (Veiculo v : veiculos) {
-            // A MESMA linha executa uma versao diferente de acelerar() para cada tipo real.
-            // O tipo da variavel "v" e sempre Veiculo -- quem decide e o objeto criado no new.
+            // A MESMA linha executa uma versão diferente de acelerar() para cada tipo real.
+            // O tipo da variável "v" é sempre Veiculo -- quem decide é o objeto criado no new.
             v.acelerar(10);
             System.out.println();
         }

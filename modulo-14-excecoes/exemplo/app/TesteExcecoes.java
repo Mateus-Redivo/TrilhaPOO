@@ -40,7 +40,7 @@ public class TesteExcecoes {
             System.out.println("Operacao falhou: " + e.getMessage());
         } finally {
             // O bloco finally roda com ou sem exceção.
-            // E usado para "arrumar a casa": fechar Scanner, arquivo, conexão...
+            // É usado para "arrumar a casa": fechar Scanner, arquivo, conexão...
             System.out.println("Encerrando operacao (finally executou).");
         }
 

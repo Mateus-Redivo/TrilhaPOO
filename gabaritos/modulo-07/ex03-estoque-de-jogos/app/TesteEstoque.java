@@ -25,7 +25,7 @@ public class TesteEstoque {
 
         System.out.println("\n--- Vendas ---");
         estoque.venderUnidade("Corrida Extrema");
-        estoque.venderUnidade("Velocidade Maxima"); // sem estoque
-        estoque.venderUnidade("Jogo Inexistente");   // nao encontrado
+        estoque.venderUnidade("Velocidade Maxima"); // Sem estoque
+        estoque.venderUnidade("Jogo Inexistente");   // Não encontrado
     }
 }

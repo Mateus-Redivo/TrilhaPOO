@@ -61,6 +61,19 @@ app/
   Main.java
 ```
 
+## Exemplo de saída (trecho)
+
+```text
+Escolha uma opcao: 3
+1 - [ ] Estudar Java (prioridade 3)
+2 - [ ] Comprar pao (prioridade 1)
+Numero da tarefa concluida: 1
+Tarefa marcada como concluida.
+
+Escolha uma opcao: 5
+[ ] Comprar pao (prioridade 1)
+```
+
 ## Critérios de aceitação
 
 - [ ] "Marcar como concluída" muda o estado do objeto EXISTENTE na lista, não cria um novo nem reordena a lista

@@ -30,7 +30,7 @@ public class Main {
                 default -> System.out.println("Opcao invalida.");
             }
         }
-        scanner.close(); // Scanner fechado na saida do programa
+        scanner.close(); // Scanner fechado na saída do programa
         System.out.println("Obrigado por usar o caixa. Ate logo!");
     }
 

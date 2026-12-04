@@ -87,7 +87,7 @@ public class Main {
     private static int lerOpcao() {
         try {
             return Integer.parseInt(scanner.nextLine());
-        } catch (NumberFormatException _) {
+        } catch (NumberFormatException e) {
             return -1; // Retorna opção inválida
         }
     }
@@ -123,7 +123,7 @@ public class Main {
             } else {
                 System.out.println("Erro: Produto com este codigo ja existe!");
             }
-        } catch (NumberFormatException _) {
+        } catch (NumberFormatException e) {
             System.out.println("Erro: Valor numerico invalido!");
         }
     }
@@ -144,7 +144,7 @@ public class Main {
             } else {
                 System.out.println("Erro: Produto nao encontrado ou quantidade insuficiente!");
             }
-        } catch (NumberFormatException _) {
+        } catch (NumberFormatException e) {
             System.out.println("Erro: Valor numerico invalido!");
         }
     }
@@ -162,7 +162,7 @@ public class Main {
             } else {
                 System.out.println("Erro: Produto nao encontrado!");
             }
-        } catch (NumberFormatException _) {
+        } catch (NumberFormatException e) {
             System.out.println("Erro: Valor numerico invalido!");
         }
     }

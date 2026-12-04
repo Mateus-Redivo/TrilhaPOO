@@ -33,7 +33,7 @@ public class TestePlaylist {
         System.out.print("Ultima: ");
         ultima.exibirDados();
 
-        playlist.remove(2); // remove a musica do meio (indice 2)
+        playlist.remove(2); // Remove a música do meio (índice 2)
         System.out.println("\n--- Apos remover a musica do meio ---");
         for (Musica musica : playlist) {
             musica.exibirDados();

@@ -13,11 +13,11 @@ public class TesteInstrumentos {
         Violao violao = new Violao("Violao classico");
         Bateria bateria = new Bateria("Bateria acustica");
 
-        violao.afinar();   // sobrecarga, resolvida em compilacao (afinar() sem parametro)
-        violao.afinar(5);  // sobrecarga, resolvida em compilacao (afinar(int) com parametro)
+        violao.afinar();   // Sobrecarga, resolvida em compilação (afinar() sem parâmetro)
+        violao.afinar(5);  // Sobrecarga, resolvida em compilação (afinar(int) com parâmetro)
 
-        violao.tocar();    // sobrescrita, resolvida em execucao (versao de Violao)
-        bateria.tocar();   // sobrescrita, resolvida em execucao (versao de Bateria)
+        violao.tocar();    // Sobrescrita, resolvida em execução (versão de Violao)
+        bateria.tocar();   // Sobrescrita, resolvida em execução (versão de Bateria)
 
         System.out.println("\n--- Lista polimorfica ---");
         List<Instrumento> instrumentos = new ArrayList<>();

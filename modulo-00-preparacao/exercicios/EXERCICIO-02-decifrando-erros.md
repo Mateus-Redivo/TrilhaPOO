@@ -1,4 +1,4 @@
-# Exercício 02 — Decifrando erros
+# Exercício 02 — Decifrando erros (aplicação)
 
 | Nível | Tempo estimado | Conceitos |
 | --- | --- | --- |
@@ -99,9 +99,9 @@ Em um desses cinco programas, a linha que o `javac` aponta **não é** a linha o
 - [ ] Os cinco programas corrigidos compilam e executam sem erro
 - [ ] A pergunta final está respondida com a observação que a comprova
 
-## Dica sobre o Programa E
+## Dica
 
-Repare no nome do arquivo pedido: `Programae.java`, com "e" minúsculo, enquanto a classe dentro dele é `ProgramaE`. Essa letra sozinha já é o problema.
+Sobre o Programa E: repare no nome do arquivo pedido: `Programae.java`, com "e" minúsculo, enquanto a classe dentro dele é `ProgramaE`. Essa letra sozinha já é o problema.
 
 ---
 

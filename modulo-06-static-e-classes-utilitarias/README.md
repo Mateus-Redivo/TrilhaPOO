@@ -22,10 +22,26 @@ Ao final deste módulo você será capaz de:
 Repare no exemplo que as regras de validação agora moram em [util/Validacoes.java](exemplo/util/Validacoes.java), com métodos `static`:
 
 ```java
-if (Validacoes.idadeValida(idade)) { ... }   // sem new
+if (Validacoes.idadeValida(idade)) { ... }   // Sem new
 ```
 
 `static` significa que o método pertence à **classe**, não a um objeto. Faz sentido aqui: validar uma idade não depende de nenhum estado, é uma função pura de apoio. Também evita repetir a mesma regra em todo setter do sistema.
+
+A relação entre as duas classes é de uso, não de herança nem de posse:
+
+```mermaid
+classDiagram
+    class Pessoa {
+        -String nome
+        -int idade
+        -double altura
+    }
+    class Validacoes {
+        <<utilitaria>>
+        +idadeValida(idade)$ boolean
+    }
+    Pessoa ..> Validacoes : pergunta
+```
 
 Cuidado com a tentação: se TUDO no seu programa é `static`, você volta ao estilo procedural do módulo 01.
 
@@ -47,13 +63,15 @@ private static final double ALTURA_PADRAO = 1.70;
 
 ```java
 public Pessoa(String nome, int idade) {
-    this(nome, idade, ALTURA_PADRAO);   // chama o construtor de 3 parametros
+    this(nome, idade, ALTURA_PADRAO);   // Chama o construtor de 3 parâmetros
 }
 ```
 
-Em vez de repetir a lógica de inicialização (e o risco de esquecer de atualizar uma cópia quando mudar a outra), um construtor delega para o outro. Só pode ser a **primeira** linha do construtor.
+Em vez de repetir a lógica de inicialização (e o risco de esquecer de atualizar uma cópia quando mudar a outra), um construtor delega para o outro. Escreva o `this(...)` na **primeira** linha do construtor.
 
-## Duas camadas de validação (lembrete do módulo anterior)
+> **E no Java 25?** Do Java 17 ao 24, o compilador exige que `this(...)` venha primeiro. O Java 25 passou a aceitar instruções antes dele, desde que não usem o objeto. A trilha mantém `this(...)` na primeira linha para o código funcionar nas duas versões.
+
+### Duas camadas de validação (lembrete do módulo anterior)
 
 A regra em si (`idade entre 0 e 150`) está escrita **uma vez só**, dentro de `Validacoes`. Setter e construtor apenas perguntam a ela. Duplicar a *chamada* é barato; duplicar a *regra* é que seria erro.
 
@@ -68,6 +86,13 @@ cd exemplo
 javac -d bin model/*.java util/*.java app/*.java
 java -cp bin app.TesteValidacoes
 ```
+
+Roteiro de leitura:
+
+1. Em `Validacoes.java`, veja o construtor privado e os métodos `static`.
+2. Em `Pessoa.java`, ache a constante `ALTURA_PADRAO` e o construtor que começa com `this(...)`.
+3. Siga um setter até a pergunta feita a `Validacoes`.
+4. Em `TesteValidacoes.java`, compare a chamada pelo nome da classe com a chamada feita num objeto.
 
 Experimente: tente escrever `new Validacoes()` em algum lugar do código. Leia a mensagem de erro do compilador.
 
@@ -89,7 +114,7 @@ Experimente: tente escrever `new Validacoes()` em algum lugar do código. Leia a
 | Erro | O que está acontecendo |
 | --- | --- |
 | Colocar `static` em tudo | Programa procedural disfarçado de POO |
-| Chamar `this(...)` em outra linha que não a primeira | Erro de compilação: só pode ser a primeira instrução do construtor |
+| Chamar `this(...)` em outra linha que não a primeira | Erro de compilação do Java 17 ao 24. O Java 25 aceita, com restrições |
 | Esquecer o `final` numa constante que nunca deveria mudar | Nada impede outro código de reatribuir o valor depois |
 | Tentar `new Validacoes()` | Erro de compilação: o construtor é privado de propósito |
 

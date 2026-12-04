@@ -1,7 +1,7 @@
 package model;
 
-// Classe criada DEPOIS, no passo 4 do exercicio, sem tocar em
-// CentralDeNotificacoes nem em nada que ja existia.
+// Classe criada DEPOIS, no passo 4 do exercício, sem tocar em
+// CentralDeNotificacoes nem em nada que já existia.
 public class PushNotificacao extends Notificacao {
 
     public PushNotificacao(String destinatario, String mensagem) {

@@ -52,8 +52,8 @@ Musica 4 (Beatles) - 02:30
 Musica 5 (Rihanna) - 03:20
 
 Duracao total: 19:40
-Primeira: Musica 1 (Coldplay)
-Ultima: Musica 5 (Rihanna)
+Primeira: Musica 1 (Coldplay) - 03:45
+Ultima: Musica 5 (Rihanna) - 03:20
 
 --- Apos remover a musica do meio ---
 Musica 1 (Coldplay) - 03:45
@@ -72,3 +72,7 @@ Musica 5 (Rihanna) - 03:20
 ## Dica
 
 Para converter segundos totais em `mm:ss`: minutos é `total / 60` e segundos é `total % 60`.
+
+---
+
+Gabarito: [gabaritos/modulo-07/ex01-playlist/](../../gabaritos/modulo-07/ex01-playlist/), depois de tentar, não antes.

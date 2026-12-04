@@ -19,9 +19,9 @@ public class TesteEstacionamento {
 
         estacionamento.sair("TK-012");
 
-        // TicketInvalidoException e unchecked: optei por capturar mesmo assim,
-        // porque entrada de usuario e algo que o programa deveria sobreviver,
-        // nao um bug interno que deveria derrubar o processo.
+        // TicketInvalidoException é unchecked: optei por capturar mesmo assim,
+        // porque entrada de usuário é algo que o programa deveria sobreviver,
+        // não um bug interno que deveria derrubar o processo.
         try {
             estacionamento.sair("abc");
         } catch (TicketInvalidoException e) {

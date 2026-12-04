@@ -84,3 +84,7 @@ Bibi diz: Piu piu!
 ## Dica
 
 Se o seu laço precisar de `instanceof` para funcionar, algo está errado: o `@Override` em cada filha existe exatamente para o laço não precisar saber o tipo concreto.
+
+---
+
+Gabarito: [gabaritos/modulo-11/ex02-animais/](../../gabaritos/modulo-11/ex02-animais/), depois de tentar, não antes.

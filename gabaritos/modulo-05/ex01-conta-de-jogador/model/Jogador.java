@@ -1,30 +1,44 @@
 package model;
 
-import util.Validacoes;
-
 public class Jogador {
     private String apelido;
     private int nivel;
     private int pontuacao;
 
     public Jogador(String apelido, int nivel) {
-        // Reutiliza os setters: a regra mora em Validacoes, não se repete aqui
+        // Valores seguros de partida: se um argumento for recusado,
+        // o objeto continua íntegro
+        this.apelido = "SemApelido";
+        this.nivel = 1;
+        this.pontuacao = 0;
+
+        // O construtor passa pelos setters: a regra não se repete aqui
         setApelido(apelido);
         setNivel(nivel);
-        this.pontuacao = 0;
     }
 
     public void setApelido(String apelido) {
-        if (Validacoes.validarApelido(apelido)) {
-            this.apelido = apelido;
+        if (apelido == null || apelido.isEmpty()) {
+            System.out.println("Apelido invalido: nao pode ser vazio.");
+            return; // Recusa: o atributo não muda
         }
-        // Se for inválido, o atributo simplesmente não muda: o objeto continua íntegro
+        if (apelido.contains(" ")) {
+            System.out.println("Apelido invalido: nao pode conter espacos.");
+            return;
+        }
+        if (apelido.length() < 3 || apelido.length() > 16) {
+            System.out.println("Apelido invalido: deve ter entre 3 e 16 caracteres.");
+            return;
+        }
+        this.apelido = apelido;
     }
 
     public void setNivel(int nivel) {
-        if (Validacoes.validarNivel(nivel)) {
-            this.nivel = nivel;
+        if (nivel < 1 || nivel > 100) {
+            System.out.println("Nivel invalido: deve estar entre 1 e 100.");
+            return;
         }
+        this.nivel = nivel;
     }
 
     public void ganharPontos(int pontos) {
@@ -41,7 +55,7 @@ public class Jogador {
             return;
         }
         if (pontos >= pontuacao) {
-            // Nunca deixa a pontuacao ficar negativa: trava em 0
+            // Nunca deixa a pontuação ficar negativa: trava em 0
             pontuacao = 0;
             System.out.println(apelido + " perdeu " + pontos + " pontos (pontuacao travada em 0).");
         } else {

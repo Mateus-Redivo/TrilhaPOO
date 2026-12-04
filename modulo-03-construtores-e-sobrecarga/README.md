@@ -28,9 +28,9 @@ A solução do Java: **uma classe pode ter vários construtores**, desde que cad
 Dois métodos (ou construtores) podem ter o **mesmo nome** na mesma classe, desde que a **assinatura** seja diferente. Assinatura = nome + quantidade e tipos dos parâmetros (o tipo de retorno não conta).
 
 ```java
-public Pessoa(String nome, int idade) { ... }                // assinatura: (String, int)
-public Pessoa(String nome, int idade, double altura) { ... }  // assinatura: (String, int, double)
-public Pessoa() { ... }                                        // assinatura: ()
+public Pessoa(String nome, int idade) { ... }                // Assinatura: (String, int)
+public Pessoa(String nome, int idade, double altura) { ... }  // Assinatura: (String, int, double)
+public Pessoa() { ... }                                        // Assinatura: ()
 ```
 
 As três são válidas porque nenhuma tem a mesma lista de parâmetros que outra. Quando você escreve `new Pessoa("Davi", 20)`, o Java compara os argumentos com cada construtor disponível e escolhe o que bate. Isso se chama **resolução de sobrecarga**, e acontece em tempo de compilação.
@@ -85,7 +85,7 @@ Roteiro de leitura:
 
 ## Exercícios
 
-1. [EXERCICIO-01-formas-geometricas.md](exercicios/EXERCICIO-01-formas-geometricas.md) (fixação): uma classe com construtores sobrecarregados.
+1. [EXERCICIO-01-retangulo.md](exercicios/EXERCICIO-01-retangulo.md) (fixação): uma classe com construtores sobrecarregados.
 2. [EXERCICIO-02-pedido-de-pizza.md](exercicios/EXERCICIO-02-pedido-de-pizza.md) (aplicação): sobrecarga numa classe, mais um construtor que recebe outro objeto como parâmetro.
 3. [EXERCICIO-03-desconto.md](exercicios/EXERCICIO-03-desconto.md) (desafio): sobrecarga por tipo de parâmetro (`int` × `double`).
 

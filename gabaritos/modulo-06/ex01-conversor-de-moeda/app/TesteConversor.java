@@ -12,7 +12,7 @@ public class TesteConversor {
         fone.exibirPrecoConvertido();
         teclado.exibirPrecoConvertido();
 
-        // Sem "new Cambio()" -- o construtor e privado, usamos o metodo static direto
+        // Sem "new Cambio()" -- o construtor é privado, usamos o método static direto
         double emDolares = Cambio.paraDolares(100.0);
         System.out.println("100.0 reais equivalem a " + emDolares + " dolares");
     }

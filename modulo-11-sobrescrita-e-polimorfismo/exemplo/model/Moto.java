@@ -8,7 +8,7 @@ public class Moto extends Veiculo {
         this.temBau = temBau;
     }
 
-    // Mesma assinatura de Veiculo.acelerar -- outra versao, sobrescrita de novo
+    // Mesma assinatura de Veiculo.acelerar -- outra versão, sobrescrita de novo
     @Override
     public void acelerar(double incremento) {
         System.out.println("Moto " + marca + " " + modelo + " empinando e acelerando...");

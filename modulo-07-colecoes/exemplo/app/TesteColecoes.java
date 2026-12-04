@@ -26,12 +26,12 @@ public class TesteColecoes {
         System.out.println("Primeiro aluno: " + primeiro);
 
         System.out.println("\n--- Removendo por indice ---");
-        alunos.remove(1); // remove o Bruno
+        alunos.remove(1); // Remove o Bruno
         for (Aluno aluno : alunos) {
             System.out.println(aluno);
         }
 
         // Experimente: tente adicionar um "Object" qualquer na lista.
-        // O compilador recusa -- List<Aluno> so aceita Aluno.
+        // O compilador recusa -- List<Aluno> só aceita Aluno.
     }
 }

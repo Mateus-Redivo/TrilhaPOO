@@ -4,9 +4,9 @@ import util.Validacoes;
 
 public class Pessoa {
 
-    // Altura assumida quando a pessoa e criada sem informar esse dado.
-    // static final: pertence a CLASSE (uma so copia, compartilhada por todos os
-    // objetos) e nunca muda depois de compilado -- por isso o nome em MAIUSCULAS.
+    // Altura assumida quando a pessoa é criada sem informar esse dado.
+    // static final: pertence à CLASSE (uma só cópia, compartilhada por todos os
+    // objetos) e nunca muda depois de compilado -- por isso o nome em MAIÚSCULAS.
     private static final double ALTURA_PADRAO = 1.70;
 
     private String nome;
@@ -23,9 +23,9 @@ public class Pessoa {
         setAltura(altura);
     }
 
-    // Construtor que recebe nome e idade; a altura fica com o valor padrao.
+    // Construtor que recebe nome e idade; a altura fica com o valor padrão.
     // "this(...)" chama o OUTRO construtor desta mesma classe, evitando repetir
-    // a logica de inicializacao duas vezes.
+    // a lógica de inicialização duas vezes.
     public Pessoa(String nome, int idade) {
         this(nome, idade, ALTURA_PADRAO);
     }
@@ -46,7 +46,7 @@ public class Pessoa {
         return altura;
     }
 
-    // Repare: o setter nao conhece mais a regra em si, so pergunta a Validacoes
+    // Repare: o setter não conhece mais a regra em si, só pergunta a Validacoes
     public void setNome(String nome) {
         if (!Validacoes.nomeValido(nome)) {
             System.out.println(Validacoes.mensagemErroNome(nome));

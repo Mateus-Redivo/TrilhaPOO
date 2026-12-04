@@ -38,7 +38,7 @@ public class ItemVenda {
         return calcularSubtotal() - calcularDesconto();
     }
 
-    // MESMO formato do original: a saida refatorada deve ser identica
+    // MESMO formato do original: a saída refatorada deve ser idêntica
     public void exibirLinha() {
         System.out.printf("%s x%d: R$ %.2f (desconto R$ %.2f)%n",
                 nome, quantidade, calcularTotal(), calcularDesconto());

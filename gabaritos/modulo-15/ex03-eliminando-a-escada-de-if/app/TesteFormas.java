@@ -21,7 +21,7 @@ public class TesteFormas {
                     + ": area=" + forma.calcularArea() + ", perimetro=" + forma.calcularPerimetro());
         }
 
-        // Passo 6: forma nova, sem mexer em nenhuma escada de if (nao existe mais nenhuma)
+        // Passo 6: forma nova, sem mexer em nenhuma escada de if (não existe mais nenhuma)
         formas.add(new Triangulo(6.0, 4.0, 5.0, 5.0, 6.0));
         System.out.println("\n--- Apos adicionar Triangulo ---");
         for (Forma forma : formas) {

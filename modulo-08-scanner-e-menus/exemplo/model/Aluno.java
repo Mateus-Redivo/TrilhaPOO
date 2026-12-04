@@ -4,7 +4,7 @@ public class Aluno {
 
     private String nome;
     private int idade;
-    private int plano; // 1 = Basico, 2 = Premium
+    private int plano; // 1 = Básico, 2 = Premium
 
     public Aluno() {
     }

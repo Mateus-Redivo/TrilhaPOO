@@ -13,7 +13,7 @@ public class TesteAnimais {
     public static void main(String[] args) {
         Cachorro rex = new Cachorro("Rex", 3);
         rex.emitirSom();
-        rex.emitirSom(3); // sobrecarga: chama emitirSom() tres vezes
+        rex.emitirSom(3); // Sobrecarga: chama emitirSom() três vezes
 
         System.out.println("\n--- Lista polimorfica ---");
         List<Animal> animais = new ArrayList<>();
@@ -21,9 +21,9 @@ public class TesteAnimais {
         animais.add(new Gato("Mimi", 2));
         animais.add(new Passaro("Bibi", 1, true));
 
-        // O Java olha o objeto REAL guardado em cada posicao da lista,
-        // nao o tipo da variavel "animal" (que e sempre Animal), para
-        // decidir qual versao de emitirSom() executar.
+        // O Java olha o objeto REAL guardado em cada posição da lista,
+        // não o tipo da variável "animal" (que é sempre Animal), para
+        // decidir qual versão de emitirSom() executar.
         for (Animal animal : animais) {
             animal.emitirSom();
         }

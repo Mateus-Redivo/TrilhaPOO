@@ -2,35 +2,56 @@
 
 Bem-vindo! Este repositório é a trilha oficial da disciplina de POO. Ele foi organizado como uma **sequência de módulos**: cada módulo é uma aula autocontida, com teoria, exemplo comentado, exercícios e um checklist para você saber se está pronto para avançar.
 
+Nunca programou antes? Comece pelo [Guia do aluno](GUIA-DO-ALUNO.md).
+
 ## Como estudar com este repositório
 
 1. **Siga a ordem dos módulos.** Cada um assume que você concluiu o anterior.
 2. Em cada módulo, **leia o README primeiro** (a teoria), depois **execute o código de `exemplo/`** e só então **faça os exercícios** de `exercicios/`.
 3. Use o **checklist de auto-avaliação** no fim de cada módulo. Se algum item falhar, revise antes de seguir.
 4. Só consulte a pasta [gabaritos/](gabaritos/) **depois de tentar de verdade**. Errar tentando ensina mais do que ler a resposta.
-5. Nunca programou ou nunca configurou o Java? Comece pelo [GUIA-DO-ALUNO.md](GUIA-DO-ALUNO.md).
+
+## Requisitos
+
+| Ferramenta | Mínima | Recomendada |
+| --- | --- | --- |
+| JDK | 17 | 25 (LTS) |
+| Editor | Qualquer editor de texto | VS Code com a extensão Extension Pack for Java |
+
+O passo a passo de instalação está no [Guia do aluno](GUIA-DO-ALUNO.md).
 
 ## A trilha de aprendizagem
 
+Os módulos estão agrupados em cinco fases. Na hora de revisar, procure primeiro a fase e depois o módulo:
+
 ```mermaid
 flowchart TD
-    M0["00 - Preparação do ambiente"] --> M1["01 - Por que POO?"]
-    M1 --> M2["02 - Classes e objetos"]
-    M2 --> M3["03 - Construtores e sobrecarga"]
-    M3 --> M4["04 - Encapsulamento"]
-    M4 --> M5["05 - Validação e integridade"]
-    M5 --> M6["06 - static e classes utilitárias"]
-    M6 --> M7["07 - Coleções"]
-    M7 --> M8["08 - Scanner e menus"]
-    M8 --> M9["09 - Igualdade de objetos"]
-    M9 --> M10["10 - Herança"]
-    M10 --> M11["11 - Sobrescrita e polimorfismo"]
-    M11 --> M12["12 - Abstração"]
-    M12 --> M13["13 - Interfaces"]
-    M13 --> M14["14 - Exceções"]
-    M14 --> M15["15 - Refatoração"]
-    M15 --> M16["16 - Estudo de caso: banco"]
-    M16 --> M17["17 - Projeto integrador"]
+    subgraph F ["Fundamentos"]
+        direction LR
+        M00["00: Preparação"] --> M01["01: Por que POO?"] --> M02["02: Classes e objetos"]
+    end
+
+    subgraph P ["Objetos bem protegidos"]
+        direction LR
+        M03["03: Construtores e sobrecarga"] --> M04["04: Encapsulamento"] --> M05["05: Validação e integridade"] --> M06["06: static e utilitárias"]
+    end
+
+    subgraph D ["Dados e interação"]
+        direction LR
+        M07["07: Coleções"] --> M08["08: Scanner e menus"] --> M09["09: Igualdade de objetos"]
+    end
+
+    subgraph R ["Reuso e contratos"]
+        direction LR
+        M10["10: Herança"] --> M11["11: Sobrescrita e polimorfismo"] --> M12["12: Abstração"] --> M13["13: Interfaces"]
+    end
+
+    subgraph C ["Robustez e fechamento"]
+        direction LR
+        M14["14: Exceções"] --> M15["15: Refatoração"] --> M16["16: Estudo de caso: banco"] --> M17["17: Projeto integrador"]
+    end
+
+    F --> P --> D --> R --> C
 ```
 
 | Módulo | Tema | O que você vai aprender |

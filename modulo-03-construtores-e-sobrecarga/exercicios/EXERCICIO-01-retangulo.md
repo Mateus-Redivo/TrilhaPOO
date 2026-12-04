@@ -63,3 +63,7 @@ Retangulo [largura=1.0, altura=1.0, area=1.0, perimetro=4.0]
 ## Dica
 
 Se dois construtores parecerem "iguais" e o compilador reclamar, olhe só para o tipo e a quantidade dos parênteses: nomes de parâmetro não contam para o Java.
+
+---
+
+Gabarito: [gabaritos/modulo-03/ex01-retangulo/](../../gabaritos/modulo-03/ex01-retangulo/), depois de tentar, não antes.

@@ -6,7 +6,7 @@ import java.util.List;
 import model.ItemVenda;
 
 /*
- * Respostas da secao "O que refatorar" do enunciado:
+ * Respostas da seção "O que refatorar" do enunciado:
  * 1. Bloco duplicado 3 vezes: o cálculo de subtotal, desconto e total,
  *    seguido do printf da linha do item.
  * 2. Variáveis numeradas: nome1/2/3, preco1/2/3, quantidade1/2/3,

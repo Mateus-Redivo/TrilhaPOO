@@ -63,6 +63,23 @@ app/
   TesteTurma.java
 ```
 
+## Exemplo de saída
+
+O separador decimal segue o idioma do seu sistema.
+
+```text
+Media da turma: 6,54
+
+--- Aprovados ---
+Ana - nota: 8.5
+Carla - nota: 9.2
+Elisa - nota: 6.0
+
+--- Busca ---
+Carla - nota: 9.2
+Aluno nao encontrado.
+```
+
 ## Critérios de aceitação
 
 - [ ] `calcularMediaDaTurma()` não quebra numa turma vazia

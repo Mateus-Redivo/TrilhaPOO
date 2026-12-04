@@ -1,6 +1,6 @@
 package model;
 
-// Interface pelo mesmo motivo de CaixaDeSom: so precisamos garantir a
+// Interface pelo mesmo motivo de CaixaDeSom: só precisamos garantir a
 // capacidade de gravar, sem hierarquia nenhuma envolvida.
 public class Microfone implements Gravavel {
     private String nome;

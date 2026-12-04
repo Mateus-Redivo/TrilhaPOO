@@ -12,7 +12,7 @@ public class Temperatura {
         return celsius;
     }
 
-    // Nao existe atributo "fahrenheit": o valor e calculado toda vez que alguem pede
+    // Não existe atributo "fahrenheit": o valor é calculado toda vez que alguém pede
     public double getFahrenheit() {
         return celsius * 9 / 5 + 32;
     }

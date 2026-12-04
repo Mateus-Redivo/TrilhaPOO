@@ -53,12 +53,47 @@ Métodos:
 1. **Sem alterar nenhuma linha de `CentralDeNotificacoes` ou `TesteCentral` feitas até aqui**, crie uma NOVA classe `PushNotificacao` (pacote `model`, herda de `Notificacao`), sobrescrevendo `enviar()` do seu próprio jeito (invente o texto extra).
 2. Adicione uma instância de `PushNotificacao` na fila (isso sim exige uma linha nova no `TesteCentral`, um `adicionar(...)` a mais) e rode de novo. Confirme que `enviarTodas()` já sabe lidar com o tipo novo.
 
+## Estrutura de pastas
+
+```text
+model/
+  Notificacao.java
+  EmailNotificacao.java
+  SmsNotificacao.java
+  CentralDeNotificacoes.java
+  PushNotificacao.java   (só na parte final)
+app/
+  TesteCentral.java
+```
+
+## Exemplo de saída
+
+```text
+--- Primeiro envio (2 tipos) ---
+Enviando para ana@email.com: Sua fatura chegou.
+  (via email, com assunto formatado)
+Enviando para 11999998888: Seu pedido saiu para entrega.
+  (via SMS, mensagem cortada em 160 caracteres)
+
+--- Segundo envio (3 tipos, incluindo o novo) ---
+Enviando para ana@email.com: Sua fatura chegou.
+  (via email, com assunto formatado)
+Enviando para 11999998888: Seu pedido saiu para entrega.
+  (via SMS, mensagem cortada em 160 caracteres)
+Enviando para dispositivo-123: Voce tem uma nova mensagem.
+  (via push, com icone do aplicativo)
+```
+
 ## Critérios de aceitação
 
 - [ ] `enviarTodas()` não tem nenhum `instanceof` nem `cast`
 - [ ] `PushNotificacao` foi criada DEPOIS, sem exigir nenhuma mudança em `CentralDeNotificacoes`
 - [ ] A única mudança em `TesteCentral` para incluir o tipo novo foi adicionar a instância à fila
 - [ ] Os três tipos de notificação produzem saída visivelmente diferente ao rodar
+
+## Dica
+
+Escreva `CentralDeNotificacoes` pensando só no tipo `Notificacao`. Se o nome de uma filha aparecer dentro dela, revise o desenho.
 
 ## Para pensar (traga para a aula)
 

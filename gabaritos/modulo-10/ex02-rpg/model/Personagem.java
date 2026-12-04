@@ -22,9 +22,8 @@ public class Personagem {
             System.out.println("Dano deve ser maior que zero");
             return;
         }
-        vida -= dano;
-        if (vida < 0) {
-            vida = 0;
+        setVida(vida - dano);
+        if (vida == 0) {
             System.out.println(nome + " foi abatido");
         } else {
             System.out.println(nome + " sofreu " + dano + " de dano, vida restante: " + vida);
@@ -46,7 +45,7 @@ public class Personagem {
     }
 
     public void usarHabilidade() {
-        System.out.println("O personagem esta usando uma habilidade");
+        System.out.println("O personagem esta usando uma habilidade!");
     }
 
     public void exibirInfo() {
@@ -85,7 +84,12 @@ public class Personagem {
         this.nivel = nivel;
     }
 
+    // A regra mora aqui, uma vez só: a vida nunca fica negativa.
+    // Quem altera a vida (atacar, defender) passa por este método.
     public void setVida(double vida) {
+        if (vida < 0) {
+            vida = 0;
+        }
         this.vida = vida;
     }
 

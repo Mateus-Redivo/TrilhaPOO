@@ -59,8 +59,8 @@ Produto [nome=Caderno, preco=25.9, quantidade=6]
 
 Nao ha estoque suficiente de Caderno (disponivel: 6, pedido: 50).
 
-Valor total em estoque de Caderno: R$ 155.40
-Valor total em estoque de Caneta: R$ 350.00
+Valor total em estoque de Caderno: R$ 155,40
+Valor total em estoque de Caneta: R$ 350,00
 ```
 
 ## Critérios de aceitação
@@ -74,3 +74,7 @@ Valor total em estoque de Caneta: R$ 350.00
 ## Dica
 
 Trave no `vender`? Pense em português antes do Java: "SE a quantidade pedida for menor ou igual ao estoque, vende; SENÃO, avisa".
+
+---
+
+Gabarito: [gabaritos/modulo-04/ex01-produto/](../../gabaritos/modulo-04/ex01-produto/), depois de tentar, não antes.

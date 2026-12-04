@@ -35,8 +35,8 @@ public class Aluno {
                 && Objects.equals(nome, aluno.nome);
     }
 
-    // hashCode: "resumo numerico" do objeto, usado por colecoes como HashSet/HashMap.
-    // Regra do contrato: se dois objetos sao equals, o hashCode DELES tem que ser igual.
+    // hashCode: "resumo numérico" do objeto, usado por coleções como HashSet/HashMap.
+    // Regra do contrato: se dois objetos são equals, o hashCode DELES tem que ser igual.
     @Override
     public int hashCode() {
         return Objects.hash(nome, idade, plano);

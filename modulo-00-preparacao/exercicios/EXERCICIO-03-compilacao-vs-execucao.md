@@ -1,4 +1,4 @@
-# Exercício 03 — Compilação vs. execução
+# Exercício 03 — Compilação vs. execução (desafio)
 
 | Nível | Tempo estimado | Conceitos |
 | --- | --- | --- |

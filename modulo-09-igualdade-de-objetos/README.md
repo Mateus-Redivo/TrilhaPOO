@@ -22,7 +22,7 @@ Ao final deste módulo você será capaz de:
 Aluno a = new Aluno("Ana", 25, 1);
 Aluno b = new Aluno("Ana", 25, 1);
 System.out.println(a == b);        // false!
-System.out.println(a.equals(b));   // depende...
+System.out.println(a.equals(b));   // Depende...
 ```
 
 - `==` compara **referências**: "são o MESMO objeto na memória?" Dois `new` sempre criam objetos diferentes, então `a == b` é `false` mesmo com dados idênticos.
@@ -33,9 +33,9 @@ System.out.println(a.equals(b));   // depende...
 A lista usa `equals` por baixo dos panos:
 
 ```java
-alunos.contains(new Aluno("Ana", 25, 1));   // "ja existe essa aluna?"
-alunos.remove(algumAluno);                   // remove QUEM for equals
-alunos.indexOf(algumAluno);                  // procura por equals
+alunos.contains(new Aluno("Ana", 25, 1));   // "já existe essa aluna?"
+alunos.remove(algumAluno);                   // Remove QUEM for equals
+alunos.indexOf(algumAluno);                  // Procura por equals
 ```
 
 Sem `equals` sobrescrito, `contains` responde `false` para uma aluna com dados idênticos, e seu sistema cadastra a Ana duas vezes. Abra [model/Aluno.java](exemplo/model/Aluno.java): ele sobrescreve `equals` comparando nome, idade e plano, campo a campo.

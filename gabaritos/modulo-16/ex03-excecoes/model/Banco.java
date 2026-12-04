@@ -9,7 +9,7 @@ public class Banco {
         conta.processarFimDeMes();
     }
 
-    // Laco polimorfico: aceita qualquer filha de Conta, atual ou futura
+    // Laço polimórfico: aceita qualquer filha de Conta, atual ou futura
     public void processarTodas(List<Conta> contas) {
         for (Conta conta : contas) {
             processarMensal(conta);

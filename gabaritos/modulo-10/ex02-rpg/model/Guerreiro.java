@@ -12,12 +12,12 @@ public class Guerreiro extends Personagem {
 
     @Override
     public void usarHabilidade() {
-        System.out.println(getNome() + " usa Golpe devastador!");
+        System.out.println("Golpe devastador!");
     }
 
     @Override
     public void atacar(double dano) {
-        System.out.println(getNome() + " empunha sua " + arma + " e parte para o ataque!");
+        System.out.println("Guerreiro " + getNome() + " esta sendo atacado...");
         super.atacar(dano);
     }
 
@@ -29,13 +29,12 @@ public class Guerreiro extends Personagem {
     }
 
     public void defender() {
-        double danoDefesa = armadura ? 5 : 10;
-        setVida(getVida() - danoDefesa);
-        System.out.println(getNome() + " defendeu o ataque, mas perdeu " + danoDefesa + " pontos de vida!");
+        setVida(getVida() - 10);
+        System.out.println(getNome() + " esta defendendo!");
     }
 
     public void berrar() {
-        System.out.println(getNome() + " esta berrando de raiva!");
+        System.out.println("O guerreiro esta berrando de raiva!");
     }
 
     // Getters e Setters

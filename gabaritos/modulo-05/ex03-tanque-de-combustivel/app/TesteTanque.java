@@ -13,7 +13,7 @@ public class TesteTanque {
         System.out.println(tanque);
 
         System.out.println();
-        tanque.abastecer(20.0); // deve recusar
+        tanque.abastecer(20.0); // Deve recusar
         System.out.println(tanque);
 
         System.out.println();
@@ -21,7 +21,7 @@ public class TesteTanque {
         System.out.println(tanque);
 
         System.out.println();
-        tanque.consumir(50.0); // deve recusar
+        tanque.consumir(50.0); // Deve recusar
         System.out.println(tanque);
 
         System.out.println();

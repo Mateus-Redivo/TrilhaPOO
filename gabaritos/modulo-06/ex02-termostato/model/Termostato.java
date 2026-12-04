@@ -3,24 +3,24 @@ package model;
 import util.Validacoes;
 
 /**
- * Um objeto com INVARIANTE: uma promessa que vale o tempo todo, nao importa
- * a ordem em que os metodos sejam chamados.
+ * Um objeto com INVARIANTE: uma promessa que vale o tempo todo, não importa
+ * a ordem em que os métodos sejam chamados.
  *
- * Os tres invariantes desta classe:
- *   1. toda temperatura fica entre MINIMA_ABSOLUTA e MAXIMA_ABSOLUTA;
- *   2. temperaturaMinima e sempre MENOR que temperaturaMaxima;
- *   3. temperaturaAtual fica sempre entre a minima e a maxima configuradas.
+ * Os três invariantes desta classe:
+ *   1. Toda temperatura fica entre MINIMA_ABSOLUTA e MAXIMA_ABSOLUTA;
+ *   2. temperaturaMinima é sempre MENOR que temperaturaMaxima;
+ *   3. temperaturaAtual fica sempre entre a mínima e a máxima configuradas.
  */
 public class Termostato {
 
-    // Faixa de conforto usada por estaConfortavel(): nada de numero solto no meio do codigo
+    // Faixa de conforto usada por estaConfortavel(): nada de número solto no meio do código
     private static final int CONFORTO_MINIMO = 18;
     private static final int CONFORTO_MAXIMO = 24;
 
     /*
-     * Valores de partida seguros. Se o construtor receber um trio impossivel,
-     * o objeto nasce com esta configuracao em vez de nascer quebrado.
-     * (No modulo 08 aprendemos a alternativa honesta: recusar a criacao.)
+     * Valores de partida seguros. Se o construtor receber um trio impossível,
+     * o objeto nasce com esta configuração em vez de nascer quebrado.
+     * (No módulo 14 aprendemos a alternativa honesta: recusar a criação.)
      */
     private static final int MINIMA_PADRAO = 16;
     private static final int MAXIMA_PADRAO = 28;
@@ -31,16 +31,16 @@ public class Termostato {
     private int temperaturaAtual;
 
     public Termostato(int minima, int maxima, int atual) {
-        // Comeca valido; so entao tenta aplicar o que veio de fora
+        // Começa válido; só então tenta aplicar o que veio de fora
         this.temperaturaMinima = MINIMA_PADRAO;
         this.temperaturaMaxima = MAXIMA_PADRAO;
         this.temperaturaAtual = ATUAL_PADRAO;
 
         /*
-         * A ordem importa: a faixa precisa estar de pe antes de posicionar a
-         * temperatura atual dentro dela. Por isso o par (minima, maxima) e
-         * validado junto, e nao um setter de cada vez -- setTemperaturaMinima(40)
-         * seria recusado sozinho, mesmo o trio (40, 50, 45) sendo valido.
+         * A ordem importa: a faixa precisa estar de pé antes de posicionar a
+         * temperatura atual dentro dela. Por isso o par (mínima, máxima) é
+         * validado junto, e não um setter de cada vez -- setTemperaturaMinima(40)
+         * seria recusado sozinho, mesmo o trio (40, 50, 45) sendo válido.
          */
         if (Validacoes.dentroDaFaixaAbsoluta(minima)
                 && Validacoes.dentroDaFaixaAbsoluta(maxima)
@@ -55,7 +55,7 @@ public class Termostato {
         if (Validacoes.valorNaFaixa(atual, this.temperaturaMinima, this.temperaturaMaxima)) {
             this.temperaturaAtual = atual;
         } else {
-            // Sem valor valido para a atual, o meio da faixa e a escolha menos arbitraria
+            // Sem valor válido para a atual, o meio da faixa é a escolha menos arbitrária
             this.temperaturaAtual = (this.temperaturaMinima + this.temperaturaMaxima) / 2;
             System.out.println("Erro: temperatura atual fora da faixa, ajustada para "
                     + this.temperaturaAtual + ".");
@@ -63,9 +63,9 @@ public class Termostato {
     }
 
     /*
-     * O metodo recebe UM numero, mas a regra depende de DOIS: ele pergunta a
-     * Validacoes usando o valor novo junto com o valor que o objeto ja tem.
-     * Guardar o estado e trabalho do objeto; conhecer a regra e da utilitaria.
+     * O método recebe UM número, mas a regra depende de DOIS: ele pergunta a
+     * Validacoes usando o valor novo junto com o valor que o objeto já tem.
+     * Guardar o estado é trabalho do objeto; conhecer a regra é da utilitária.
      */
     public void setTemperaturaMinima(int minima) {
         if (!Validacoes.dentroDaFaixaAbsoluta(minima)) {
@@ -77,7 +77,7 @@ public class Termostato {
             return;
         }
         this.temperaturaMinima = minima;
-        // Subir o piso pode ter deixado a temperatura atual para tras
+        // Subir o piso pode ter deixado a temperatura atual para trás
         reposicionarAtual();
     }
 
@@ -129,8 +129,8 @@ public class Termostato {
     }
 
     /*
-     * Mudar a faixa pode deixar a temperatura atual fora dela. Este metodo e
-     * privado de proposito: e uma engrenagem interna, ninguem de fora chama.
+     * Mudar a faixa pode deixar a temperatura atual fora dela. Este método é
+     * privado de propósito: é uma engrenagem interna, ninguém de fora chama.
      */
     private void reposicionarAtual() {
         if (temperaturaAtual < temperaturaMinima) {

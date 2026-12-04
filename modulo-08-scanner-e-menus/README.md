@@ -22,10 +22,10 @@ Quase todo sistema interativo dos próximos módulos segue este esqueleto:
 
 ```mermaid
 flowchart TD
-    A["Exibir menu"] --> B["Ler opcao (Scanner)"]
+    A["Exibir menu"] --> B["Ler opção (Scanner)"]
     B --> C{"switch"}
-    C -->|"1"| D["Cadastrar: ler dados validados,<br>criar objeto, add na lista"]
-    C -->|"2"| E["Remover: escolher indice,<br>remove da lista"]
+    C -->|"1"| D["Cadastrar: ler dados validados,<br>criar objeto, adicionar na lista"]
+    C -->|"2"| E["Remover: escolher o índice,<br>remover da lista"]
     C -->|"3"| F["Listar: for na lista"]
     C -->|"0"| G["Sair"]
     D --> A
@@ -38,6 +38,22 @@ Memorize esse desenho: ele se repete no sistema bancário e provavelmente no seu
 ### Scanner: cuidado com nextInt() e nextLine()
 
 `scanner.nextInt()` lê o número mas deixa o Enter no buffer, e a próxima chamada a `nextLine()` lê essa sobra vazia, não o que o usuário digitaria a seguir. Por isso, no exemplo, toda leitura passa por `scanner.nextLine()` e depois `Integer.parseInt(...)`, mais simples de controlar.
+
+### Ler um número sem o programa quebrar
+
+`Integer.parseInt` falha quando o texto não é um número, e essa falha derruba o programa. A receita usada em `Validacoes` repete a pergunta até a conversão dar certo:
+
+```java
+while (true) {
+    try {
+        return Integer.parseInt(scanner.nextLine().trim());
+    } catch (NumberFormatException e) {
+        System.out.println("Digite um numero inteiro.");
+    }
+}
+```
+
+Leia assim: tente (`try`) converter; se o Java avisar que o texto não é número (`catch`), mostre a mensagem e o laço pergunta de novo. Por enquanto, use essa receita como está. O [módulo 14](../modulo-14-excecoes/) explica o mecanismo por completo.
 
 > **Cheiro de código.** A partir daqui seus programas ficam grandes o bastante para você começar a
 > se repetir. Toda vez que copiar um bloco e trocar um detalhe (o mesmo `if` de validação em três
@@ -58,11 +74,13 @@ javac -d bin model/*.java util/*.java app/*.java
 java -cp bin app.Main
 ```
 
-Pontos para observar na leitura do `Main`:
+Roteiro de leitura do `Main`:
 
 1. As listas (`alunos`, `treinos`) são o "banco de dados" do sistema, tudo em memória, e somem ao fechar. Persistência em arquivo/banco é assunto para outra disciplina; aqui o foco é o modelo.
 2. Nenhum dado entra num objeto sem passar por `Validacoes`.
 3. Cada opção do menu virou um método próprio (`cadastrarAluno()`, `listarAlunos()`...). Compare mentalmente com o que seria um `main` de 200 linhas.
+
+Experimente: no menu, digite uma letra onde se espera um número e depois um índice que não existe. Veja como o programa se defende. Depois troque temporariamente uma leitura validada por `Integer.parseInt(scanner.nextLine())` direto e repita o teste.
 
 ## Exercícios
 

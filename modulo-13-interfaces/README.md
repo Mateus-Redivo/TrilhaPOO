@@ -23,7 +23,7 @@ Uma interface só declara O QUE deve existir, nunca COMO:
 
 ```java
 public interface Pagavel {
-    double calcularPagamento();   // public e abstract por padrao
+    double calcularPagamento();   // public e abstract por padrão
     String getNome();
 }
 ```
@@ -32,7 +32,7 @@ Quem assina o contrato se compromete com tudo:
 
 ```java
 public class FuncionarioClt implements Pagavel {
-    // e OBRIGADO a implementar calcularPagamento() e getNome()
+    // É OBRIGADO a implementar calcularPagamento() e getNome()
 }
 ```
 
@@ -94,7 +94,13 @@ javac -d bin model/*.java app/*.java
 java -cp bin app.TestePagamentos
 ```
 
-Observe no teste a linha `List<Pagavel> folhaDePagamento`, o mesmo padrão do `List<Forma>` do módulo 12, agora sem nenhuma herança envolvida.
+Roteiro de leitura:
+
+1. Leia os dois contratos: nenhum método tem corpo.
+2. Em `FuncionarioClt.java` e `Freelancer.java`, ache como cada um calcula o pagamento.
+3. Observe no teste a linha `List<Pagavel> folhaDePagamento`: é o mesmo padrão do `List<Forma>` do módulo 12, agora sem nenhuma herança envolvida.
+
+Experimente: apague o método `calcularPagamento()` de `FuncionarioClt` e compile. Leia o erro: quem assina o contrato precisa cumprir tudo. Depois desfaça.
 
 ## Exercícios
 

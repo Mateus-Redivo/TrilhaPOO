@@ -30,10 +30,10 @@ public class Pizza {
         } else if (tamanho.equals("grande")) {
             return 8;
         }
-        return 6; // media, e tambem o padrao se vier algo inesperado
+        return 6; // media, e também o padrão se vier algo inesperado
     }
 
-    // Metodo comum que devolve um valor -- ainda nao e o "getter" formal do modulo 04
+    // Método comum que devolve um valor -- ainda não é o "getter" formal do módulo 04
     public int obterQuantidadeFatias() {
         return quantidadeFatias;
     }

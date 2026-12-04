@@ -1,6 +1,6 @@
 package exception;
 
-// Exceção PERSONALIZADA: criada por nos para representar um erro
+// Exceção PERSONALIZADA: criada por nós para representar um erro
 // do NOSSO domínio (banco), com nome claro e dados úteis.
 // Estende Exception, portanto é uma exceção VERIFICADA (checked):
 // quem chamar um método que a lança será obrigado a tratar.

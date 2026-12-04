@@ -40,6 +40,39 @@ Roteiro de ataque:
 6. Tente `abastecer(-5.0)` e `consumir(0.0)` (ambos devem ser recusados por valor inválido).
 7. Crie um segundo tanque com capacidade `-10.0` e confirme que ele nasce com `50.0` em vez do valor inválido.
 
+## Estrutura de pastas
+
+```text
+model/
+  TanqueDeCombustivel.java
+app/
+  TesteTanque.java
+```
+
+## Exemplo de saída
+
+```text
+Tanque [nivelAtual=0.0, capacidadeMaxima=40.0, percentualCheio=0.0%]
+
+Abastecido com 30.0 litros.
+Tanque [nivelAtual=30.0, capacidadeMaxima=40.0, percentualCheio=75.0%]
+
+Erro: abastecer 20.0 litros excederia a capacidade em 10.0 litros.
+Tanque [nivelAtual=30.0, capacidadeMaxima=40.0, percentualCheio=75.0%]
+
+Consumidos 10.0 litros.
+Tanque [nivelAtual=20.0, capacidadeMaxima=40.0, percentualCheio=50.0%]
+
+Erro: consumir 50.0 litros deixaria o tanque negativo (nivel atual: 20.0).
+Tanque [nivelAtual=20.0, capacidadeMaxima=40.0, percentualCheio=50.0%]
+
+Erro: informe um numero positivo de litros para abastecer.
+Erro: informe um numero positivo de litros para consumir.
+
+Aviso: capacidade invalida (-10.0). Usando 50.0 litros.
+Tanque [nivelAtual=0.0, capacidadeMaxima=50.0, percentualCheio=0.0%]
+```
+
 ## Critérios de aceitação
 
 - [ ] `nivelAtual` nunca fica negativo nem maior que `capacidadeMaxima`, em nenhum dos 7 passos
@@ -47,6 +80,10 @@ Roteiro de ataque:
 - [ ] `consumir` que deixaria negativo não consome NADA (mesma regra, ao contrário)
 - [ ] O tanque com capacidade inválida no construtor nasce com `50.0`, não com o valor negativo
 - [ ] Nenhuma classe `Validacoes` foi criada: as regras estão dentro dos próprios métodos de `TanqueDeCombustivel`
+
+## Dica
+
+Antes de alterar `nivelAtual`, calcule numa variável local qual seria o novo valor e só então decida se ele pode entrar.
 
 ## Para pensar (traga para a aula)
 

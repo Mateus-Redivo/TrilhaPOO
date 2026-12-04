@@ -15,7 +15,7 @@ public class TesteTurma {
         turma.matricular(new Aluno("Davi", 4.0));
         turma.matricular(new Aluno("Elisa", 6.0));
 
-        System.out.println("Media da turma: " + turma.calcularMediaDaTurma());
+        System.out.printf("Media da turma: %.2f%n", turma.calcularMediaDaTurma());
 
         System.out.println("\n--- Aprovados ---");
         List<Aluno> aprovados = turma.listarAprovados();

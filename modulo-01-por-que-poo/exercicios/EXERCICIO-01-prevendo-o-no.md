@@ -1,4 +1,4 @@
-# Exercício 01 — Prevendo o nó procedural
+# Exercício 01 — Prevendo o nó procedural (fixação)
 
 | Nível | Tempo estimado | Conceitos |
 | --- | --- | --- |
@@ -27,6 +27,10 @@ Sem escrever nenhum código, responda por escrito:
 - [ ] A resposta sobre as três funções explica especificamente o que cada uma passaria a precisar saber
 - [ ] A resposta sobre 3 → 30 pessoas justifica a proporção escolhida, não só afirma um número
 - [ ] A resposta sobre arrays paralelos reconhece o que eles resolvem e o que continuam não resolvendo
+
+## Dica
+
+Escreva a lista de variáveis em três colunas, uma por pessoa. O padrão que se repete nas colunas é a pista para a pergunta 4.
 
 ---
 

@@ -84,7 +84,7 @@ public class Main {
         if (conta != null) {
             try {
                 double valor = Validacoes.validarDouble(scanner, "Valor do saque: R$ ", 0.01);
-                // Sem pre-checagem manual de saldo: o método agora AVISA quando falha
+                // Sem pré-checagem manual de saldo: o método agora AVISA quando falha
                 conta.sacar(valor);
                 System.out.println("Saque realizado com sucesso!");
                 System.out.println("Novo saldo: R$ " + conta.getSaldo());

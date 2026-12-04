@@ -19,6 +19,13 @@ Um único `main` que, na ordem:
 3. Pede o **plano** (`1` para Básico, `2` para Premium). Se vier outro número, avisa e pede de novo.
 4. Ao final, imprime a ficha completa formatada.
 
+## Estrutura de pastas
+
+```text
+app/
+  FichaDeAluno.java
+```
+
 ## Exemplo de saída
 
 ```text

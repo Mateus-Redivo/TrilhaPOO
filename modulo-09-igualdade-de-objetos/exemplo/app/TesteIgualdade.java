@@ -13,7 +13,7 @@ public class TesteIgualdade {
 
         System.out.println("=== 1. == compara referencia ===");
         System.out.println("a == b            -> " + (a == b));          // false: dois objetos diferentes
-        System.out.println("a == a            -> " + (a == a));          // true: e o mesmo objeto
+        System.out.println("a == a            -> " + (a == a));          // true: é o mesmo objeto
 
         System.out.println("\n=== 2. equals compara conteudo (porque sobrescrevemos) ===");
         System.out.println("a.equals(b)       -> " + a.equals(b));       // true: mesmos dados

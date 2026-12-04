@@ -1,122 +1,97 @@
 # Glossário de POO
 
-Termos usados nos módulos, explicados em linguagem simples e com um exemplo mínimo. Use este arquivo como consulta rápida sempre que um nome aparecer e você não lembrar o que significa.
+Termos que aparecem nos módulos, explicados em linguagem simples. Sempre que um README usar uma palavra que você não reconhece, procure aqui antes de seguir.
 
-## Classe
+Os termos estão em ordem alfabética, e a marca no fim de cada verbete diz em qual módulo o termo é apresentado.
 
-O molde, a planta, a receita. Define quais dados e comportamentos os objetos daquele tipo terão. Uma classe `Pessoa` define que toda pessoa tem `nome` e `idade`, mas a classe sozinha não é nenhuma pessoa específica.
+## A
 
-```java
-public class Pessoa {
-    private String nome;
-    private int idade;
-}
-```
+**Abstração**: o pilar de "modelar só o que importa" para o problema. Na classe `Aluno` de uma academia, guardamos nome, idade e plano, e ignoramos a cor dos olhos. *(Módulo 01)*
 
-## Objeto (ou instância)
+**ArrayList / List**: coleção que cresce conforme necessário e guarda vários objetos de um mesmo tipo, como em `List<Aluno> alunos = new ArrayList<>()`. *(Módulo 07)*
 
-Um exemplar concreto criado a partir da classe, com valores próprios. Duas instâncias de `Pessoa` são independentes: mudar o nome de uma não afeta a outra.
+**Atributo**: uma variável que pertence ao objeto e guarda o estado dele. `nome` e `idade` são atributos de `Pessoa`. *(Módulo 02)*
 
-```java
-Pessoa ana = new Pessoa("Ana", 30);
-Pessoa bia = new Pessoa("Bia", 25);
-```
+## B
 
-## Atributo
+**Bytecode**: o código intermediário que o `javac` gera nos arquivos `.class` e que a JVM executa. *(Módulo 00)*
 
-Uma variável que pertence ao objeto e guarda seu estado. `nome` e `idade` são atributos de `Pessoa`.
+## C
 
-## Método
+**Classe**: o molde que define quais dados e comportamentos os objetos daquele tipo terão. A classe `Pessoa` sozinha não é nenhuma pessoa específica. *(Módulo 02)*
 
-Uma ação que o objeto sabe realizar, geralmente usando seus próprios atributos. `calcularIMC()` é um método de `Pessoa`.
+**Classe abstrata**: classe marcada com `abstract`, que não pode ser criada com `new` e existe para ser mãe de outras. Pode ter métodos sem corpo, que as filhas são obrigadas a implementar. *(Módulo 12)*
 
-## Construtor
+**Classe utilitária**: classe que só reúne métodos `static` de apoio, sem guardar estado, e costuma ter o construtor privado. *(Módulo 06)*
 
-O método especial chamado na hora do `new`, responsável por inicializar o objeto. Tem o mesmo nome da classe e não tem tipo de retorno.
+**Compilador (`javac`)**: o programa que traduz o código-fonte em bytecode e aponta os erros antes de o programa existir. *(Módulo 00)*
 
-```java
-public Pessoa(String nome, int idade) {
-    this.nome = nome;
-    this.idade = idade;
-}
-```
+**Construtor**: o método chamado na hora do `new`, responsável por inicializar o objeto. Tem o mesmo nome da classe e não tem tipo de retorno. *(Módulo 02)*
 
-## this
+## E
 
-Referência ao "próprio objeto". Usado principalmente para diferenciar o atributo do parâmetro quando têm o mesmo nome: `this.nome = nome`.
+**Encapsulamento**: proteger os dados do objeto (`private`) e controlar o acesso por métodos. Impede que qualquer parte do programa mexa direto no atributo. *(Módulo 04)*
 
-## Encapsulamento
+**`equals`**: método que responde se um objeto é igual a outro. A versão herdada compara referências, e a sobrescrevemos para comparar conteúdo. *(Módulo 09)*
 
-Proteger os dados do objeto (`private`) e controlar o acesso por métodos (getters e setters). Impede que qualquer parte do programa coloque um valor inválido direto no atributo. Visto nos módulos 04 e 05.
+**Exceção**: um objeto que representa um erro durante a execução, lançado com `throw` e tratado com `try/catch`. As verificadas obrigam tratamento, e as filhas de `RuntimeException` não. *(Módulo 14)*
 
-## Getter e Setter
+## G
 
-Métodos públicos de leitura (`getNome()`) e escrita (`setNome(...)`) de um atributo privado. O setter é o lugar ideal para validar: `setIdade(-5)` pode recusar o valor.
+**Getter e Setter**: métodos de leitura (`getNome()`) e de escrita (`setNome(...)`) de um atributo privado. O setter é um bom lugar para validar. *(Módulo 04)*
 
-## Herança
+## H
 
-Uma classe (`Carro`) reaproveita e estende outra (`Veiculo`) usando `extends`. A filha ganha os atributos e métodos da mãe e pode adicionar os seus. Visto no módulo 10.
+**`hashCode`**: um resumo numérico do objeto, usado por coleções como `HashSet` e `HashMap`. Se dois objetos são iguais pelo `equals`, o `hashCode` deles precisa ser igual. *(Módulo 09)*
 
-## super
+**Herança**: uma classe (`Carro`) reaproveita e estende outra (`Veiculo`) usando `extends`. A filha ganha os membros da mãe e pode adicionar os seus. *(Módulo 10)*
 
-Dentro da classe filha, referencia a classe mãe. `super(...)` chama o construtor da mãe; `super.metodo()` chama a versão original de um método sobrescrito.
+## I
 
-## Sobrescrita (Override)
+**Interface**: um contrato que declara o que deve existir, sem dizer como. Quem usa `implements` é obrigado a escrever os métodos, e uma classe pode implementar várias. *(Módulo 13)*
 
-A classe filha fornece uma nova implementação para um método herdado, mantendo a mesma assinatura. Marcamos com `@Override` para o compilador conferir. Visto nos módulos 05 e 06.
+## J
 
-## Sobrecarga (Overload)
+**JDK**: o kit de desenvolvimento do Java, que traz o compilador, a máquina virtual e as ferramentas. *(Módulo 00)*
 
-Vários métodos com o **mesmo nome** e **parâmetros diferentes** na mesma classe. `pintar()` e `pintar(String cor)` são sobrecargas. Não confundir com sobrescrita. Visto no módulo 03, revisado no módulo 11.
+**JVM**: a máquina virtual do Java, que executa o bytecode em qualquer sistema operacional. *(Módulo 00)*
 
-## Classe abstrata
+## M
 
-Classe que não pode ser instanciada com `new`; existe para ser mãe de outras. Pode ter métodos abstratos (sem corpo) que as filhas são obrigadas a implementar. Vista no módulo 12.
+**Método**: uma ação que o objeto sabe realizar, geralmente usando os próprios atributos. `calcularIMC()` é um método de `Pessoa`. *(Módulo 02)*
 
-## Abstração
+## O
 
-O pilar de "modelar só o que importa". Ao criar a classe `Aluno` para a academia, guardamos nome, idade e plano, e ignoramos cor dos olhos, time de futebol etc. Abstrair é decidir o que entra e o que fica de fora do modelo.
+**Objeto (ou instância)**: um exemplar concreto criado a partir da classe com `new`, com valores próprios. Mudar um objeto não afeta o outro. *(Módulo 02)*
 
-## Polimorfismo
+## P
 
-"Muitas formas": tratar objetos de classes diferentes pelo tipo comum (mãe ou interface) e deixar cada um responder do seu jeito. Num `for` sobre `List<Funcionario>`, cada `calcularSalario()` executa a versão da classe real do objeto. Visto nos módulos 06 e 07.
+**Pacote (`package`)**: uma pasta lógica que organiza classes relacionadas. A trilha usa `model`, `app`, `util` e `exception`. *(Módulo 02)*
 
-## Interface
+**Polimorfismo**: "muitas formas": tratar objetos de classes diferentes por um tipo comum e deixar cada um responder do seu jeito. *(Módulo 11)*
 
-Um contrato: só declara métodos (o quê), sem implementação (o como). Quem `implements` a interface é obrigado a implementar tudo. Uma classe pode implementar várias interfaces. Vista no módulo 13.
+## R
 
-## Exceção
+**Refatoração**: melhorar a estrutura interna do código sem mudar o comportamento, como extrair métodos e classes, renomear e eliminar repetição. *(Módulo 15)*
 
-Um objeto que representa um erro em tempo de execução. É lançado com `throw` e tratado com `try/catch`. Exceções verificadas (checked) obrigam tratamento; não verificadas (unchecked, filhas de `RuntimeException`) não obrigam. Vistas no módulo 14.
+## S
 
-## Refatoração
+**`Scanner`**: classe do Java usada para ler o que o usuário digita no terminal. *(Módulo 08)*
 
-Melhorar a estrutura interna do código **sem mudar seu comportamento**: extrair métodos, extrair classes, renomear, eliminar duplicação. Vista no módulo 15.
+**Sobrecarga (overload)**: vários métodos ou construtores com o mesmo nome e listas de parâmetros diferentes na mesma classe. *(Módulo 03)*
 
-## Pacote (package)
+**Sobrescrita (override)**: a classe filha fornece uma nova implementação para um método herdado, com a mesma assinatura. Marcamos com `@Override` para o compilador conferir. *(Módulo 10)*
 
-Uma pasta lógica que organiza classes relacionadas. Nos módulos usamos `model` (domínio), `app` (executáveis), `util` (auxiliares) e `exception` (exceções personalizadas).
+**`static`**: marca atributos e métodos que pertencem à classe, e não a cada objeto. Um programa feito só de `static` é procedural disfarçado. *(Módulo 06)*
 
-## ArrayList / List
+**`super`**: dentro da classe filha, referencia a classe mãe. `super(...)` chama o construtor dela e `super.metodo()` chama a versão original de um método. *(Módulo 10)*
 
-Coleção que cresce conforme necessário, usada para guardar vários objetos: `List<Aluno> alunos = new ArrayList<>()`. Vista no módulo 07.
+## T
 
-## Scanner
+**`this`**: referência ao próprio objeto, muito usada para diferenciar o atributo do parâmetro de mesmo nome (`this.nome = nome`). *(Módulo 02)*
 
-Classe do Java para ler o que o usuário digita no terminal. Vista no módulo 08.
+**`toString()`**: método que devolve o objeto em forma de texto. Sobrescrevê-lo faz `System.out.println(objeto)` imprimir algo legível. *(Módulo 04)*
 
-## static
+## V
 
-Marca atributos e métodos que pertencem à **classe**, não a cada objeto. `Validacoes.validarIdade(20)` é chamado sem criar objeto. Vista no módulo 06. Cuidado: programa só com `static` é programa procedural disfarçado (módulo 01 explica).
-
-## toString()
-
-Método herdado de `Object` que devolve a representação em texto do objeto. Sobrescrevê-lo faz `System.out.println(objeto)` imprimir algo legível.
-
-## equals()
-
-Método herdado de `Object` que responde "este objeto é igual àquele?". A versão herdada compara referências (mesmo objeto na memória); sobrescrevemos para comparar **conteúdo** (campo a campo). Coleções usam `equals` em `contains`, `remove` e `indexOf`. Não confundir com `==`, que sempre compara referências. Visto no módulo 09.
-
-## hashCode()
-
-Par inseparável do `equals`: um "resumo numérico" do objeto, usado por coleções como `HashSet` e `HashMap` para localizar objetos rapidamente. Contrato: se dois objetos são `equals`, seus `hashCode` devem ser iguais. Por isso os dois métodos são sempre sobrescritos juntos, com os mesmos campos. Visto no módulo 09.
+**Validação**: conferir o sentido de um valor antes de aceitá-lo, no setter e no construtor, para que o objeto nunca fique num estado inválido. *(Módulo 05)*

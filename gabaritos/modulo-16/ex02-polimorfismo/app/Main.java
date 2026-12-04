@@ -114,7 +114,7 @@ public class Main {
             System.out.println("Nao ha contas para processar.");
             return;
         }
-        banco.processarTodas(contas); // uma linha: o laco polimorfico mora no Banco
+        banco.processarTodas(contas); // Uma linha: o laço polimórfico mora no Banco
         System.out.println("Operacoes mensais processadas com sucesso!");
     }
 

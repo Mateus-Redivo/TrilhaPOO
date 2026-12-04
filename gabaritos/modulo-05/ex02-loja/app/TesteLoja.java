@@ -14,7 +14,7 @@ public class TesteLoja {
 
         System.out.println();
         loja.venderUnidades(caderno, 4);
-        loja.venderUnidades(caderno, 50); // deve recusar
+        loja.venderUnidades(caderno, 50); // Deve recusar
 
         System.out.println();
         Produto invalido = new Produto("Borracha", -5.0, 20);

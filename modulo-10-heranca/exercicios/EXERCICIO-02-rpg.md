@@ -82,8 +82,10 @@ Nivel: 10
 Vida: 100.0
 
 2. Testando metodos basicos:
-Merlin recebeu 20.0 de dano! Vida atual: 80.0
-Merlin descansou 4 horas. Vida atual: 100.0
+Merlin sofreu 20.0 de dano, vida restante: 80.0
+Vida: 80.0
+Merlin descansou por 4 horas, vida atual: 100.0
+Vida atual: 100.0
 O personagem esta usando uma habilidade!
 
 3. Criando um guerreiro:
@@ -92,16 +94,28 @@ Classe: Guerreiro
 Nivel: 8
 Vida: 100.0
 Arma: Espada de Ferro
-Armadura: true
+Armadura: Equipada
 
 4. Testando heranca:
 Guerreiro Conan esta sendo atacado...
-Conan recebeu 15.0 de dano! Vida atual: 85.0
+Conan sofreu 15.0 de dano, vida restante: 85.0
+Vida atual: 85.0
 Golpe devastador!
 
 5. Metodos especificos:
 Conan esta defendendo!
 O guerreiro esta berrando de raiva!
+
+6. Demonstrando polimorfismo:
+Personagem criado como Guerreiro:
+Nome: Arthur
+Classe: Guerreiro
+Nivel: 12
+Vida: 100.0
+Arma: Excalibur
+Armadura: Equipada
+Usando habilidade:
+Golpe devastador!
 
 === FIM DO TESTE ===
 ```
@@ -114,8 +128,10 @@ O guerreiro esta berrando de raiva!
 - [ ] O item 4 do teste está feito e o comentário explica qual versão rodou e por quê
 - [ ] A vida nunca fica negativa (decida onde essa regra deve morar; dica: na mãe, uma vez só)
 
-## Dicas
+## Dica
 
-- Use `super()` no construtor da classe filha.
-- Use `super.metodo()` para chamar métodos da classe mãe.
-- O gabarito comentado está em [gabaritos/modulo-10/ex02-rpg](../../gabaritos/modulo-10/ex02-rpg/), só depois de tentar.
+Monte `Personagem` inteira e teste antes de criar a filha. Na filha, use `super(...)` no construtor e `super.metodo()` quando quiser aproveitar o que a mãe já faz.
+
+---
+
+Gabarito: [gabaritos/modulo-10/ex02-rpg/](../../gabaritos/modulo-10/ex02-rpg/), depois de tentar, não antes.

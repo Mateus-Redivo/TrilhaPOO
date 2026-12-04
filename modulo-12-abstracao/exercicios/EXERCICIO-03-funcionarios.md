@@ -108,6 +108,23 @@ app/
   TesteFuncionarios.java
 ```
 
+## Exemplo de saída (trecho)
+
+```text
+--- Testando sobrecarga do metodo promover() ---
+Ana Silva foi promovido(a) para o departamento: Vendas Premium
+Ana Silva foi promovido(a) no mesmo departamento: Vendas Premium
+...
+Total da folha de pagamento: R$ 31255,00
+Total de bonus: R$ 4880,00
+Custo total da empresa: R$ 36135,00
+--- Polimorfismo em acao ---
+Ana Silva (Vendedor):
+  - Metodo calcularSalario() especifico chamado: R$ 3665,00
+  - Metodo calcularBonus() especifico chamado: R$ 1330,00
+...
+```
+
 ## Critérios de aceitação
 
 - [ ] `new Funcionario(...)` não compila (e você entende por quê)
@@ -116,6 +133,10 @@ app/
 - [ ] A folha total soma salários + bônus corretamente
 - [ ] Comentário da Parte B item 4 responde com as palavras "tipo do objeto real"... ou equivalente
 
-## Armadilha conhecida
+## Dica
 
-Se o seu laço precisar de `instanceof` para funcionar, algo está errado no desenho: os métodos abstratos existem exatamente para o laço NÃO precisar saber o tipo concreto.
+Construa em camadas: primeiro `Funcionario` e `Vendedor`, compile e teste; depois `Gerente`; as sobrecargas por último. Se o seu laço precisar de `instanceof` para funcionar, algo está errado no desenho: os métodos abstratos existem exatamente para o laço NÃO precisar saber o tipo concreto.
+
+---
+
+Gabarito: [gabaritos/modulo-12/ex03-funcionarios/](../../gabaritos/modulo-12/ex03-funcionarios/), depois de tentar, não antes.

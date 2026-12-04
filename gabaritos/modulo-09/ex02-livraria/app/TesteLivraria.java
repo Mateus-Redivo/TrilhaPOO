@@ -8,8 +8,8 @@ import model.Livro;
 public class TesteLivraria {
 
     // Sem equals/hashCode sobrescritos, o passo 2 abaixo daria "false":
-    // a lista compararia REFERENCIAS, e o objeto novo criado no contains()
-    // nunca e o MESMO objeto que ja esta na lista, mesmo com o isbn igual.
+    // a lista compararia REFERÊNCIAS, e o objeto novo criado no contains()
+    // nunca é o MESMO objeto que já está na lista, mesmo com o isbn igual.
 
     public static void main(String[] args) {
         List<Livro> catalogo = new ArrayList<>();

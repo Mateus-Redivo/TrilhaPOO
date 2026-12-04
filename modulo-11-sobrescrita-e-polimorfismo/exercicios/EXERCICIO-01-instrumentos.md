@@ -39,12 +39,40 @@ Métodos:
 3. Chame `tocar()` nos dois. Num comentário, escreva: "sobrescrita, resolvida em execução".
 4. Crie uma `List<Instrumento>` com o violão e a bateria, e percorra chamando `tocar()` de cada um num só laço.
 
+## Estrutura de pastas
+
+```text
+model/
+  Instrumento.java
+  Violao.java
+  Bateria.java
+app/
+  TesteInstrumentos.java
+```
+
+## Exemplo de saída
+
+```text
+Violao classico afinado no padrao.
+Violao classico afinado no nivel 5.
+Violao classico esta sendo dedilhado.
+Bateria acustica esta sendo batucada.
+
+--- Lista polimorfica ---
+Violao classico esta sendo dedilhado.
+Bateria acustica esta sendo batucada.
+```
+
 ## Critérios de aceitação
 
 - [ ] `afinar()` e `afinar(5)` chamam métodos diferentes na MESMA classe (`Instrumento`), sem herança envolvida
 - [ ] `tocar()` produz uma saída diferente para `Violao` e `Bateria`, mesmo chamado a partir de uma variável do tipo `Instrumento`
 - [ ] Os comentários pedidos nos passos 2 e 3 estão presentes e corretos
 - [ ] O laço do passo 4 usa só o tipo `Instrumento`, sem `instanceof`
+
+## Dica
+
+Para decidir se um caso é sobrecarga ou sobrescrita, compare a lista de parâmetros: mudou, é sobrecarga; é idêntica e está na filha, é sobrescrita.
 
 ---
 

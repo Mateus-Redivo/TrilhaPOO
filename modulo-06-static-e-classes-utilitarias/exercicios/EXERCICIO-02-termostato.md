@@ -115,6 +115,10 @@ Termostato [minima=16, maxima=28, atual=25, confortavel=false]
 - [ ] O construtor produz um objeto válido mesmo recebendo um trio impossível
 - [ ] Cada regra existe em um só lugar: os setters não repetem o `if` da faixa absoluta
 
+## Dica
+
+Escreva `Validacoes` primeiro e teste os três métodos sozinhos antes de criar o `Termostato`. No construtor, defina valores de partida que já respeitem os três invariantes.
+
 ## Para pensar (traga para a aula)
 
 O construtor recebeu dados impossíveis e você o obrigou a produzir um objeto válido mesmo assim,
@@ -122,3 +126,7 @@ inventando valores de partida. Isso é honesto? Um programa que pede 40 de míni
 calado pode enganar quem o usa. A alternativa seria **recusar a criação do objeto**, mas para isso
 precisamos de uma ferramenta que ainda não temos. Ela chega no
 [módulo 14 — Exceções](../../modulo-14-excecoes/).
+
+---
+
+Gabarito: [gabaritos/modulo-06/ex02-termostato/](../../gabaritos/modulo-06/ex02-termostato/), depois de tentar, não antes.

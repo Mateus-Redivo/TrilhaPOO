@@ -58,6 +58,24 @@ app/
   Main.java
 ```
 
+## Exemplo de saída (trecho)
+
+```text
+Escolha uma opcao: 1
+
+=== ADICIONAR CONTATO ===
+Nome: Mariana
+Telefone: 99999-0000
+E-mail: mariana@email.com
+Contato adicionado com sucesso!
+
+Escolha uma opcao: 3
+
+=== BUSCAR POR NOME ===
+Buscar por: ana
+Contato [nome=Mariana, telefone=99999-0000, email=mariana@email.com]
+```
+
 ## Critérios de aceitação
 
 - [ ] As 7 opções funcionam e o programa só encerra na opção 0
@@ -66,6 +84,14 @@ app/
 - [ ] Nenhum contato entra na lista com dados inválidos
 - [ ] Cada opção do menu está em um método próprio (main enxuto)
 
+## Dica
+
+Faça o menu funcionar com opções que só imprimem uma mensagem e preencha uma opção por vez. Para comparar textos ignorando maiúsculas, converta os dois lados para o mesmo formato antes de comparar.
+
 ## Desafio extra (opcional)
 
 Impeça o cadastro de dois contatos com o mesmo telefone. Dica: antes de adicionar, percorra a lista comparando, e pense em qual método da classe `Contato` ajudaria (`equals`?).
+
+---
+
+Gabarito: [gabaritos/modulo-08/ex02-agenda-de-contatos/](../../gabaritos/modulo-08/ex02-agenda-de-contatos/), depois de tentar, não antes.

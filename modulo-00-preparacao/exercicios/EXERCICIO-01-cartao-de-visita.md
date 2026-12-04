@@ -1,4 +1,4 @@
-# Exercício 01 — Cartão de visita
+# Exercício 01 — Cartão de visita (fixação)
 
 | Nível | Tempo estimado | Conceitos |
 | --- | --- | --- |
@@ -15,6 +15,12 @@ Escrever, do zero, o seu primeiro programa Java e conseguir compilá-lo e rodá-
 3. Use uma linha em branco (`System.out.println();`) para separar o nome do resto.
 4. Escreva pelo menos um comentário explicando alguma escolha sua: não vale comentar o óbvio.
 5. Compile e execute **pelo terminal**, com `javac CartaoDeVisita.java` e `java CartaoDeVisita`. O botão "Run" do VS Code também funciona, mas o objetivo aqui é conseguir pelos dois caminhos.
+
+## Estrutura de pastas
+
+```text
+CartaoDeVisita.java   (sem pacote)
+```
 
 ## Exemplo de saída
 
@@ -37,7 +43,11 @@ O conteúdo é seu; o formato pode variar. O que não pode faltar são as três 
 - [ ] Existe pelo menos um comentário, e ele explica algo não óbvio
 - [ ] Você compilou e executou pelo terminal ao menos uma vez
 
-## Desafio opcional
+## Dica
+
+Escreva um `println` ou dois e já compile. Quando um erro aparecer, ele estará no pedaço que você acabou de digitar.
+
+## Desafio extra (opcional)
 
 Provoque um erro de propósito: apague um `;`, por exemplo. Anote em um comentário qual linha o `javac` apontou e qual foi a mensagem. Depois conserte.
 

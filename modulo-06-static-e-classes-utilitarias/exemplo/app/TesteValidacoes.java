@@ -17,10 +17,10 @@ public class TesteValidacoes {
         System.out.println("Depois dos ataques: " + davi);
 
         System.out.println("\n=== 3. Metodo static: nao precisa de objeto ===");
-        // Repare na ausencia de "new": o metodo pertence a classe, nao a um objeto
+        // Repare na ausência de "new": o método pertence à classe, não a um objeto
         System.out.println("idadeValida(30)  -> " + Validacoes.idadeValida(30));
         System.out.println("idadeValida(-50) -> " + Validacoes.idadeValida(-50));
 
-        // Se tentar "new Validacoes()" aqui, o compilador recusa: o construtor e privado
+        // Se tentar "new Validacoes()" aqui, o compilador recusa: o construtor é privado
     }
 }

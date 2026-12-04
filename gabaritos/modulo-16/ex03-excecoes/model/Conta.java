@@ -16,7 +16,7 @@ public abstract class Conta {
 
     public abstract void processarFimDeMes();
 
-    // Antes: valores inválidos eram IGNORADOS em silencio.
+    // Antes: valores inválidos eram IGNORADOS em silêncio.
     // Agora: toda falha vira exceção com nome próprio.
     public void depositar(double valor) {
         if (valor <= 0) {

@@ -1,8 +1,8 @@
 package model;
 
-// Interface, e nao classe abstrata: CaixaDeSom nao compartilha campos nem
-// codigo pronto com nenhuma outra classe deste exercicio, so precisa
-// garantir que sabe tocar/pausar. Nao existe "parentesco natural" aqui.
+// Interface, e não classe abstrata: CaixaDeSom não compartilha campos nem
+// código pronto com nenhuma outra classe deste exercício, só precisa
+// garantir que sabe tocar/pausar. Não existe "parentesco natural" aqui.
 public class CaixaDeSom implements Reproduzivel {
     private String nome;
 

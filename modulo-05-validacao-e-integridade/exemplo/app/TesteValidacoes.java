@@ -3,9 +3,9 @@ package app;
 import model.Pessoa;
 
 /**
- * Ataca o objeto direto, sem menu, sem digitacao -- exatamente como
- * qualquer outro trecho do sistema poderia fazer. E exatamente contra
- * isso que a validacao no setter protege.
+ * Ataca o objeto direto, sem menu, sem digitação -- exatamente como
+ * qualquer outro trecho do sistema poderia fazer. É exatamente contra
+ * isso que a validação no setter protege.
  */
 public class TesteValidacoes {
 
@@ -25,8 +25,8 @@ public class TesteValidacoes {
         System.out.println("A Ana continua intacta: nenhum valor invalido entrou.");
 
         System.out.println("\n=== 3. Ataque pelo construtor ===");
-        // Validar so no setter nao bastaria: sem validacao no construtor,
-        // o objeto ja nasceria estragado e a validacao viraria decoracao.
+        // Validar só no setter não bastaria: sem validação no construtor,
+        // o objeto já nasceria estragado e a validação viraria decoração.
         Pessoa suspeito = new Pessoa("Joao123", 200, 5.0);
         System.out.println("Objeto criado com dados invalidos: " + suspeito);
         System.out.println("Repare: ele nasceu com valores seguros, nao com os invalidos.");

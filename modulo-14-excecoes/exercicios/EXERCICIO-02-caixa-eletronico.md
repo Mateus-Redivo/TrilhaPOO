@@ -46,16 +46,20 @@ app/
 
 ## Exemplo de saída (trecho)
 
+O saldo inicial é de R$ 100,00. O separador decimal segue o idioma do seu sistema.
+
 ```text
-Saldo atual: R$ 100.00
+Escolha uma opcao: 1
 Valor do saque: 250
-Nao foi possivel sacar: saldo insuficiente. Faltam R$ 150.00.
+Nao foi possivel sacar: saldo insuficiente. Faltam R$ 150,00.
 --- operacao encerrada ---
 
+Escolha uma opcao: 1
 Valor do saque: 15
 Nao foi possivel sacar: o caixa so possui notas de R$ 10.
 --- operacao encerrada ---
 
+Escolha uma opcao: 1
 Valor do saque: 50
 Saque realizado. Retire suas notas.
 --- operacao encerrada ---
@@ -68,6 +72,14 @@ Saque realizado. Retire suas notas.
 - [ ] Cada catch tem mensagem específica; nenhum catch vazio, nenhum `catch (Exception e)` genérico
 - [ ] Nenhuma entrada do usuário (nem letras no lugar de números) derruba o programa
 
+## Dica
+
+Escreva as três exceções antes da conta, e a conta antes do menu. Teste `sacar` num `main` simples, sem `Scanner`, para ver cada exceção acontecer.
+
 ## Pergunta para responder em comentário
 
 Por que `ValorInvalidoException` faz sentido como unchecked, enquanto `SaldoInsuficienteException` faz sentido como checked? (Dica: qual das duas é um erro do PROGRAMADOR e qual é uma situação normal do NEGÓCIO?)
+
+---
+
+Gabarito: [gabaritos/modulo-14/ex02-caixa-eletronico/](../../gabaritos/modulo-14/ex02-caixa-eletronico/), depois de tentar, não antes.

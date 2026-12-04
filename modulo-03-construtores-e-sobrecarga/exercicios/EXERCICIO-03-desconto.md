@@ -36,6 +36,15 @@ Métodos:
 3. Crie `new Desconto(20, true)`.
 4. Para cada um dos três, exiba os dados e aplique sobre um preço de `R$ 200,00`, mostrando o resultado.
 
+## Estrutura de pastas
+
+```text
+model/
+  Desconto.java
+app/
+  TesteDesconto.java
+```
+
 ## Exemplo de saída
 
 ```text
@@ -56,6 +65,10 @@ Preco com desconto: 160.0
 - [ ] `new Desconto(20, true)` chama o construtor de dois parâmetros, mesmo existindo um construtor de `int` sozinho
 - [ ] `aplicarSobre` nunca devolve um preço negativo no caso de desconto fixo maior que o preço
 - [ ] Os três comentários no `TesteDesconto` explicam corretamente qual construtor foi escolhido em cada `new`
+
+## Dica
+
+Antes de rodar, escreva no papel qual construtor você acha que cada `new` vai chamar. Para conferir, coloque um `println` provisório dentro de cada construtor.
 
 ## A pergunta que vale o exercício
 

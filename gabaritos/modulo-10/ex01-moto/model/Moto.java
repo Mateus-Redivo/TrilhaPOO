@@ -6,7 +6,7 @@ public class Moto extends Veiculo {
     private boolean temBau;
 
     public Moto(String marca, String modelo, int ano, int cilindradas, boolean temBau) {
-        super(marca, modelo, ano); // o que e de Veiculo vai para Veiculo
+        super(marca, modelo, ano); // O que é de Veiculo vai para Veiculo
         this.cilindradas = cilindradas;
         this.temBau = temBau;
     }
@@ -18,7 +18,7 @@ public class Moto extends Veiculo {
 
     @Override
     public void exibirInfo() {
-        super.exibirInfo(); // reaproveita a parte comum
+        super.exibirInfo(); // Reaproveita a parte comum
         System.out.println("Cilindradas: " + cilindradas);
         System.out.println("Tem bau: " + (temBau ? "Sim" : "Nao"));
     }

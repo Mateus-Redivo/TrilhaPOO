@@ -38,6 +38,17 @@ Métodos:
 2. Chame `exibirPrecoConvertido()` dos dois.
 3. Sem criar nenhum objeto `Cambio` (lembre-se: o construtor é privado), converta um valor solto de reais para dólares, chamando `Cambio.paraDolares(...)` diretamente.
 
+## Estrutura de pastas
+
+```text
+util/
+  Cambio.java
+model/
+  ProdutoImportado.java
+app/
+  TesteConversor.java
+```
+
 ## Exemplo de saída
 
 ```text

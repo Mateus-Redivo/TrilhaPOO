@@ -67,3 +67,11 @@ Jogador [apelido=Shadow, nivel=5, pontuacao=0]
 - [ ] NENHUMA sequência de chamadas deixa o objeto com dado inválido (teste de verdade)
 - [ ] Cada regra de validação existe em um único lugar do código (dentro do setter correspondente)
 - [ ] O construtor também valida, chamando os setters em vez de atribuir direto
+
+## Dica
+
+Faça primeiro os setters e teste cada um com um valor bom e um ruim. Só depois ligue o construtor a eles. Para procurar espaços num texto, veja o método `contains` de `String`.
+
+---
+
+Gabarito: [gabaritos/modulo-05/ex01-conta-de-jogador/](../../gabaritos/modulo-05/ex01-conta-de-jogador/), depois de tentar, não antes.

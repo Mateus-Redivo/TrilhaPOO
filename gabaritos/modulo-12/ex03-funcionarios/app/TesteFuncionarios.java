@@ -36,7 +36,7 @@ public class TesteFuncionarios {
         System.out.println();
 
         // Array polimórfico de funcionários
-        Funcionario[] funcionarios = { vendedor1, vendedor2, gerente1, gerente2 }; // Array de Funcionarios (
+        Funcionario[] funcionarios = { vendedor1, vendedor2, gerente1, gerente2 }; // Array de Funcionários (
                                                                                    // Polimorfismo (upcasting) )
         // Prática mais comum em testes
 

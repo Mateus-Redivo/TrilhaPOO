@@ -53,7 +53,7 @@ Dentro da classe, `this` significa "este objeto aqui". O uso mais comum é desam
 
 ```java
 public Pessoa(String nome, int idade, double altura) {
-    this.nome = nome;     // this.nome = atributo; nome = parametro
+    this.nome = nome;     // this.nome = atributo; nome = parâmetro
     this.idade = idade;
     this.altura = altura;
 }
@@ -88,7 +88,7 @@ Roteiro de leitura sugerido:
 
 ## Exercícios
 
-1. [EXERCICIO-01-produto.md](exercicios/EXERCICIO-01-produto.md) (fixação): uma classe única, com um método que muda o estado do objeto.
+1. [EXERCICIO-01-lampada.md](exercicios/EXERCICIO-01-lampada.md) (fixação): uma classe única, com um método que muda o estado do objeto.
 2. [EXERCICIO-02-estacionamento.md](exercicios/EXERCICIO-02-estacionamento.md) (aplicação): duas classes interagindo, um objeto guardando outros como atributos.
 3. [EXERCICIO-03-semaforo.md](exercicios/EXERCICIO-03-semaforo.md) (desafio): estado interno que muda de forma cíclica.
 

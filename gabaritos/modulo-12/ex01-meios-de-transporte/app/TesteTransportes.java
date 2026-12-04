@@ -10,7 +10,7 @@ import model.MeioDeTransporte;
 public class TesteTransportes {
 
     public static void main(String[] args) {
-        // new MeioDeTransporte("Generico", 50); // nao compila: classe abstrata
+        // new MeioDeTransporte("Generico", 50); // não compila: classe abstrata
 
         Carro carro = new Carro("Carro popular", 60);
         Bicicleta bicicleta = new Bicicleta("Bicicleta urbana", 15);

@@ -36,6 +36,28 @@ Atributos: `valor` (double), `numeroDeParcelas` (int).
 3. Coloque os quatro numa `List<MeioDePagamento>`.
 4. Num único laço, exiba `getDescricao()` e `calcularValorAPagar()` de cada um, e some o total geral.
 
+## Estrutura de pastas
+
+```text
+model/
+  MeioDePagamento.java
+  Boleto.java
+  Cartao.java
+app/
+  TestePagamentos.java
+```
+
+## Exemplo de saída
+
+```text
+Boleto (vence em -3 dias): 204.0
+Boleto (vence em 5 dias): 150.0
+Cartao em 3x: 315.0
+Cartao em 1x: 100.0
+
+Total geral: 769.0
+```
+
 ## Critérios de aceitação
 
 - [ ] `Boleto` e `Cartao` não têm nenhuma relação de herança entre si, só implementam a mesma interface

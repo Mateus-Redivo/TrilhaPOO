@@ -26,7 +26,7 @@ public void sacar(double valor) {
     if (valor > 0 && valor <= saldo) {
         saldo -= valor;
     }
-    // se o valor for invalido... nada acontece. NINGUEM fica sabendo.
+    // Se o valor for inválido... nada acontece. NINGUÉM fica sabendo.
 }
 ```
 
@@ -43,12 +43,14 @@ public void sacar(double valor) throws SaldoInsuficienteException {
 
 ### O fluxo do try/catch
 
+O diagrama mostra os dois caminhos possíveis, com e sem erro:
+
 ```mermaid
 flowchart TD
     A["try: conta.sacar(500)"] --> B{"Deu erro?"}
-    B -->|"nao"| C["Resto do try executa"]
+    B -->|"não"| C["Resto do try executa"]
     B -->|"sim: throw"| D["Salta direto para o catch"]
-    D --> E["catch trata: mensagem,<br>nova tentativa, log..."]
+    D --> E["catch trata: mensagem,<br>nova tentativa, registro..."]
     C --> F["finally SEMPRE executa"]
     E --> F
 ```
@@ -67,7 +69,7 @@ Uma exceção personalizada é uma classe como outra qualquer, pode ter atributo
 public class SaldoInsuficienteException extends Exception {
     private double saldoAtual;
     private double valorSolicitado;
-    // construtor monta a mensagem; getValorFaltante() ajuda quem tratar
+    // O construtor monta a mensagem; getValorFaltante() ajuda quem tratar
 }
 ```
 
@@ -99,7 +101,13 @@ javac -d bin exception/*.java model/*.java app/*.java
 java -cp bin app.TesteExcecoes
 ```
 
-Experimento: no `TesteExcecoes`, remova o try/catch do TESTE 2 e compile. O compilador vai recusar: essa é a exceção CHECKED trabalhando. Depois remova o do TESTE 3: compila normal (unchecked), mas o programa morre no meio ao executar. Sinta a diferença na prática.
+Roteiro de leitura:
+
+1. Leia as duas exceções e compare a classe que cada uma estende.
+2. Em `ContaSimples.java`, ache cada `throw` e o `throws` na assinatura.
+3. Em `TesteExcecoes.java`, preveja para cada cenário se o `catch` e o `finally` executam, rode e confira.
+
+Experimente: no `TesteExcecoes`, remova o try/catch do TESTE 2 e compile. O compilador vai recusar: essa é a exceção CHECKED trabalhando. Depois remova o do TESTE 3: compila normal (unchecked), mas o programa morre no meio ao executar. Sinta a diferença na prática.
 
 ## Exercícios
 

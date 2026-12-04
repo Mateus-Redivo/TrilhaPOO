@@ -72,6 +72,14 @@ FoneBluetooth JBL: bateria 80%
 - [ ] Bateria nunca passa de 100 nem o programa aceita minutos negativos
 - [ ] O comentário do item 4 está escrito e faz sentido
 
+## Dica
+
+Comece pelas interfaces e escreva uma classe por vez, compilando. O compilador aponta os métodos do contrato que ainda faltam.
+
 ## Desafio extra (opcional)
 
 Adicione um método `default` na interface `Conectavel` chamado `reconectar()`, que desconecta e conecta de novo na mesma rede. Pesquise "default method Java": é um recurso das interfaces modernas que os módulos não cobrem em aula.
+
+---
+
+Gabarito: [gabaritos/modulo-13/ex02-dispositivos/](../../gabaritos/modulo-13/ex02-dispositivos/), depois de tentar, não antes.

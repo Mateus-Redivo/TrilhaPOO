@@ -25,17 +25,19 @@ Ao final deste módulo você será capaz de:
 public void setIdade(int idade) {
     if (idade < 0 || idade > 150) {
         System.out.println("Erro: idade invalida: " + idade);
-        return;              // recusa o valor, o atributo nao muda
+        return;              // Recusa o valor, o atributo não muda
     }
     this.idade = idade;
 }
 ```
 
+O diagrama mostra o caminho de qualquer valor que chega de fora:
+
 ```mermaid
 flowchart LR
-    A["Codigo externo"] -->|"setIdade(-50)"| B{"Validacao<br>no setter"}
-    B -->|"valor valido"| C["Atributo atualizado"]
-    B -->|"valor invalido"| D["Valor recusado<br>objeto continua integro"]
+    A["Código externo"] -->|"setIdade(-50)"| B{"Validação<br>no setter"}
+    B -->|"valor válido"| C["Atributo atualizado"]
+    B -->|"valor inválido"| D["Valor recusado<br>objeto continua íntegro"]
 ```
 
 Regra de ouro: **não existe caminho para o atributo que passe por fora da validação**. É isso que garante que o objeto nunca fica num estado inválido.
@@ -46,11 +48,11 @@ Se só o setter validasse, o construtor ainda poderia criar um objeto com dados 
 
 ```java
 public Pessoa(String nome, int idade, double altura) {
-    this.nome = "Sem nome";   // valores seguros de partida
+    this.nome = "Sem nome";   // Valores seguros de partida
     this.idade = 0;
     this.altura = 1.70;
 
-    setNome(nome);            // se for recusado, o valor seguro permanece
+    setNome(nome);            // Se for recusado, o valor seguro permanece
     setIdade(idade);
     setAltura(altura);
 }
@@ -69,7 +71,14 @@ javac -d bin model/*.java app/*.java
 java -cp bin app.TesteValidacoes
 ```
 
-Leia a saída com atenção: toda vez que um valor inválido é recusado, o objeto continua com o último valor válido. Nada quebra silenciosamente.
+Roteiro de leitura:
+
+1. Em `Pessoa.java`, veja que o construtor define valores seguros e depois chama os setters.
+2. Em cada setter, ache a condição que recusa e o `return` que impede a atribuição.
+3. Em `TesteValidacoes.java`, preveja quais chamadas serão recusadas.
+4. Execute e leia a saída com atenção: toda vez que um valor inválido é recusado, o objeto continua com o último valor válido. Nada quebra silenciosamente.
+
+Experimente: apague o `return` de `setIdade`, recompile e execute. Veja a mensagem de erro aparecer e, mesmo assim, o valor absurdo entrar no objeto. Depois desfaça.
 
 ## Exercícios
 

@@ -67,3 +67,7 @@ Livro com isbn 9788535902778 ja esta cadastrado. Cadastro recusado.
 ## Dica
 
 Se `contains` sempre der `false`, mesmo para um isbn que já está na lista, confira se `equals` foi mesmo sobrescrito com `@Override` (sem a anotação, um erro de assinatura passa despercebido).
+
+---
+
+Gabarito: [gabaritos/modulo-09/ex02-livraria/](../../gabaritos/modulo-09/ex02-livraria/), depois de tentar, não antes.
