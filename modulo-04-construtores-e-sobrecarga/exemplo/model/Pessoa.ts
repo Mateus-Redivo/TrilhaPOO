@@ -1,5 +1,5 @@
 // Em TypeScript a classe tem UM único constructor (não existem dois corpos
-// com o mesmo nome, como no Java). Para oferecer "mais de um jeito de criar",
+// com o mesmo nome). Para oferecer "mais de um jeito de criar",
 // usamos duas ferramentas, ambas visíveis nesta classe:
 //   1. Parâmetro com VALOR PADRÃO (altura)
 //   2. Método estático de FÁBRICA (anonima)

@@ -1,6 +1,6 @@
 # Módulo 04 — Construtores e sobrecarga
 
-No módulo 03 a `Pessoa` tinha um único jeito de ser criada, exigindo nome, idade e altura sempre. Neste módulo você vai dar a uma classe mais de um jeito de criar objetos. Quem vem de Java espera escrever vários construtores com o mesmo nome; em TypeScript isso **não existe**, e o módulo mostra o que existe no lugar: parâmetros com valor padrão, assinaturas de sobrecarga e métodos estáticos de fábrica.
+No módulo 03 a `Pessoa` tinha um único jeito de ser criada, exigindo nome, idade e altura sempre. Neste módulo você vai dar a uma classe mais de um jeito de criar objetos. A primeira ideia costuma ser escrever vários construtores, um para cada jeito; em TypeScript isso **não existe**, e o módulo mostra o que existe no lugar: parâmetros com valor padrão, assinaturas de sobrecarga e métodos estáticos de fábrica.
 
 ## Objetivos de aprendizagem
 
@@ -22,7 +22,7 @@ Ao final deste módulo você será capaz de:
 
 No módulo 03, `Pessoa` exigia nome, idade e altura sempre. Mas nem toda pessoa que você vai criar tem a altura à mão. Forçar quem usa a classe a inventar um valor é ruim; não ter opção nenhuma também é ruim.
 
-Em Java a solução seria escrever vários construtores. Em TypeScript, tentar isso dá erro:
+A tentativa mais natural é escrever um segundo construtor. O TypeScript recusa:
 
 ```ts
 export class Pessoa {
@@ -102,7 +102,7 @@ flowchart LR
     C -.-> E
 ```
 
-Compare com o Java: lá existiam três corpos de construtor e o compilador escolhia um. Aqui existe **um** corpo e o `tsc` só confere se a chamada é permitida.
+Repare: não há um corpo para cada forma de chamar. Existe **um** corpo só, e o `tsc` apenas confere se a chamada é permitida.
 
 ### Ferramenta 3: método estático de fábrica
 
@@ -131,9 +131,9 @@ Quando o construtor deve ser usado **só pelas fábricas**, ele pode ser `privat
 
 Um erro frequente: chamar a fábrica por meio de um objeto. `pessoa.anonima()` não funciona, pois o método é da classe: `TS2576: Property 'anonima' does not exist on type 'Pessoa'. Did you mean to access the static member 'Pessoa.anonima' instead?`
 
-### E o `this(...)` do Java?
+### Um construtor pode chamar outro?
 
-Em Java um construtor podia chamar outro (`this(nome, idade, 1.70)`) para não repetir código. Em TypeScript **não existe** `this(...)`, e quase nunca faz falta:
+Não: como só existe um corpo, não há outro construtor para chamar com `this(...)`. E quase nunca faz falta:
 
 - Com valor padrão ou sobrecarga, a lógica fica num único corpo, escrita uma vez só.
 - Com fábricas, cada fábrica termina em `new Classe(...)`, reaproveitando o construtor.
@@ -226,7 +226,7 @@ Crie cada solução em `minhas-solucoes/modulo-04/exNN/`, com as pastas `types/`
 
 | Erro | O que está acontecendo |
 | --- | --- |
-| Escrever dois `constructor` com corpo, como no Java | `TS2392`: só existe uma implementação. Use valor padrão, sobrecarga ou fábrica |
+| Escrever dois `constructor` com corpo | `TS2392`: só existe uma implementação. Use valor padrão, sobrecarga ou fábrica |
 | Adicionar uma assinatura com parâmetro a mais e esquecer a implementação | O `tsc` aceita, mas a implementação não tem onde receber o valor extra: ele é ignorado. Confira se a implementação trata todas as formas |
 | Achar que a assinatura da implementação também pode ser chamada | Quem chama só enxerga as assinaturas de sobrecarga |
 | Escrever duas assinaturas com o mesmo tipo de parâmetro e nomes diferentes (`(percentual: number)` e `(valorFixo: number)`) | O `tsc` **não reclama**, mas a sobrecarga não ajuda: para o `tsc` as duas são `(number)`. Use fábricas com nomes diferentes |

@@ -4,7 +4,7 @@ Termos que aparecem nos módulos, explicados em linguagem simples. Sempre que um
 
 Os termos estão em ordem alfabética, e a marca no fim de cada verbete diz em qual módulo o termo é apresentado.
 
-> Os termos de módulos ainda em conversão (Java) estão descritos pelo conceito, e a sintaxe exata será fixada quando o módulo for convertido.
+> Os termos de módulos ainda em construção estão descritos pelo conceito, e a sintaxe exata será fixada quando o módulo ficar pronto.
 
 ## A
 

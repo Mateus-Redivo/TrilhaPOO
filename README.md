@@ -1,6 +1,6 @@
 # Programação Orientada a Objetos com TypeScript
 
-> **Branch `ts`: versão em TypeScript (em construção).** Esta é a trilha de POO reescrita para Node.js + TypeScript. Os módulos **00 a 06** já estão prontos; os demais ainda contêm o material original em Java e serão convertidos aos poucos, na ordem. A trilha em Java continua na branch `main`.
+> **Trilha em construção.** Os módulos **00 a 06** estão prontos. Os demais serão publicados aos poucos, na ordem.
 
 Bem-vindo! Este repositório é a trilha oficial da disciplina de POO. Ele foi organizado como uma **sequência de módulos**: cada módulo é uma aula autocontida, com teoria, exemplo comentado, exercícios e um checklist para você saber se está pronto para avançar.
 
@@ -68,20 +68,20 @@ flowchart TD
 | [04](modulo-04-construtores-e-sobrecarga/) | Construtores e sobrecarga | Valores padrão, assinaturas de sobrecarga e métodos estáticos de fábrica | Pronto |
 | [05](modulo-05-encapsulamento/) | Encapsulamento | `private` e `#campo`, `get`/`set`, propriedade só de leitura, `toString()` | Pronto |
 | [06](modulo-06-validacao-e-integridade/) | Validação e integridade | Recusar valores inválidos (inclusive `NaN`), construtor que valida | Pronto |
-| [07](modulo-07-static-e-classes-utilitarias/) | static e classes utilitárias | Membros `static`, constantes, classes utilitárias | Em conversão (Java) |
-| [08](modulo-08-colecoes/) | Coleções | Listas tipadas, `for...of`, `Map`, `Set` | Em conversão (Java) |
-| [09](modulo-09-scanner-e-menus/) | Entrada de dados e menus | Leitura do teclado, menus interativos, CRUD em memória | Em conversão (Java) |
-| [10](modulo-10-igualdade-de-objetos/) | Igualdade de objetos | `===` vs igualdade por conteúdo, objetos em `Map` e `Set` | Em conversão (Java) |
-| [11](modulo-11-heranca/) | Herança | `extends`, `super`, `override`, reaproveitamento de código | Em conversão (Java) |
-| [12](modulo-12-sobrescrita-e-polimorfismo/) | Sobrescrita e polimorfismo | Sobrecarga × sobrescrita, polimorfismo | Em conversão (Java) |
-| [13](modulo-13-abstracao/) | Abstração | Classes e métodos abstratos | Em conversão (Java) |
-| [14](modulo-14-interfaces/) | Interfaces | Contratos entre classes, `implements`, múltiplas interfaces | Em conversão (Java) |
-| [15](modulo-15-excecoes/) | Exceções | `try/catch/finally`, `throw`, classes de erro personalizadas | Em conversão (Java) |
-| [16](modulo-16-refatoracao/) | Refatoração | Extrair funções e classes, eliminar repetição, melhorar nomes | Em conversão (Java) |
-| [17](modulo-17-estudo-de-caso-banco/) | Estudo de caso: banco | Um sistema completo que integra tudo que foi visto | Em conversão (Java) |
-| [18](modulo-18-projeto-integrador/) | Projeto integrador | Você constrói seu próprio sistema, do zero | Em conversão (Java) |
+| [07](modulo-07-static-e-classes-utilitarias/) | static e classes utilitárias | Membros `static`, constantes, classes utilitárias | Em construção |
+| [08](modulo-08-colecoes/) | Coleções | Listas tipadas, `for...of`, `Map`, `Set` | Em construção |
+| [09](modulo-09-scanner-e-menus/) | Entrada de dados e menus | Leitura do teclado, menus interativos, CRUD em memória | Em construção |
+| [10](modulo-10-igualdade-de-objetos/) | Igualdade de objetos | `===` vs igualdade por conteúdo, objetos em `Map` e `Set` | Em construção |
+| [11](modulo-11-heranca/) | Herança | `extends`, `super`, `override`, reaproveitamento de código | Em construção |
+| [12](modulo-12-sobrescrita-e-polimorfismo/) | Sobrescrita e polimorfismo | Sobrecarga × sobrescrita, polimorfismo | Em construção |
+| [13](modulo-13-abstracao/) | Abstração | Classes e métodos abstratos | Em construção |
+| [14](modulo-14-interfaces/) | Interfaces | Contratos entre classes, `implements`, múltiplas interfaces | Em construção |
+| [15](modulo-15-excecoes/) | Exceções | `try/catch/finally`, `throw`, classes de erro personalizadas | Em construção |
+| [16](modulo-16-refatoracao/) | Refatoração | Extrair funções e classes, eliminar repetição, melhorar nomes | Em construção |
+| [17](modulo-17-estudo-de-caso-banco/) | Estudo de caso: banco | Um sistema completo que integra tudo que foi visto | Em construção |
+| [18](modulo-18-projeto-integrador/) | Projeto integrador | Você constrói seu próprio sistema, do zero | Em construção |
 
-> Os módulos marcados "Em conversão (Java)" ainda têm código Java e textos da versão original. Os temas listados para eles são o plano da versão TypeScript e podem ser ajustados conforme a conversão avança.
+> As pastas dos módulos marcados "Em construção" guardam material provisório: espere o módulo ficar pronto antes de estudar por ele. Os temas listados para eles são o plano e podem ser ajustados.
 
 ## Os 4 pilares da POO e onde eles aparecem
 

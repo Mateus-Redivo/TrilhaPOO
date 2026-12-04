@@ -91,7 +91,7 @@ Assim a regra existe **num lugar só** (dentro de cada setter) e vale tanto para
 
 ### Um setter não devolve nada
 
-Em Java era comum um setter devolver `true` ou `false` para avisar se aceitou. Em TypeScript um `set` **não pode** devolver valor: nem declarar tipo de retorno (`TS1095`) nem usar `return false` (`TS2408: Setters cannot return a value.`). Nesta altura da trilha, então, o setter faz duas coisas ao recusar: **avisa** com uma mensagem e **não altera** o campo (o `return` sem valor).
+Pode parecer útil o setter devolver `true` ou `false` para avisar se aceitou. Um `set` **não pode** devolver valor: nem declarar tipo de retorno (`TS1095`) nem usar `return false` (`TS2408: Setters cannot return a value.`). Nesta altura da trilha, então, o setter faz duas coisas ao recusar: **avisa** com uma mensagem e **não altera** o campo (o `return` sem valor).
 
 Isso tem um custo: quem chamou não fica sabendo, em código, que o valor foi recusado. A solução melhor é lançar uma exceção, que interrompe quem chamou e não pode ser ignorada. Você aprende isso no [módulo 15](../modulo-15-excecoes/). Até lá, "avisar e recusar" é suficiente para entender a ideia da integridade.
 

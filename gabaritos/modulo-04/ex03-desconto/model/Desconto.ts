@@ -14,8 +14,8 @@ export class Desconto {
     }
 
     // Em TypeScript 10 e 10.0 são o MESMO valor (tudo é number), então não dá para
-    // sobrecarregar por "int" x "double". O que diferencia os dois jeitos de criar
-    // é o NOME da fábrica, e isso deixa a chamada mais clara que o próprio Java.
+    // sobrecarregar por tipo de número. O que diferencia os dois jeitos de criar
+    // é o NOME da fábrica, e isso deixa a chamada fácil de ler.
     static percentual(percentual: number, cumulativo: boolean = false): Desconto {
         return new Desconto("percentual", percentual, cumulativo);
     }

@@ -135,7 +135,7 @@ Sem o atalho `constructor(private nome: string)`: o `tsconfig.json` da trilha o 
 
 ## Mais de um jeito de criar objetos (módulo 04)
 
-Só existe **um** `constructor` com corpo por classe. Três ferramentas no lugar da sobrecarga do Java:
+Só existe **um** `constructor` com corpo por classe. Três ferramentas para oferecer mais de um jeito de criar:
 
 ```ts
 // 1. Parâmetro com valor padrão (o mais simples)

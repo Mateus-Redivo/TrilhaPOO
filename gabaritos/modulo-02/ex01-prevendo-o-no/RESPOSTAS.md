@@ -18,7 +18,7 @@ Gil: IMC 22.86 (peso normal)
 Explicando as contas que costumam gerar dúvida:
 
 - **Edu:** `0 / (1.8 * 1.8)` é `0`. Um peso zero não é um erro para o JavaScript.
-- **Fabi:** `60 / (0 * 0)` é `60 / 0`. Em JavaScript, dividir por zero **não dá erro**: dá `Infinity` (diferente do Java com `int`, mas igual ao Java com `double`). Como `Infinity` não é menor que 30, a classificação cai no `else` e vira "obesidade".
+- **Fabi:** `60 / (0 * 0)` é `60 / 0`. Em JavaScript, dividir por zero **não dá erro**: dá `Infinity`. Como `Infinity` não é menor que 30, a classificação cai no `else` e vira "obesidade".
 - **Gil:** `70 / (175 * 175)` é `0.0022...`, que o `toFixed(2)` arredonda para `0.00`. Depois de a altura ser corrigida para `1.75`, a conta passa a dar o mesmo resultado da Duda.
 
 ## Parte 3: reflexão

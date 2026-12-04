@@ -96,7 +96,7 @@ fazerAniversario(): void {
 }
 ```
 
-Quem vem de Java estranha: lá o `this` só é obrigatório para desambiguar nomes. Aqui, escrever `idade = idade + 1` dentro de um método é erro: o `tsc` responde `TS2663: Cannot find name 'idade'. Did you mean the instance member 'this.idade'?`.
+O `this.` não é opcional. Escrever `idade = idade + 1` dentro de um método é erro: o `tsc` responde `TS2663: Cannot find name 'idade'. Did you mean the instance member 'this.idade'?`.
 
 E o erro clássico do construtor, `nome = nome;` (sem o `this`), também é pego: o `tsc` percebe que o atributo `nome` nunca recebeu valor (`TS2564`). O **modo estrito** do `tsc` exige que todo atributo esteja inicializado quando o construtor termina.
 

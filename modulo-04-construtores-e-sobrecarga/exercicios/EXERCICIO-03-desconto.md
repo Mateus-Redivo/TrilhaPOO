@@ -8,7 +8,7 @@
 
 Nos exercícios anteriores, as formas de criar o objeto diferiam pela QUANTIDADE de argumentos. Aqui os argumentos têm o MESMO tipo, mas significados diferentes: um desconto de `10` pode ser 10% ou 10 reais.
 
-Em Java isso virava a armadilha clássica de `int` contra `double`. Em TypeScript a armadilha some por um motivo simples: `10` e `10.0` são o mesmo valor, ambos `number`. Não há como o `tsc` distinguir os dois, então a sobrecarga por tipo numérico **não existe**. A saída é dar **nome** a cada jeito de criar: o método estático de fábrica.
+Escrever `10.0` para um dos casos não resolve: `10` e `10.0` são o mesmo valor, ambos `number`. Não há como o `tsc` distinguir os dois, então a sobrecarga por tipo numérico **não existe**. A saída é dar **nome** a cada jeito de criar: o método estático de fábrica.
 
 ## Requisitos
 

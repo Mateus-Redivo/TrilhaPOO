@@ -46,7 +46,7 @@ Guarde esta frase: **`private` é uma conferência do `tsc`**. Mais abaixo você
 
 ### Getter e setter com `get` e `set`
 
-Em Java, getter e setter são métodos comuns com o prefixo `get` e `set` (`getNome()`, `setNome("Ana")`). TypeScript tem um recurso da própria linguagem para isso: os **acessores** `get` e `set`. Quem usa a classe escreve `pessoa.nome`, como se fosse um atributo, mas por trás roda um método.
+**Getter** é a porta de leitura de um dado privado, e **setter** é a porta de escrita. TypeScript tem um recurso da própria linguagem para isso: os **acessores** `get` e `set`. Quem usa a classe escreve `pessoa.nome`, como se fosse um atributo, mas por trás roda um método.
 
 ```ts
 export class Pessoa {
@@ -82,7 +82,7 @@ private nome: string;
 get nome(): string { /* ... */ }   // TS2300: Duplicate identifier 'nome'.
 ```
 
-> **E o `getNome()` do Java?** Escrever métodos `getNome()` e `setNome()` também funciona em TypeScript, mas não é o jeito do idioma: o código fica mais barulhento e ninguém que lê `pessoa.nome` precisa saber se por trás há um campo ou um método. Na trilha usamos `get` e `set`.
+> **E métodos `getNome()` e `setNome()`?** Escrever os dois como métodos comuns também funciona, mas não é o jeito da linguagem: o código fica mais barulhento e ninguém que lê `pessoa.nome` precisa saber se por trás há um campo ou um método. Na trilha usamos `get` e `set`.
 
 ### Getter sem setter: propriedade só de leitura
 
@@ -145,7 +145,7 @@ O JavaScript chama `toString()` sozinho quando o objeto vira texto:
 
 A última linha é a armadilha: o `console.log` com o objeto sozinho mostra os campos guardados (com o `_` e tudo), não o seu `toString()`. Isso não é bug, é o jeito do Node mostrar objetos para quem programa. Para ver o seu texto, converta antes: `console.log(String(pessoa))` ou `` console.log(`${pessoa}`) ``.
 
-Uma diferença em relação ao Java: não existe `@Override`. Em TypeScript, `toString()` é um método comum que você escreve. A palavra `override` só vale quando a classe tem `extends`; sem herança, usá-la é erro (`TS4112`). O módulo 11 volta a isso.
+O `toString()` é um método comum que você escreve, sem marcação especial. A palavra `override` só vale quando a classe tem `extends`; sem herança, usá-la é erro (`TS4112`). O módulo 11 volta a isso.
 
 O diagrama de classes resume a `Pessoa` deste módulo:
 
