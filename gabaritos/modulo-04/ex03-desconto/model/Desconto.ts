@@ -5,17 +5,17 @@ export class Desconto {
     private valor: number;
     private cumulativo: boolean;
 
-    // Constructor PRIVADO: so a propria classe (as fabricas abaixo) pode chamar
-    // "new Desconto(...)". Quem usa a classe e obrigado a escolher uma fabrica.
+    // Constructor PRIVADO: só a própria classe (as fábricas abaixo) pode chamar
+    // "new Desconto(...)". Quem usa a classe é obrigado a escolher uma fábrica.
     private constructor(tipo: TipoDesconto, valor: number, cumulativo: boolean) {
         this.tipo = tipo;
         this.valor = valor;
         this.cumulativo = cumulativo;
     }
 
-    // Em TypeScript 10 e 10.0 sao o MESMO valor (tudo e number), entao nao da para
+    // Em TypeScript 10 e 10.0 são o MESMO valor (tudo é number), então não dá para
     // sobrecarregar por "int" x "double". O que diferencia os dois jeitos de criar
-    // e o NOME da fabrica, e isso deixa a chamada mais clara que o proprio Java.
+    // é o NOME da fábrica, e isso deixa a chamada mais clara que o próprio Java.
     static percentual(percentual: number, cumulativo: boolean = false): Desconto {
         return new Desconto("percentual", percentual, cumulativo);
     }
@@ -31,7 +31,7 @@ export class Desconto {
         } else {
             resultado = preco - this.valor;
         }
-        // nunca devolve preco negativo
+        // Nunca devolve preço negativo
         if (resultado < 0) {
             resultado = 0;
         }

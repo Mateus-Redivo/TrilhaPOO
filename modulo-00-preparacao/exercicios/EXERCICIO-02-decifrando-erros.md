@@ -1,4 +1,4 @@
-# Exercício 02 — Decifrando erros
+# Exercício 02 — Decifrando erros (aplicação)
 
 | Nível | Tempo estimado | Conceitos |
 | --- | --- | --- |
@@ -10,7 +10,7 @@ Ler cinco mensagens de erro apontadas pelo `tsc` e consertar os programas que as
 
 ## Como fazer
 
-Trabalhe em **um programa por vez**, dentro de `minhas-solucoes/modulo-00/`. O `tsc` verifica o projeto inteiro, então os erros de um programa aparecem misturados com os do outro se você deixar vários quebrados ao mesmo tempo. Para cada programa abaixo:
+Trabalhe em **um programa por vez**, dentro de `minhas-solucoes/modulo-00/`. O `tsc` verifica o projeto inteiro e, enquanto algum arquivo tiver um erro de **sintaxe**, ele mostra só os erros de sintaxe: os erros de tipo dos outros arquivos ficam escondidos até a sintaxe ser consertada. Por isso, deixe apenas um programa quebrado de cada vez. Para cada programa abaixo:
 
 1. **Antes de rodar**, leia o código e escreva o que você acha que vai acontecer.
 2. Copie para um arquivo com o nome indicado e rode `npx tsc --noEmit` na raiz do repositório.
@@ -87,9 +87,9 @@ console.log("Idade: " + idade);
 - [ ] Os cinco programas corrigidos passam no `npx tsc --noEmit` e executam sem erro
 - [ ] As duas perguntas finais estão respondidas com a observação que as comprova
 
-## Dica sobre o Programa E
+## Dica
 
-Repare que o erro dele não é de digitação: o código está "bem escrito", mas guarda um texto onde o tipo declarado (`number`) exige um número. É o tipo de erro que só existe porque você **declarou um tipo**, e que só o `tsc` consegue ver.
+Sobre o Programa E: repare que o erro dele não é de digitação: o código está "bem escrito", mas guarda um texto onde o tipo declarado (`number`) exige um número. É o tipo de erro que só existe porque você **declarou um tipo**, e que só o `tsc` consegue ver.
 
 ---
 

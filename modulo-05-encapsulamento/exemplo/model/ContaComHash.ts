@@ -1,10 +1,10 @@
-// Protecao com "#": regra do proprio JavaScript, garantida NA EXECUCAO.
-// O campo #saldo so existe dentro das chaves desta classe. Escrever
-// "conta.#saldo" fora dela nao e so um erro de tipo: o Node nem executa o arquivo
+// Proteção com "#": regra do próprio JavaScript, garantida NA EXECUÇÃO.
+// O campo #saldo só existe dentro das chaves desta classe. Escrever
+// "conta.#saldo" fora dela não é só um erro de tipo: o Node nem executa o arquivo
 // (SyntaxError, antes da primeira linha rodar).
 //
-// Repare que o getter pode se chamar "saldo": o nome do campo e "#saldo",
-// entao nao ha conflito e nao precisamos do "_".
+// Repare que o getter pode se chamar "saldo": o nome do campo é "#saldo",
+// então não há conflito e não precisamos do "_".
 export class ContaComHash {
     #saldo: number;
 

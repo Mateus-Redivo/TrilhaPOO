@@ -92,6 +92,10 @@ Responda num comentário:
 2. Por que `Desconto.fixo(15)` resolve o que a sobrecarga não resolvia?
 3. Se `new Desconto(15)` fosse permitido, quem lesse o código saberia se são 15% ou 15 reais?
 
+## Dica
+
+Escreva primeiro o construtor `private` e uma única fábrica, teste, e só então escreva a outra. Para o preço nunca ficar negativo, faça a conta primeiro e depois decida o que devolver.
+
 ---
 
 Gabarito: [gabaritos/modulo-04/ex03-desconto/](../../gabaritos/modulo-04/ex03-desconto/), depois de tentar, não antes.

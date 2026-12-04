@@ -19,7 +19,7 @@ export class Semaforo {
         } else if (this.corAtual === "verde") {
             this.corAtual = "amarelo";
         } else {
-            // so sobra "amarelo": o tsc sabe disso pelo tipo CorSemaforo
+            // Só sobra "amarelo": o tsc sabe disso pelo tipo CorSemaforo
             this.corAtual = "vermelho";
             this.totalDeCiclos++;
         }

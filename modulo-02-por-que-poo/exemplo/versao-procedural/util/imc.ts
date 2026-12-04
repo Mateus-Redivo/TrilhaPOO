@@ -1,7 +1,7 @@
 import type { ClassificacaoImc } from "../../types/ClassificacaoImc.ts";
 import type { Pessoa } from "../types/Pessoa.ts";
 
-// Funcoes soltas: cada uma recebe a pessoa como argumento, a cada chamada.
+// Funções soltas: cada uma recebe a pessoa como argumento, a cada chamada.
 // Os dados moram em um lugar (types/Pessoa.ts) e o comportamento em outro (aqui).
 
 export function calcularImc(pessoa: Pessoa): number {

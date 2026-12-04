@@ -1,11 +1,11 @@
 export class Jogador {
-    // Valores seguros de partida: se o construtor receber algo invalido, o objeto
-    // continua integro com estes valores.
+    // Valores seguros de partida: se o construtor receber algo inválido, o objeto
+    // continua íntegro com estes valores.
     private _apelido: string = "Jogador";
     private _nivel: number = 1;
     private _pontuacao: number = 0;
 
-    // Passa pelos setters: a regra mora num lugar so e vale tambem no construtor
+    // Passa pelos setters: a regra mora num lugar só e vale também no construtor
     constructor(apelido: string, nivel: number) {
         this.apelido = apelido;
         this.nivel = nivel;
@@ -40,7 +40,7 @@ export class Jogador {
     }
 
     set nivel(novoNivel: number) {
-        // Number.isInteger tambem barra NaN, Infinity e decimais
+        // Number.isInteger também barra NaN, Infinity e decimais
         if (!Number.isInteger(novoNivel) || novoNivel < 1 || novoNivel > 100) {
             console.log("Nivel invalido: deve ser um inteiro entre 1 e 100.");
             return;
@@ -62,7 +62,7 @@ export class Jogador {
             return;
         }
         if (pontos >= this._pontuacao) {
-            // Nunca deixa a pontuacao ficar negativa: trava em 0
+            // Nunca deixa a pontuação ficar negativa: trava em 0
             this._pontuacao = 0;
             console.log(`${this._apelido} perdeu ${pontos} pontos (pontuacao travada em 0).`);
         } else {

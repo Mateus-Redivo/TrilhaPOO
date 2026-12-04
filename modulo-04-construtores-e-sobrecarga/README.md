@@ -11,7 +11,6 @@ Ao final deste módulo você será capaz de:
 - [ ] Escrever assinaturas de sobrecarga com uma única implementação
 - [ ] Criar objetos por meio de um método estático de fábrica
 - [ ] Escolher entre as três técnicas, justificando a escolha
-- [ ] Reconhecer os erros do `tsc` ligados a construtores e sobrecarga
 
 ## Pré-requisitos
 
@@ -92,12 +91,14 @@ Três coisas importantes:
 2. **A implementação precisa ser compatível com as assinaturas.** Se um tipo não bater (por exemplo, `string` na implementação e `number` na assinatura), o `tsc` acusa `TS2394`.
 3. **Tudo isso é só tipo.** Ao executar, o Node apaga as assinaturas e sobra um único `constructor`. Nenhum "casamento de assinatura" acontece em tempo de execução: é o `tsc` quem confere, antes.
 
+O diagrama mostra o caminho de uma chamada, da conferência do `tsc` até a implementação:
+
 ```mermaid
 flowchart LR
     A["new Duracao(1, 30)"] --> B{"tsc compara com<br>cada assinatura"}
-    B -->|"nao bate"| C["(minutos)"]
+    B -->|"não bate"| C["(minutos)"]
     B -->|"bate"| D["(horas, minutos)"]
-    D --> E["Implementacao unica<br>(roda no node)"]
+    D --> E["Implementação única<br>(roda no node)"]
     C -.-> E
 ```
 
@@ -121,8 +122,8 @@ const padrao = Pessoa.anonima();
 A grande vantagem é o **nome**. Compare:
 
 ```ts
-Desconto.percentual(10)     // dá para ler o que é
-Desconto.fixo(15)           // dá para ler o que é
+Desconto.percentual(10)     // Dá para ler o que é
+Desconto.fixo(15)           // Dá para ler o que é
 new Desconto(10)            // 10 o quê? Percentual? Reais?
 ```
 
@@ -207,7 +208,7 @@ Faça uma sabotagem de cada vez em uma **cópia** do exemplo, rode `npx tsc --no
 
 Crie cada solução em `minhas-solucoes/modulo-04/exNN/`, com as pastas `types/`, `model/` e `app/` quando o exercício pedir.
 
-1. [EXERCICIO-01-formas-geometricas.md](exercicios/EXERCICIO-01-formas-geometricas.md) (fixação): assinaturas de sobrecarga com uma implementação.
+1. [EXERCICIO-01-retangulo.md](exercicios/EXERCICIO-01-retangulo.md) (fixação): assinaturas de sobrecarga com uma implementação.
 2. [EXERCICIO-02-pedido-de-pizza.md](exercicios/EXERCICIO-02-pedido-de-pizza.md) (aplicação): valores padrão no construtor, um tipo criado antes da classe e um objeto recebendo outros como parâmetro.
 3. [EXERCICIO-03-desconto.md](exercicios/EXERCICIO-03-desconto.md) (desafio): quando a sobrecarga não resolve, métodos estáticos de fábrica e construtor `private`.
 
@@ -226,14 +227,11 @@ Crie cada solução em `minhas-solucoes/modulo-04/exNN/`, com as pastas `types/`
 | Erro | O que está acontecendo |
 | --- | --- |
 | Escrever dois `constructor` com corpo, como no Java | `TS2392`: só existe uma implementação. Use valor padrão, sobrecarga ou fábrica |
-| Esquecer a implementação depois das assinaturas | `TS2390`: as assinaturas sozinhas não têm código para executar |
-| Implementação com tipo incompatível com alguma assinatura | `TS2394`: a implementação precisa ser compatível com as assinaturas |
 | Adicionar uma assinatura com parâmetro a mais e esquecer a implementação | O `tsc` aceita, mas a implementação não tem onde receber o valor extra: ele é ignorado. Confira se a implementação trata todas as formas |
 | Achar que a assinatura da implementação também pode ser chamada | Quem chama só enxerga as assinaturas de sobrecarga |
 | Escrever duas assinaturas com o mesmo tipo de parâmetro e nomes diferentes (`(percentual: number)` e `(valorFixo: number)`) | O `tsc` **não reclama**, mas a sobrecarga não ajuda: para o `tsc` as duas são `(number)`. Use fábricas com nomes diferentes |
 | Chamar a fábrica pelo objeto (`pessoa.anonima()`) | O método é da classe: `Pessoa.anonima()` (`TS2576`) |
 | Usar sobrecarga onde um valor padrão bastava | Funciona, mas é código a mais. Prefira a ferramenta mais simples |
-| Confundir sobrecarga com sobrescrita | Sobrecarga é a mesma classe com formas diferentes de chamada; sobrescrita precisa de herança (módulo 12) |
 
 ---
 

@@ -3,7 +3,7 @@ export class TanqueDeCombustivel {
     private _nivelAtual: number = 0;
 
     constructor(capacidadeMaxima: number) {
-        // !(x > 0) tambem pega NaN
+        // !(x > 0) também pega NaN
         if (!Number.isFinite(capacidadeMaxima) || !(capacidadeMaxima > 0)) {
             console.log(`Aviso: capacidade invalida (${capacidadeMaxima}). Usando 50.00 litros.`);
             this._capacidadeMaxima = 50;
@@ -43,8 +43,8 @@ export class TanqueDeCombustivel {
         console.log(`Consumidos ${litros.toFixed(2)} litros.`);
     }
 
-    // So getters: o nivel muda apenas por abastecer() e consumir(),
-    // e a capacidade e definida uma unica vez, no construtor.
+    // Só getters: o nível muda apenas por abastecer() e consumir(),
+    // e a capacidade é definida uma única vez, no construtor.
     get nivelAtual(): number {
         return this._nivelAtual;
     }

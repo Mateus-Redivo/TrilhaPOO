@@ -6,36 +6,57 @@ Bem-vindo! Este repositório é a trilha oficial da disciplina de POO. Ele foi o
 
 A trilha ensina POO com **TypeScript**, executado direto pelo **Node.js** (versão LTS). Você vai trabalhar com uma regra simples em todos os módulos: **tipo primeiro**. Antes de escrever o código que faz o trabalho, você descreve os dados com tipos; só depois constrói as funções e as classes em cima deles.
 
+Nunca programou antes? Comece pelo [Guia do aluno](GUIA-DO-ALUNO.md).
+
 ## Como estudar com este repositório
 
 1. **Siga a ordem dos módulos.** Cada um assume que você concluiu o anterior.
 2. Em cada módulo, **leia o README primeiro** (a teoria), depois **execute o código de `exemplo/`** e só então **faça os exercícios** de `exercicios/`.
 3. Use o **checklist de auto-avaliação** no fim de cada módulo. Se algum item falhar, revise antes de seguir.
 4. Só consulte a pasta [gabaritos/](gabaritos/) **depois de tentar de verdade**. Errar tentando ensina mais do que ler a resposta.
-5. Nunca programou ou nunca instalou o Node? Comece pelo [GUIA-DO-ALUNO.md](GUIA-DO-ALUNO.md).
+
+## Requisitos
+
+| Ferramenta | Mínima | Recomendada |
+| --- | --- | --- |
+| Node.js | 22.18 (primeira que executa `.ts` sem opção extra) | 26 (LTS) |
+| npm | A que vem junto com o Node | A que vem junto com o Node |
+| Editor | Qualquer editor de texto | VS Code |
+
+O TypeScript (`tsc`) não precisa ser instalado à parte: o `npm install` na raiz do repositório já o traz. O passo a passo está no [Guia do aluno](GUIA-DO-ALUNO.md).
 
 ## A trilha de aprendizagem
 
+Os módulos estão agrupados em cinco fases. Na hora de revisar, procure primeiro a fase e depois o módulo:
+
 ```mermaid
 flowchart TD
-    M0["00: Preparação do ambiente"] --> M1["01: Tipos"]
-    M1 --> M2["02: Por que POO?"]
-    M2 --> M3["03: Classes e objetos"]
-    M3 --> M4["04: Construtores e sobrecarga"]
-    M4 --> M5["05: Encapsulamento"]
-    M5 --> M6["06: Validação e integridade"]
-    M6 --> M7["07: static e classes utilitárias"]
-    M7 --> M8["08: Coleções"]
-    M8 --> M9["09: Entrada de dados e menus"]
-    M9 --> M10["10: Igualdade de objetos"]
-    M10 --> M11["11: Herança"]
-    M11 --> M12["12: Sobrescrita e polimorfismo"]
-    M12 --> M13["13: Abstração"]
-    M13 --> M14["14: Interfaces"]
-    M14 --> M15["15: Exceções"]
-    M15 --> M16["16: Refatoração"]
-    M16 --> M17["17: Estudo de caso: banco"]
-    M17 --> M18["18: Projeto integrador"]
+    subgraph F ["Fundamentos"]
+        direction LR
+        M00["00: Preparação"] --> M01["01: Tipos"] --> M02["02: Por que POO?"] --> M03["03: Classes e objetos"]
+    end
+
+    subgraph P ["Objetos bem protegidos"]
+        direction LR
+        M04["04: Construtores e sobrecarga"] --> M05["05: Encapsulamento"] --> M06["06: Validação e integridade"] --> M07["07: static e utilitárias"]
+    end
+
+    subgraph D ["Dados e interação"]
+        direction LR
+        M08["08: Coleções"] --> M09["09: Entrada de dados e menus"] --> M10["10: Igualdade de objetos"]
+    end
+
+    subgraph R ["Reuso e contratos"]
+        direction LR
+        M11["11: Herança"] --> M12["12: Sobrescrita e polimorfismo"] --> M13["13: Abstração"] --> M14["14: Interfaces"]
+    end
+
+    subgraph C ["Robustez e fechamento"]
+        direction LR
+        M15["15: Exceções"] --> M16["16: Refatoração"] --> M17["17: Estudo de caso: banco"] --> M18["18: Projeto integrador"]
+    end
+
+    F --> P --> D --> R --> C
 ```
 
 | Módulo | Tema | O que você vai aprender | Situação |
@@ -94,10 +115,10 @@ Essa separação em pastas (`types`, `model`, `util`, `exception`, `app`) é uma
 Na raiz do repositório:
 
 ```bash
-npm install                  # uma vez só
-npx tsc --noEmit             # verifica os tipos (nao executa nada)
-node caminho/do/arquivo.ts   # executa um programa
-npm run verificar            # verifica tudo e roda todos os programas de entrada
+npm install                  # Uma vez só
+npx tsc --noEmit             # Verifica os tipos (não executa nada)
+node caminho/do/arquivo.ts   # Executa um programa
+npm run verificar            # Verifica tudo e roda todos os programas de entrada
 ```
 
 ## Material de apoio

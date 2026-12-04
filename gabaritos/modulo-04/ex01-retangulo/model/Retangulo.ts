@@ -2,16 +2,16 @@ export class Retangulo {
     private largura: number;
     private altura: number;
 
-    // Assinaturas de sobrecarga: as tres formas de criar um Retangulo
+    // Assinaturas de sobrecarga: as três formas de criar um Retangulo
     constructor(largura: number, altura: number);
     constructor(lado: number);
     constructor();
 
-    // Implementacao unica: precisa aceitar as tres formas, entao tudo e opcional.
-    // Sem argumentos, o primeiro vale 1 (valor padrao).
+    // Implementação única: precisa aceitar as três formas, então tudo é opcional.
+    // Sem argumentos, o primeiro vale 1 (valor padrão).
     constructor(larguraOuLado: number = 1, altura?: number) {
         this.largura = larguraOuLado;
-        // Se a altura nao veio, e um quadrado: a altura repete o primeiro valor
+        // Se a altura não veio, é um quadrado: a altura repete o primeiro valor
         this.altura = altura ?? larguraOuLado;
     }
 

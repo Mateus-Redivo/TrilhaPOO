@@ -68,6 +68,10 @@ Temperatura [celsius=0.00, fahrenheit=32.00, kelvin=273.15]
 - [ ] `t.fahrenheit = 100` é recusado pelo `tsc` (teste, leia a mensagem e apague a linha)
 - [ ] `toString()` reaproveita os getters em vez de repetir as fórmulas
 
+## Dica
+
+Um getter que calcula é escrito como qualquer outro getter. A diferença está no `return`, que devolve uma conta feita a partir de `this._celsius`.
+
 ## Por que isso importa
 
 Se Fahrenheit fosse um atributo guardado separadamente, o setter de Celsius precisaria lembrar de atualizá-lo também, e esquecer isso criaria um objeto com Celsius e Fahrenheit "fora de sincronia" (um bug bem sutil). Guardando só o dado essencial e calculando o resto sob demanda, essa categoria inteira de bug deixa de existir: não tem como Fahrenheit ficar desatualizado, porque ele nunca fica "atualizado" nem "desatualizado", é sempre recalculado na hora.

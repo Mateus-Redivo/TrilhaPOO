@@ -1,4 +1,4 @@
-# Exercício 03 — Verificação vs. execução
+# Exercício 03 — Verificação vs. execução (desafio)
 
 | Nível | Tempo estimado | Conceitos |
 | --- | --- | --- |

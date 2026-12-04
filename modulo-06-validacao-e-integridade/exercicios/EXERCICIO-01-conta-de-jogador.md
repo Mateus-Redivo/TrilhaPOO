@@ -80,6 +80,10 @@ Jogador [apelido=Shadow, nivel=5, pontuacao=0]
 - [ ] Os campos têm valor inicial seguro (sem ele, o `tsc` acusa `TS2564`)
 - [ ] `jogador.pontuacao = 999` fora da classe é recusado pelo `tsc` (teste, leia a mensagem e apague)
 
+## Dica
+
+Escreva e teste um setter de cada vez. Para o apelido, procure o que fazem os métodos `trim` e `includes` de uma `string`. Para o nível, releia no módulo a tabela que apresenta o `Number.isInteger`.
+
 ---
 
 Gabarito: [gabaritos/modulo-06/ex01-conta-de-jogador/](../../gabaritos/modulo-06/ex01-conta-de-jogador/), depois de tentar, não antes.

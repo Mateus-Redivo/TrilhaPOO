@@ -73,7 +73,7 @@ O construtor tem sempre o nome `constructor` e é chamado uma única vez por obj
 
 ```ts
 const maria = new Pessoa("Maria", 30, 1.65);
-//            ^^^ aqui o construtor executa
+//            ^^^ Aqui o construtor executa
 ```
 
 O `tsc` confere os argumentos: `new Pessoa("Maria", 30)` (faltou a altura) é erro `TS2554`.
@@ -86,13 +86,13 @@ Dentro da classe, `this` significa "este objeto aqui". Em TypeScript (e JavaScri
 
 ```ts
 constructor(nome: string, idade: number, altura: number) {
-    this.nome = nome;     // this.nome = atributo; nome = parametro
+    this.nome = nome;     // this.nome = atributo; nome = parâmetro
     this.idade = idade;
     this.altura = altura;
 }
 
 fazerAniversario(): void {
-    this.idade = this.idade + 1;   // sem o this, idade nao existe aqui
+    this.idade = this.idade + 1;   // Sem o this, idade não existe aqui
 }
 ```
 

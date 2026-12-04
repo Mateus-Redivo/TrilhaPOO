@@ -1,4 +1,4 @@
-# Exercício 03 — Os 4 pilares num sistema descrito
+# Exercício 03 — Os 4 pilares num sistema descrito (desafio)
 
 | Nível | Tempo estimado | Conceitos |
 | --- | --- | --- |
@@ -31,6 +31,10 @@ Para cada um dos 4 pilares, aponte **uma frase específica** da descrição acim
 - [ ] Os 4 pilares foram associados a uma frase (ou trecho) diferente da descrição, sem repetir a mesma frase para dois pilares
 - [ ] Cada explicação usa as palavras do problema (nome do animal, tipo, rotina), não só a definição genérica do pilar
 - [ ] A explicação do polimorfismo menciona explicitamente que o funcionário "não precisa dizer manualmente qual animal é de qual tipo"
+
+## Dica
+
+Antes de procurar as frases, escreva com suas palavras o que significa cada pilar, relendo o README do módulo. Depois leia a descrição perguntando, a cada frase: de qual dessas ideias ela está falando?
 
 ---
 

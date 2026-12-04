@@ -5,20 +5,20 @@
 export class Duracao {
     private totalDeMinutos: number;
 
-    // 1. As assinaturas: so o que vem aqui e visivel para quem usa a classe.
-    //    Elas nao tem corpo e terminam em ponto e virgula.
+    // 1. As assinaturas: só o que vem aqui é visível para quem usa a classe.
+    //    Elas não têm corpo e terminam em ponto e vírgula.
     constructor(minutos: number);
     constructor(horas: number, minutos: number);
 
-    // 2. A implementacao: UMA so, com corpo. Precisa aceitar todas as formas
-    //    acima, por isso o segundo parametro e opcional. Quem chama NAO
-    //    enxerga esta assinatura, so as duas de cima.
+    // 2. A implementação: UMA só, com corpo. Precisa aceitar todas as formas
+    //    acima, por isso o segundo parâmetro é opcional. Quem chama NÃO
+    //    enxerga esta assinatura, só as duas de cima.
     constructor(horasOuMinutos: number, minutos?: number) {
         if (minutos === undefined) {
-            // forma new Duracao(90): o unico numero ja sao os minutos
+            // Forma new Duracao(90): o único número já são os minutos
             this.totalDeMinutos = horasOuMinutos;
         } else {
-            // forma new Duracao(1, 30): o primeiro numero sao horas
+            // Forma new Duracao(1, 30): o primeiro número são horas
             this.totalDeMinutos = horasOuMinutos * 60 + minutos;
         }
     }

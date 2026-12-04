@@ -4,8 +4,8 @@ import { ContaComPrivate } from "../model/ContaComPrivate.ts";
 console.log("--- private: o tsc recusa a forma direta, mas os colchetes passam ---");
 const a = new ContaComPrivate(100);
 
-// a._saldo = -999;   // descomente: o tsc recusa (TS2341), e e isso que protege
-a["_saldo"] = -999;   // colchetes: o tsc aceita (e uma brecha da linguagem) e o node executa
+// a._saldo = -999;   // descomente: o tsc recusa (TS2341), e é isso que protege
+a["_saldo"] = -999;   // Colchetes: o tsc aceita (é uma brecha da linguagem) e o node executa
 console.log(`Saldo da conta com private: ${a.saldo}`);
 
 console.log("\n--- #: o proprio JavaScript esconde o campo ---");

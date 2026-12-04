@@ -103,6 +103,10 @@ Nome: Joao Silva | Email: joao@email.com | Idade: 25
 - [ ] `livro.disponivel = false` fora da classe é recusado pelo `tsc` (teste, leia a mensagem e apague a linha)
 - [ ] A saída bate com o roteiro do teste (os textos podem variar, o comportamento não)
 
+## Dica
+
+Comece pela classe `Livro` e teste empréstimo e devolução antes de escrever o `Usuario`. Em `emprestar()` e em `devolver()`, a primeira pergunta é sempre: em que estado o livro está agora?
+
 ## Desafio extra (opcional)
 
 Adicione um atributo `_livroEmprestado` ao `Usuario`, do tipo `Livro | undefined`, e os métodos `pegarEmprestado(livro: Livro)` e `devolverLivro()`, fazendo o usuário só poder ter um livro por vez (antes de usar o atributo, confira se ele é diferente de `undefined`). É um gostinho de como objetos se relacionam, tema que cresce nos próximos módulos.

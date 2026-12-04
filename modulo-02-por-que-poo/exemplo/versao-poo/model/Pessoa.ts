@@ -1,13 +1,13 @@
 import type { ClassificacaoImc } from "../../types/ClassificacaoImc.ts";
 
-// Versao orientada a objetos da Calculadora de IMC.
+// Versão orientada a objetos da Calculadora de IMC.
 // Compare com ../../versao-procedural/: aqui os DADOS (peso, altura) e os
-// COMPORTAMENTOS (calcular, classificar) vivem juntos dentro de uma unica classe.
-// (Os detalhes da sintaxe de classe sao o assunto do modulo 03.)
+// COMPORTAMENTOS (calcular, classificar) vivem juntos dentro de uma única classe.
+// (Os detalhes da sintaxe de classe são o assunto do módulo 03.)
 export class Pessoa {
     readonly nome: string;
-    private peso: number;   // em quilogramas
-    private altura: number; // em metros
+    private peso: number;   // Em quilogramas
+    private altura: number; // Em metros
 
     constructor(nome: string, peso: number, altura: number) {
         this.nome = nome;
@@ -15,13 +15,13 @@ export class Pessoa {
         this.altura = altura;
     }
 
-    // O calculo do IMC pertence a Pessoa: quem tem peso e altura e ela.
-    // Na versao procedural, a pessoa precisava ser passada como argumento.
+    // O cálculo do IMC pertence à Pessoa: quem tem peso e altura é ela.
+    // Na versão procedural, a pessoa precisava ser passada como argumento.
     calcularImc(): number {
         return this.peso / (this.altura * this.altura);
     }
 
-    // A classificacao tambem e responsabilidade da propria Pessoa.
+    // A classificação também é responsabilidade da própria Pessoa.
     classificarImc(): ClassificacaoImc {
         const imc = this.calcularImc();
         if (imc < 18.5) {

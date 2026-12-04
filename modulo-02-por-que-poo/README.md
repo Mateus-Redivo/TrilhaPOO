@@ -1,8 +1,6 @@
 # Módulo 02 — Por que Programação Orientada a Objetos?
 
-Antes de aprender **como** usar POO, você merece saber **por que** ela existe. Este módulo apresenta o mesmo programa escrito de dois jeitos e deixa você tirar as conclusões.
-
-Um detalhe importante: o jeito "sem POO" que vamos usar como comparação **não é um espantalho**. Depois do [módulo 01](../modulo-01-tipos/) você já sabe escrever código procedural *bem feito*, com tipos, `interface` e funções. É contra ele que a POO vai se medir.
+Antes de aprender **como** usar POO, você merece saber **por que** ela existe. Este módulo apresenta o mesmo programa escrito de vários jeitos e deixa você tirar as conclusões. O jeito "sem POO" usado na comparação **não é um espantalho**: depois do [módulo 01](../modulo-01-tipos/) você já sabe escrever código procedural *bem feito*, com tipos, `interface` e funções. É contra ele que a POO vai se medir.
 
 ## Objetivos de aprendizagem
 
@@ -17,7 +15,62 @@ Ao final deste módulo você será capaz de:
 
 [Módulo 01](../modulo-01-tipos/) concluído: você descreve dados com `interface`, usa `types/` e `import type`.
 
-## O experimento: um programa, dois paradigmas
+## Conceito
+
+### Juntar dados e comportamento
+
+Pense num controle remoto. Você não abre o aparelho para mexer nos circuitos: aperta um botão, e o próprio aparelho sabe o que fazer com o que tem dentro. Um **objeto** funciona assim: guarda os seus dados e oferece as ações que trabalham sobre eles.
+
+No estilo procedural, os dados ficam num registro e as funções ficam do lado de fora. No orientado a objetos, os dois moram juntos:
+
+```ts
+// Procedural: a função recebe o registro
+const imcDaAna = calcularImc(ana);
+
+// Orientado a objetos: o objeto calcula o próprio IMC
+const imcDoObjeto = ana.calcularImc();
+```
+
+O diagrama compara as duas organizações:
+
+```mermaid
+flowchart TB
+    subgraph Procedural
+        R["registros abertos<br>{ nome, peso, altura }"]
+        F1["calcularImc(pessoa)"] --> R
+        F2["classificarImc(pessoa)"] --> R
+        F3["qualquer código"] -.altera.-> R
+    end
+    subgraph "Orientado a objetos"
+        subgraph "objeto ana"
+            A1["peso = 62.0<br>altura = 1.65"] --- A2["calcularImc()"]
+        end
+        subgraph "objeto bruno"
+            B1["peso = 98.5<br>altura = 1.78"] --- B2["calcularImc()"]
+        end
+    end
+```
+
+À esquerda, os dados ficam expostos e as funções ficam do lado de fora. À direita, cada objeto é um "pacote fechado" de dados + comportamento. Essa é a ideia central de toda a disciplina.
+
+### Abstração: a primeira decisão de projeto
+
+Ao criar a classe `Pessoa` para uma calculadora de IMC, escolhemos guardar **nome, peso e altura**, e mais nada. Uma pessoa real tem CPF, endereço, cor preferida... mas nada disso importa para calcular IMC.
+
+**Abstrair é decidir o que entra no modelo e o que fica de fora**, guiado pelo problema que se quer resolver. A mesma "pessoa" seria modelada com outros atributos num sistema de RH (salário, cargo) ou num hospital (tipo sanguíneo, alergias). Não existe modelo certo universal: existe modelo adequado ao problema.
+
+Você fará essa decisão em todos os exercícios dos próximos módulos.
+
+### Os 4 pilares (apresentação rápida)
+
+Guarde os nomes; cada um terá seu próprio módulo:
+
+1. **Abstração**: modelar só o que importa para o problema (você acabou de ver).
+2. **Encapsulamento**: o objeto protege seus dados e controla o acesso a eles (módulos 05 e 06).
+3. **Herança**: classes reaproveitam e especializam outras classes (módulo 11).
+4. **Polimorfismo**: o mesmo comando se comporta diferente conforme o objeto (módulos 12 e 14).
+
+## Exemplo guiado
 
 Na pasta [exemplo/](exemplo/) há uma calculadora de IMC escrita de três jeitos, em ordem de evolução:
 
@@ -27,7 +80,7 @@ Na pasta [exemplo/](exemplo/) há uma calculadora de IMC escrita de três jeitos
 | 2 | [versao-procedural/app/ImcComRegistros.ts](exemplo/versao-procedural/app/ImcComRegistros.ts) | Procedural, com registros tipados e funções |
 | 3 | [versao-poo/app/App.ts](exemplo/versao-poo/app/App.ts) | Orientado a objetos, com a classe `Pessoa` |
 
-Verifique e execute (na raiz do repositório):
+Verifique e execute, na raiz do repositório:
 
 ```bash
 npx tsc --noEmit
@@ -36,15 +89,15 @@ node modulo-02-por-que-poo/exemplo/versao-procedural/app/ImcComRegistros.ts
 node modulo-02-por-que-poo/exemplo/versao-poo/app/App.ts
 ```
 
-As três imprimem o mesmo resultado para Ana, Bruno e Carla. O que muda é **como o código está organizado**.
+As três imprimem o mesmo resultado para Ana, Bruno e Carla. O que muda é **como o código está organizado**. Leia na ordem abaixo.
 
-### Etapa 1: variáveis soltas
+### 1. Variáveis soltas
 
 Abra `ImcVariaveisSoltas.ts`. Para uma pessoa, funciona. Para três, já são 12 variáveis (`nome1`, `peso1`, `altura1`, `imc1`, `nome2`...) e a mesma conta copiada três vezes. Com trinta pessoas, o código vira um nó, e não existe como escrever **uma** função que sirva a todas: ela não saberia "de quem" é o dado.
 
 Você já sabe resolver isso. Foi exatamente o que fizemos no boletim do módulo 01.
 
-### Etapa 2: registros tipados e funções (a melhor versão procedural)
+### 2. Registros tipados e funções (a melhor versão procedural)
 
 Abra os três arquivos desta etapa, nesta ordem (tipo primeiro, como sempre):
 
@@ -77,7 +130,7 @@ Os problemas que sobram, mesmo com o código bem escrito:
 | Dados e funções vivem separados | Quem lê `types/Pessoa.ts` não descobre que existem `calcularImc` e `classificarImc` |
 | A pessoa viaja como argumento | Toda chamada repete `(pessoa)`, e nada liga a função ao tipo certo |
 
-### Etapa 3: orientado a objetos
+### 3. Orientado a objetos
 
 Abra [versao-poo/model/Pessoa.ts](exemplo/versao-poo/model/Pessoa.ts). A mudança de mentalidade:
 
@@ -96,42 +149,19 @@ ana.nome = "X";   // TS2540: Cannot assign to 'nome' because it is a read-only p
 
 > **Atenção:** `private` é uma regra do `tsc`, não do Node. Como os tipos desaparecem na execução, um `ana.peso = -62` ignorado pelo `tsc` ainda funcionaria no `node`. Isso é assunto do [módulo 05](../modulo-05-encapsulamento/), onde você vai conhecer a alternativa que o próprio JavaScript garante em tempo de execução.
 
-```mermaid
-flowchart TB
-    subgraph Procedural
-        R["registros abertos<br>{ nome, peso, altura }"]
-        F1["calcularImc(pessoa)"] --> R
-        F2["classificarImc(pessoa)"] --> R
-        F3["qualquer codigo"] -.altera.-> R
-    end
-    subgraph "Orientado a objetos"
-        subgraph "objeto ana"
-            A1["peso = 62.0<br>altura = 1.65"] --- A2["calcularImc()"]
-        end
-        subgraph "objeto bruno"
-            B1["peso = 98.5<br>altura = 1.78"] --- B2["calcularImc()"]
-        end
-    end
-```
+Experimente: acrescente uma quarta pessoa nas três versões e conte quantas linhas você precisou escrever ou copiar em cada uma.
 
-À esquerda, os dados ficam expostos e as funções ficam do lado de fora. À direita, cada objeto é um "pacote fechado" de dados + comportamento. Essa é a ideia central de toda a disciplina.
+### Para discutir em aula
 
-## Abstração: a primeira decisão de projeto
+- A versão procedural é "errada"? (Dica: não. A questão é escala, proteção dos dados e manutenção.)
+- Que atributos você escolheria para uma classe `Pessoa` de um app de banco? E de uma rede social?
+- O `tsc` já nos protege de muita coisa. Que tipo de erro ele **não** consegue pegar, e quem deveria pegar?
 
-Ao criar a classe `Pessoa` para uma calculadora de IMC, escolhemos guardar **nome, peso e altura**, e mais nada. Uma pessoa real tem CPF, endereço, cor preferida... mas nada disso importa para calcular IMC.
+## Exercícios
 
-**Abstrair é decidir o que entra no modelo e o que fica de fora**, guiado pelo problema que se quer resolver. A mesma "pessoa" seria modelada com outros atributos num sistema de RH (salário, cargo) ou num hospital (tipo sanguíneo, alergias). Não existe modelo certo universal: existe modelo adequado ao problema.
-
-Você fará essa decisão em todos os exercícios dos próximos módulos.
-
-## Os 4 pilares (apresentação rápida)
-
-Guarde os nomes; cada um terá seu próprio módulo:
-
-1. **Abstração**: modelar só o que importa para o problema (você acabou de ver).
-2. **Encapsulamento**: o objeto protege seus dados e controla o acesso a eles (módulos 05 e 06).
-3. **Herança**: classes reaproveitam e especializam outras classes (módulo 11).
-4. **Polimorfismo**: o mesmo comando se comporta diferente conforme o objeto (módulos 12 e 14).
+1. [EXERCICIO-01-prevendo-o-no.md](exercicios/EXERCICIO-01-prevendo-o-no.md) (fixação): prever no papel o que ainda dá errado no estilo procedural bem escrito e depois testar.
+2. [EXERCICIO-02-identificando-abstracao.md](exercicios/EXERCICIO-02-identificando-abstracao.md) (aplicação): decidir o que entra e o que fica de fora do modelo em três domínios diferentes.
+3. [EXERCICIO-03-os-4-pilares.md](exercicios/EXERCICIO-03-os-4-pilares.md) (desafio): reconhecer os 4 pilares na descrição de um sistema, antes mesmo de escrever código.
 
 ## Auto-avaliação
 
@@ -152,18 +182,6 @@ Neste módulo os erros não são de compilação, são de entendimento. E eles a
 | Traduzir "objeto" por "coisa física" | Um objeto pode ser um `Pedido`, uma `Reserva`, um `Pagamento`. Nada disso se pega com a mão |
 | Achar que abstrair é "simplificar sempre" | Abstrair é escolher **em função do problema**. Tirar o CPF é acerto num app de IMC e erro grave num sistema bancário |
 | Passar direto para o módulo 03 sem rodar as três etapas | O resto da disciplina responde a uma pergunta que você não terá feito |
-
-## Para discutir em aula
-
-- A versão procedural é "errada"? (Dica: não. A questão é escala, proteção dos dados e manutenção.)
-- Que atributos você escolheria para uma classe `Pessoa` de um app de banco? E de uma rede social?
-- O `tsc` já nos protege de muita coisa. Que tipo de erro ele **não** consegue pegar, e quem deveria pegar?
-
-## Exercícios
-
-1. [EXERCICIO-01-prevendo-o-no.md](exercicios/EXERCICIO-01-prevendo-o-no.md) (fixação): prever no papel o que ainda dá errado no estilo procedural bem escrito e depois testar.
-2. [EXERCICIO-02-identificando-abstracao.md](exercicios/EXERCICIO-02-identificando-abstracao.md) (aplicação): decidir o que entra e o que fica de fora do modelo em três domínios diferentes.
-3. [EXERCICIO-03-os-4-pilares.md](exercicios/EXERCICIO-03-os-4-pilares.md) (desafio): reconhecer os 4 pilares na descrição de um sistema, antes mesmo de escrever código.
 
 ---
 

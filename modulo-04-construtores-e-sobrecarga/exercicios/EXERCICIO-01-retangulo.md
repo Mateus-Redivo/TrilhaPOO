@@ -67,7 +67,9 @@ Retangulo [largura=1.0, altura=1.0, area=1.0, perimetro=4.0]
 
 A implementação precisa aceitar as três formas, então seus parâmetros têm que ser opcionais. Para o quadrado, lembre do `??`: se a altura não veio, use o primeiro valor.
 
-Depois de passar, reescreva a classe **sem** assinaturas de sobrecarga, só com valores padrão: `constructor(largura: number = 1, altura: number = largura)`. O padrão pode usar o parâmetro anterior! Os mesmos três `new` continuam funcionando. Pense: quando a sobrecarga ainda faria sentido?
+## Desafio extra (opcional)
+
+Depois de passar, reescreva a classe **sem** assinaturas de sobrecarga, usando só parâmetros com valor padrão. Os mesmos três `new` precisam continuar funcionando. Pense: quando a sobrecarga ainda faria sentido?
 
 ---
 

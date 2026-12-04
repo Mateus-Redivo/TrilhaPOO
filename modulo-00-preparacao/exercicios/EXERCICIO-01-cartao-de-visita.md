@@ -1,4 +1,4 @@
-# Exercício 01 — Cartão de visita
+# Exercício 01 — Cartão de visita (fixação)
 
 | Nível | Tempo estimado | Conceitos |
 | --- | --- | --- |
@@ -15,6 +15,13 @@ Escrever, do zero, o seu primeiro programa TypeScript e conseguir verificá-lo e
 3. Use uma linha em branco (`console.log();`) para separar o nome do resto.
 4. Escreva pelo menos um comentário explicando alguma escolha sua: não vale comentar o óbvio.
 5. Verifique e execute **pelo terminal**, na raiz do repositório, com `npx tsc --noEmit` e `node minhas-solucoes/modulo-00/CartaoDeVisita.ts`.
+
+## Estrutura de pastas
+
+```text
+minhas-solucoes/modulo-00/
+  CartaoDeVisita.ts
+```
 
 ## Exemplo de saída
 
@@ -37,7 +44,11 @@ O conteúdo é seu; o formato pode variar. O que não pode faltar são as três 
 - [ ] Existe pelo menos um comentário, e ele explica algo não óbvio
 - [ ] Você verificou (`tsc`) e executou (`node`) pelo terminal ao menos uma vez
 
-## Desafio opcional
+## Dica
+
+Se o `tsc` reclamar, confira se cada aspa e cada parêntese que você abriu foi fechado. Corrija sempre o primeiro erro da lista e rode de novo.
+
+## Desafio extra (opcional)
 
 Provoque um erro de propósito: apague um `)`, por exemplo. Anote em um comentário qual linha o `tsc` apontou e qual foi a mensagem. Depois conserte.
 

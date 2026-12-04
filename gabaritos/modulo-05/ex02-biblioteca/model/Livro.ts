@@ -8,7 +8,7 @@ export class Livro {
         this._titulo = titulo;
         this._autor = autor;
         this._numeroPaginas = numeroPaginas;
-        this._disponivel = true; // nasce disponivel: o chamador nao informa
+        this._disponivel = true; // Nasce disponível: o chamador não informa
     }
 
     emprestar(): void {
@@ -48,15 +48,15 @@ export class Livro {
         return this._numeroPaginas;
     }
 
-    // "disponivel" SO tem getter, de proposito: quem muda esse estado sao
-    // emprestar() e devolver(), que conferem a situacao do livro antes.
-    // Um "set disponivel" deixaria qualquer codigo de fora marcar um livro
+    // "disponivel" SÓ tem getter, de propósito: quem muda esse estado são
+    // emprestar() e devolver(), que conferem a situação do livro antes.
+    // Um "set disponivel" deixaria qualquer código de fora marcar um livro
     // como emprestado sem passar pelas regras.
     get disponivel(): boolean {
         return this._disponivel;
     }
 
-    // Setters: so o que pode mudar livremente
+    // Setters: só o que pode mudar livremente
     set titulo(novoTitulo: string) {
         this._titulo = novoTitulo;
     }

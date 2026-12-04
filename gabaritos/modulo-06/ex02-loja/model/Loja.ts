@@ -11,8 +11,8 @@ export class Loja {
         this._produto2 = produto2;
     }
 
-    // A regra "nao pode vender mais do que tem" mora AQUI, na Loja: e uma regra
-    // sobre a VENDA, nao sobre o produto isolado.
+    // A regra "não pode vender mais do que tem" mora AQUI, na Loja: é uma regra
+    // sobre a VENDA, não sobre o produto isolado.
     venderUnidades(produto: Produto, quantidade: number): void {
         if (!Number.isInteger(quantidade) || quantidade <= 0) {
             console.log(`Venda recusada: quantidade invalida (${quantidade}).`);
@@ -24,7 +24,7 @@ export class Loja {
             );
             return;
         }
-        // Le o estoque pelo getter e atualiza pelo setter
+        // Lê o estoque pelo getter e atualiza pelo setter
         produto.quantidadeEmEstoque = produto.quantidadeEmEstoque - quantidade;
         const total = produto.preco * quantidade;
         console.log(`Vendidas ${quantidade} unidades de ${produto.nome}. Total: R$ ${total.toFixed(2)}`);

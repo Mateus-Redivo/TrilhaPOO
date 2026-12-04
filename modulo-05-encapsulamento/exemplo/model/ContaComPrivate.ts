@@ -1,5 +1,5 @@
-// Protecao com "private": regra do TSC, conferida ANTES de executar.
-// Na execucao o campo _saldo e um campo comum, como qualquer outro.
+// Proteção com "private": regra do TSC, conferida ANTES de executar.
+// Na execução o campo _saldo é um campo comum, como qualquer outro.
 export class ContaComPrivate {
     private _saldo: number;
 

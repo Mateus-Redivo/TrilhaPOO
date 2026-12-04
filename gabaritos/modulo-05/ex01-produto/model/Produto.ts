@@ -18,7 +18,7 @@ export class Produto {
             console.log("Quantidade de venda deve ser positiva.");
             return;
         }
-        // "SE a quantidade pedida for menor ou igual ao estoque, vende; SENAO, avisa"
+        // "SE a quantidade pedida for menor ou igual ao estoque, vende; SENÃO, avisa"
         if (qtd <= this._quantidade) {
             this._quantidade -= qtd;
             console.log(`Vendidas ${qtd} unidades de ${this._nome}.`);
@@ -46,7 +46,7 @@ export class Produto {
         return this._quantidade;
     }
 
-    // Setters: so preco e quantidade (o nome do produto nao muda depois de criado)
+    // Setters: só preço e quantidade (o nome do produto não muda depois de criado)
     set preco(novoPreco: number) {
         this._preco = novoPreco;
     }

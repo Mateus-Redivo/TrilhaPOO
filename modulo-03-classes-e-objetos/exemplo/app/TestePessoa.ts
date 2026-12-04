@@ -1,6 +1,6 @@
 import { Pessoa } from "../model/Pessoa.ts";
 
-// Cada "new" cria um objeto independente, com seus proprios dados
+// Cada "new" cria um objeto independente, com seus próprios dados
 const maria = new Pessoa("Maria", 30, 1.65);
 const joao = new Pessoa("Joao", 25, 1.78);
 
@@ -13,9 +13,9 @@ joao.exibirDados();
 
 console.log("\n--- Prova de independencia entre objetos ---");
 maria.fazerAniversario();
-// Repare: a idade de joao NAO mudou, mesmo os dois sendo Pessoa
+// Repare: a idade de joao NÃO mudou, mesmo os dois sendo Pessoa
 maria.exibirDados();
 joao.exibirDados();
 
 // Experimente: crie uma terceira Pessoa aqui e prove que ela
-// tambem e independente das outras duas.
+// também é independente das outras duas.

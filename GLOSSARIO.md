@@ -1,199 +1,107 @@
 # Glossário de POO
 
-Termos usados nos módulos, explicados em linguagem simples e com um exemplo mínimo. Use este arquivo como consulta rápida sempre que um nome aparecer e você não lembrar o que significa.
+Termos que aparecem nos módulos, explicados em linguagem simples. Sempre que um README usar uma palavra que você não reconhece, procure aqui antes de seguir.
 
-> Os exemplos de código abaixo seguem as convenções da trilha em TypeScript. Os termos de módulos ainda em conversão (Java) estão descritos pelo conceito, e a sintaxe exata será fixada quando o módulo for convertido.
+Os termos estão em ordem alfabética, e a marca no fim de cada verbete diz em qual módulo o termo é apresentado.
 
-## Tipo
+> Os termos de módulos ainda em conversão (Java) estão descritos pelo conceito, e a sintaxe exata será fixada quando o módulo for convertido.
 
-Uma regra que diz que valores um dado aceita. `string`, `number` e `boolean` são tipos básicos; `interface`, `type` e `class` criam tipos seus. O `tsc` confere os tipos **antes** de o programa rodar, e eles desaparecem na execução. Visto no módulo 01.
+## A
 
-```ts
-const idade: number = 20;
-```
+**Abstração**: o pilar de "modelar só o que importa" para o problema. Na classe `Aluno` de uma academia, guardamos nome, idade e plano, e ignoramos a cor dos olhos. *(Módulo 02)*
 
-## Inferência de tipo
+**Atributo**: uma variável que pertence ao objeto e guarda o estado dele, declarada com seu tipo no topo da classe. `nome` e `idade` são atributos de `Pessoa`. *(Módulo 03)*
 
-O TypeScript descobre o tipo sozinho quando o valor deixa isso óbvio: `const idade = 20` já é um `number`. A trilha anota sempre os parâmetros e os retornos das funções, e as variáveis só quando a inferência não basta.
+## C
 
-## interface
+**Classe**: o molde que define quais dados e comportamentos os objetos daquele tipo terão. Ao criar a classe `Pessoa`, você ganha também um tipo com o mesmo nome. *(Módulo 03)*
 
-Descreve a **forma** de um objeto: quais campos ele tem e de que tipo. Não cria objeto e some na execução. Também pode descrever contratos de comportamento (módulo 14).
+**Classe abstrata**: classe marcada com `abstract`, que não pode ser criada com `new` e existe para ser mãe de outras. Pode ter métodos sem corpo, que as filhas são obrigadas a implementar. *(Módulo 13)*
 
-```ts
-export interface Aluno {
-    readonly nome: string;
-    notas: number[];
-    observacao?: string;   // campo opcional
-}
-```
+**Construtor**: o método chamado na hora do `new`, responsável por inicializar o objeto. Em TypeScript tem sempre o nome `constructor` e não declara tipo de retorno. *(Módulo 03)*
 
-## União literal
+## E
 
-Um tipo que aceita só alguns valores exatos. Evita `string` solta onde só valores específicos fazem sentido.
+**Encapsulamento**: proteger os dados do objeto (`private`) e controlar o acesso por métodos e acessores. Impede que qualquer parte do programa mexa direto no atributo. *(Módulo 05)*
 
-```ts
-export type Situacao = "aprovado" | "recuperacao" | "reprovado";
-```
+**Entrada de dados (`readline`)**: leitura do que o usuário digita no terminal, feita com o módulo `node:readline/promises` e `async/await`. *(Módulo 09)*
 
-## Classe
+**Exceção**: um objeto que representa um erro durante a execução, lançado com `throw` e tratado com `try/catch`. Em TypeScript nada obriga a tratá-lo, e o valor capturado no `catch` chega como `unknown`. *(Módulo 15)*
 
-O molde, a planta, a receita. Define quais dados e comportamentos os objetos daquele tipo terão. Uma classe `Pessoa` define que toda pessoa tem `nome` e `idade`, mas a classe sozinha não é nenhuma pessoa específica. Ao criar a classe, você ganha também um tipo com o mesmo nome.
+## G
 
-```ts
-export class Pessoa {
-    private nome: string;
-    private idade: number;
-    // ...
-}
-```
+**Getter e Setter**: acessores escritos com `get` e `set`, que de fora parecem um atributo (`pessoa.nome`) mas executam um método. Um `get` sem `set` cria uma propriedade só de leitura. *(Módulo 05)*
 
-## Objeto (ou instância)
+## H
 
-Um exemplar concreto criado a partir da classe, com valores próprios. Duas instâncias de `Pessoa` são independentes: mudar o nome de uma não afeta a outra.
+**Herança**: uma classe (`Carro`) reaproveita e estende outra (`Veiculo`) usando `extends`. A filha ganha os membros da mãe e pode adicionar os seus. *(Módulo 11)*
 
-```ts
-const ana = new Pessoa("Ana", 30);
-const bia = new Pessoa("Bia", 25);
-```
+## I
 
-## Atributo
+**Igualdade (`===`)**: quando os dois lados são objetos, `===` compara referências, então dois objetos com o mesmo conteúdo criados separadamente são diferentes. Para comparar por conteúdo, escrevemos um método próprio. *(Módulo 10)*
 
-Uma variável que pertence ao objeto e guarda seu estado. `nome` e `idade` são atributos de `Pessoa`. Em TypeScript, cada atributo é declarado com seu tipo no topo da classe.
+**`import type`**: forma de importar algo que só existe para o `tsc`, como `interface` e `type`: `import type { Aluno } from "../types/Aluno.ts";`. O caminho termina sempre em `.ts`. *(Módulo 01)*
 
-## Método
+**Inferência de tipo**: o TypeScript descobre o tipo sozinho quando o valor deixa isso óbvio: `const idade = 20` já é um `number`. *(Módulo 01)*
 
-Uma ação que o objeto sabe realizar, geralmente usando seus próprios atributos. `calcularImc()` é um método de `Pessoa`.
+**`interface`**: descreve a forma de um objeto, ou seja, quais campos ele tem e de que tipo. Não cria objeto nenhum e desaparece na execução. *(Módulo 01)*
 
-## Construtor
+**Interface como contrato**: uma `interface` que declara métodos sem implementação, e quem usa `implements` é obrigado a escrevê-los. Uma classe pode implementar várias. *(Módulo 14)*
 
-O método especial chamado na hora do `new`, responsável por inicializar o objeto. Em TypeScript tem sempre o nome `constructor` e não declara tipo de retorno. O modo estrito exige que todo atributo tenha valor quando o construtor termina.
+## L
 
-```ts
-constructor(nome: string, idade: number) {
-    this.nome = nome;
-    this.idade = idade;
-}
-```
+**Lista (array)**: sequência de valores do mesmo tipo, que cresce conforme necessário (`Aluno[]`) e costuma ser percorrida com `for...of`. *(Módulo 01)*
 
-## this
+## M
 
-Referência ao "próprio objeto". Em TypeScript é **obrigatório** para acessar qualquer atributo ou método do próprio objeto (`this.nome`, `this.idade`), tanto no construtor quanto nos métodos.
+**Método**: uma ação que o objeto sabe realizar, geralmente usando os próprios atributos. `calcularImc()` é um método de `Pessoa`. *(Módulo 03)*
 
-## Encapsulamento
+**Método estático de fábrica**: método `static` que monta e devolve um objeto da própria classe, com um nome que explica o que está sendo criado (`Desconto.fixo(15)`). Costuma ser combinado com um `private constructor`. *(Módulo 04)*
 
-Proteger os dados do objeto (`private`) e controlar o acesso por métodos. Impede que qualquer parte do programa coloque um valor inválido direto no atributo. Visto nos módulos 05 e 06.
+**Modo estrito (`strict`)**: configuração do `tsc` que liga as verificações mais rígidas, como atributo sem valor inicial e uso indevido de `undefined`. Está ligado em toda a trilha. *(Módulo 00)*
 
-## private e #campo
+**Módulo (arquivo)**: em TypeScript cada arquivo é um módulo, e o que está nele só aparece para os outros se for exportado com `export` e trazido com `import`. *(Módulo 01)*
 
-Duas formas de esconder um atributo. `private` é uma conferência do `tsc`: some na execução, e `objeto["_campo"]` ainda passa. `#campo` é do próprio JavaScript e vale na execução: de fora da classe o campo não existe, e escrever `objeto.#campo` é `SyntaxError`. A trilha usa `private` (tem `protected` para a herança) e reserva o `#` para o que precisa ser blindado de verdade. Visto no módulo 05.
+## O
 
-```ts
-private _saldo: number;   // regra do tsc
-#saldo: number;           // regra do JavaScript, vale na execucao
-```
+**Objeto (ou instância)**: um exemplar concreto criado a partir da classe com `new`, com valores próprios. Mudar um objeto não afeta o outro. *(Módulo 03)*
 
-## Getter e Setter
+## P
 
-Acessores escritos com `get` e `set`: de fora da classe parecem um atributo (`pessoa.nome`, `pessoa.nome = "Ana"`), mas executam um método. O campo guardado fica `private` com um `_` na frente (`_nome`). Um `get` sem `set` cria uma propriedade só de leitura (escrever nela é `TS2540`), e um `get` pode calcular o valor em vez de devolver um campo guardado. O setter é o lugar ideal para validar. Um `set` não pode devolver valor. Visto nos módulos 05 e 06.
+**Parâmetro com valor padrão**: parâmetro que ganha um valor quando quem chama o omite, como em `altura: number = 1.70`. *(Módulo 04)*
 
-```ts
-get nome(): string { return this._nome; }
-set nome(novoNome: string) { this._nome = novoNome; }
-```
+**Polimorfismo**: "muitas formas": tratar objetos de classes diferentes por um tipo comum e deixar cada um responder do seu jeito. *(Módulo 12)*
 
-## Validação
+**`private` e `#campo`**: duas formas de esconder um atributo. `private` é uma conferência do `tsc` e some na execução, enquanto `#campo` é do próprio JavaScript e vale também quando o programa roda. *(Módulo 05)*
 
-Conferir o **sentido** de um valor antes de aceitá-lo, dentro do setter e do construtor. O tipo (`number`) só confere a forma: `-50` e `NaN` são `number`, e só a regra os barra. Visto no módulo 06.
+## R
 
-## Herança
+**Refatoração**: melhorar a estrutura interna do código sem mudar o comportamento, como extrair funções e classes, renomear e eliminar repetição. *(Módulo 16)*
 
-Uma classe (`Carro`) reaproveita e estende outra (`Veiculo`) usando `extends`. A filha ganha os atributos e métodos da mãe e pode adicionar os seus. Visto no módulo 11.
+## S
 
-```ts
-class Carro extends Veiculo { /* ... */ }
-```
+**Sobrecarga (overload)**: várias formas de chamar o mesmo método ou construtor. Em TypeScript são assinaturas sem corpo seguidas de uma única implementação, conferidas só pelo `tsc`. *(Módulo 04)*
 
-## super
+**Sobrescrita (override)**: a classe filha fornece uma nova implementação para um método herdado. Marcamos com a palavra `override`, e o `tsc` confere que o método existe na mãe. *(Módulo 11)*
 
-Dentro da classe filha, referencia a classe mãe. `super(...)` chama o construtor da mãe (e vem antes de qualquer uso de `this`); `super.metodo()` chama a versão original de um método sobrescrito.
+**`static`**: marca membros que pertencem à classe, e não a cada objeto. Aparece nos métodos de fábrica do módulo 04 e é aprofundado no módulo 07. *(Módulo 04)*
 
-## Sobrescrita (Override)
+**`super`**: dentro da classe filha, referencia a classe mãe. `super(...)` chama o construtor dela e vem antes de qualquer uso de `this`. *(Módulo 11)*
 
-A classe filha fornece uma nova implementação para um método herdado, mantendo a mesma assinatura. Em TypeScript marcamos com a palavra `override`, e o `tsc` confere que o método realmente existe na mãe. Visto nos módulos 11 e 12.
+## T
 
-## Sobrecarga (Overload)
+**`this`**: referência ao próprio objeto. Em TypeScript é obrigatório para acessar qualquer atributo ou método dele (`this.nome`). *(Módulo 03)*
 
-Vários jeitos de chamar a mesma função ou método com parâmetros diferentes. Em TypeScript não existem dois corpos com o mesmo nome na classe: escrevem-se **assinaturas de sobrecarga** (sem corpo) seguidas de **uma única implementação**. Só o `tsc` confere as assinaturas; na execução existe uma implementação só. Não confundir com sobrescrita. Visto no módulo 04, revisado no módulo 12.
+**Tipo**: uma regra que diz que valores um dado aceita, como `string`, `number` e `boolean`. O `tsc` confere os tipos antes de o programa rodar, e eles desaparecem na execução. *(Módulo 01)*
 
-## Parâmetro com valor padrão
+**`toString()`**: método que devolve o objeto em forma de texto, chamado sozinho em `` `${objeto}` `` e `String(objeto)`. Já `console.log(objeto)` não o chama: o Node mostra os campos guardados. *(Módulo 05)*
 
-Parâmetro que ganha um valor quando quem chama o omite: `altura: number = 1.70`. É a forma mais simples de oferecer mais de um jeito de criar um objeto ou chamar um método. Visto no módulo 04.
+**`tsc` e `node`**: o `tsc` verifica os tipos sem executar nada, e o `node` executa o arquivo apagando os tipos sem conferi-los. Por isso verificamos antes de executar. *(Módulo 00)*
 
-## Método estático de fábrica
+## U
 
-Método `static` que monta e devolve um objeto da própria classe, com nome que explica o que está sendo criado (`Pessoa.anonima()`, `Desconto.fixo(15)`). Pertence à classe, não a um objeto. Costuma ser combinado com um `private constructor`. Visto no módulo 04, o `static` é aprofundado no módulo 07.
+**União literal**: um tipo que aceita só alguns valores exatos: `type Situacao = "aprovado" | "reprovado"`. *(Módulo 01)*
 
-## Classe abstrata
+## V
 
-Classe que não pode ser instanciada com `new`; existe para ser mãe de outras. Pode ter métodos abstratos (sem corpo) que as filhas são obrigadas a implementar. Marcada com a palavra `abstract`. Vista no módulo 13.
-
-## Abstração
-
-O pilar de "modelar só o que importa". Ao criar a classe `Aluno` para a academia, guardamos nome, idade e plano, e ignoramos cor dos olhos, time de futebol etc. Abstrair é decidir o que entra e o que fica de fora do modelo.
-
-## Polimorfismo
-
-"Muitas formas": tratar objetos de classes diferentes pelo tipo comum (mãe ou interface) e deixar cada um responder do seu jeito. Num `for...of` sobre uma lista de `Funcionario`, cada `calcularSalario()` executa a versão da classe real do objeto. Visto nos módulos 12 e 14.
-
-## Interface como contrato
-
-Além de descrever a forma de dados, uma `interface` pode servir de contrato: só declara métodos (o quê), sem implementação (o como). Quem usa `implements` é obrigado a implementar tudo. Uma classe pode implementar várias interfaces. O TypeScript confere pela **estrutura**: o que importa é ter os membros certos, e a interface desaparece na execução. Vista no módulo 14.
-
-## Exceção
-
-Um objeto que representa um erro em tempo de execução. É lançado com `throw` e tratado com `try/catch`. Em TypeScript não existem exceções verificadas (checked): nada obriga o `tsc` a exigir tratamento, e o valor capturado no `catch` chega como `unknown`, então é preciso conferir (`instanceof`) antes de usar. Erros personalizados são classes que estendem `Error`. Vistas no módulo 15.
-
-## Refatoração
-
-Melhorar a estrutura interna do código **sem mudar seu comportamento**: extrair funções, extrair classes, renomear, eliminar duplicação. Vista no módulo 16.
-
-## Módulo (arquivo)
-
-Em TypeScript, cada arquivo é um módulo: o que está nele só aparece para os outros se for exportado com `export` e trazido com `import`. Nos módulos da trilha organizamos os arquivos em pastas: `types` (tipos), `model` (classes de domínio), `util` (funções auxiliares), `exception` (erros personalizados) e `app` (programas executáveis).
-
-## import type
-
-Forma de importar algo que só existe para o `tsc` (`interface` e `type`). Como os tipos desaparecem na execução, o `import` precisa avisar com a palavra `type`. O caminho termina sempre em `.ts`. Visto no módulo 01.
-
-```ts
-import type { Aluno } from "../types/Aluno.ts";
-```
-
-## Lista (array)
-
-Sequência de valores do mesmo tipo que cresce conforme necessário: `Aluno[]`. Percorrida com `for...of`. Vista nos módulos 01 e 08.
-
-## Entrada de dados (readline)
-
-Leitura do que o usuário digita no terminal, feita com o módulo `node:readline/promises` e `async/await`. Vista no módulo 09.
-
-## static
-
-Marca atributos e métodos que pertencem à **classe**, não a cada objeto. Uma chamada como `Validacoes.validarIdade(20)` não precisa criar objeto. Aparece primeiro no módulo 04, nos métodos estáticos de fábrica, e é aprofundado no módulo 07. Cuidado: programa só com `static` é programa procedural disfarçado (o módulo 02 explica).
-
-## toString()
-
-Método comum que devolve a representação em texto do objeto. É chamado sozinho quando o objeto vira texto: `` `${objeto}` ``, `"texto" + objeto` e `String(objeto)`. Sem ele, o resultado é `[object Object]`. Já `console.log(objeto)` **não** o chama: o Node mostra os campos guardados do objeto. Não leva `override`, porque a classe não herda de nenhuma outra. Visto no módulo 05.
-
-## Igualdade (`===`)
-
-O operador `===` compara **referências** quando os dois lados são objetos: dois objetos com o mesmo conteúdo, criados separadamente, não são `===`. Para comparar por conteúdo, escrevemos nosso próprio método (como `equals`). Coleções como `Map` e `Set` também usam a referência. Visto no módulo 10.
-
-## `tsc` e `node`
-
-O `tsc` (compilador do TypeScript) **verifica** os tipos com `npx tsc --noEmit`, sem executar nada. O `node` **executa** o arquivo `.ts`, apagando os tipos sem conferi-los. Por isso a regra da trilha é: verificar antes de executar. Visto no módulo 00.
-
-## Modo estrito (`strict`)
-
-Configuração do `tsc` que liga as verificações mais rígidas: atributo sem valor inicial, variável usada antes de receber valor, `null`/`undefined` onde não deveria. Está ligado em todos os módulos.
+**Validação**: conferir o sentido de um valor antes de aceitá-lo, no setter e no construtor. O tipo só confere a forma: `-50` e `NaN` são `number`. *(Módulo 06)*

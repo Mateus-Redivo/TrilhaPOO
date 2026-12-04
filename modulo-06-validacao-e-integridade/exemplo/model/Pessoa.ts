@@ -1,14 +1,14 @@
 export class Pessoa {
-    // Valores seguros de partida, escritos no proprio campo. Se algum argumento
+    // Valores seguros de partida, escritos no próprio campo. Se algum argumento
     // do construtor for recusado, o objeto fica com estes valores em vez de ficar
     // sem nome ou com idade errada. (Sem eles, o tsc reclamaria: TS2564.)
     private _nome: string = "Sem nome";
     private _idade: number = 0;
     private _altura: number = 1.70;
 
-    // O construtor NAO escreve em this._nome e companhia: ele passa pelos
-    // setters (this.nome = ...), que sao os unicos donos da validacao.
-    // E isso que garante que a pessoa nunca nasce num estado invalido.
+    // O construtor NÃO escreve em this._nome e companhia: ele passa pelos
+    // setters (this.nome = ...), que são os únicos donos da validação.
+    // É isso que garante que a pessoa nunca nasce num estado inválido.
     constructor(nome: string, idade: number, altura: number) {
         this.nome = nome;
         this.idade = idade;
@@ -31,21 +31,21 @@ export class Pessoa {
         return this._altura;
     }
 
-    // Setters: a "alfandega" do objeto.
-    // Valor invalido e recusado com uma mensagem e o atributo NAO muda.
+    // Setters: a "alfândega" do objeto.
+    // Valor inválido é recusado com uma mensagem e o atributo NÃO muda.
 
     set nome(novoNome: string) {
-        // trim() tira os espacos das pontas; /\d/ procura algum digito
+        // trim() tira os espaços das pontas; /\d/ procura algum dígito
         if (novoNome.trim() === "" || /\d/.test(novoNome)) {
             console.log("Erro: nome invalido (vazio ou com numeros).");
-            return; // recusa o valor, o atributo nao muda
+            return; // Recusa o valor, o atributo não muda
         }
         this._nome = novoNome;
     }
 
     set idade(novaIdade: number) {
-        // number aceita NaN e decimais, e NaN < 0 e NaN > 150 sao AMBOS falsos.
-        // Por isso a conferencia comeca por Number.isInteger.
+        // number aceita NaN e decimais, e NaN < 0 e NaN > 150 são AMBOS falsos.
+        // Por isso a conferência começa por Number.isInteger.
         if (!Number.isInteger(novaIdade) || novaIdade < 0 || novaIdade > 150) {
             console.log(`Erro: idade invalida: ${novaIdade}`);
             return;

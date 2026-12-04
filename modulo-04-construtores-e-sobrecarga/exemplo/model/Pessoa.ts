@@ -1,14 +1,14 @@
-// Em TypeScript a classe tem UM unico constructor (nao existem dois corpos
+// Em TypeScript a classe tem UM único constructor (não existem dois corpos
 // com o mesmo nome, como no Java). Para oferecer "mais de um jeito de criar",
-// usamos duas ferramentas, ambas visiveis nesta classe:
-//   1. parametro com VALOR PADRAO (altura)
-//   2. metodo estatico de FABRICA (anonima)
+// usamos duas ferramentas, ambas visíveis nesta classe:
+//   1. Parâmetro com VALOR PADRÃO (altura)
+//   2. Método estático de FÁBRICA (anonima)
 export class Pessoa {
     private nome: string;
     private idade: number;
     private altura: number;
 
-    // O terceiro parametro tem valor padrao: quem chama pode omiti-lo.
+    // O terceiro parâmetro tem valor padrão: quem chama pode omiti-lo.
     // new Pessoa("Davi", 20)        -> altura vale 1.70
     // new Pessoa("Ana", 30, 1.65)   -> altura vale 1.65
     constructor(nome: string, idade: number, altura: number = 1.70) {
@@ -17,9 +17,9 @@ export class Pessoa {
         this.altura = altura;
     }
 
-    // Metodo estatico: pertence a CLASSE, nao a um objeto. Chama-se assim:
-    // Pessoa.anonima(), sem precisar de nenhuma pessoa antes. Esta "fabrica"
-    // tem nome proprio e devolve uma Pessoa com valores padrao para tudo.
+    // Método estático: pertence à CLASSE, não a um objeto. Chama-se assim:
+    // Pessoa.anonima(), sem precisar de nenhuma pessoa antes. Esta "fábrica"
+    // tem nome próprio e devolve uma Pessoa com valores padrão para tudo.
     static anonima(): Pessoa {
         return new Pessoa("Carlos", 20, 1.75);
     }

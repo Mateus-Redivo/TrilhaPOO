@@ -1,6 +1,6 @@
-// ETAPA 2 do estilo procedural: registros tipados + funcoes.
-// Esta e a MELHOR versao procedural que da para escrever com o que
-// voce aprendeu no modulo 01. Leia com atencao: ela esta bem escrita.
+// ETAPA 2 do estilo procedural: registros tipados + funções.
+// Esta é a MELHOR versão procedural que dá para escrever com o que
+// você aprendeu no módulo 01. Leia com atenção: ela está bem escrita.
 import type { Pessoa } from "../types/Pessoa.ts";
 import { descreverResultado } from "../util/imc.ts";
 

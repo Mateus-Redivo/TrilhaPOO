@@ -5,5 +5,5 @@ export interface Produto {
     nome: string;
     preco: number;
     categoria: Categoria;
-    desconto?: number; // percentual de 0 a 100; ausente = sem desconto
+    desconto?: number; // Percentual de 0 a 100; ausente = sem desconto
 }

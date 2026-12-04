@@ -1,4 +1,4 @@
-# Exercício 01 — Prevendo o que o procedural não impede
+# Exercício 01 — Prevendo o que o procedural não impede (fixação)
 
 | Nível | Tempo estimado | Conceitos |
 | --- | --- | --- |
@@ -53,6 +53,10 @@ console.log(descreverResultado(gil));
 - [ ] Os três caminhos de entrada de dado inválido estão listados e são diferentes entre si
 - [ ] A resposta sobre `criarPessoa` reconhece que ela só protege quem **escolhe** usá-la
 - [ ] A resposta sobre classes menciona o construtor como único caminho para criar o objeto
+
+## Dica
+
+Na Parte 1, faça as contas à mão: o IMC é o peso dividido pela altura ao quadrado. Quando uma das contas parecer estranha, escreva o seu palpite mesmo assim e só depois execute.
 
 ---
 

@@ -7,8 +7,7 @@ Desde o módulo 03 seus atributos são `private`, e o único jeito de ler um del
 Ao final deste módulo você será capaz de:
 
 - [ ] Explicar o que é encapsulamento e por que os atributos são `private`
-- [ ] Escrever getters e setters com `get` e `set`
-- [ ] Criar uma propriedade só de leitura e uma propriedade calculada
+- [ ] Escrever getters e setters com `get` e `set`, inclusive propriedades só de leitura e calculadas
 - [ ] Escrever `toString()` e saber quando ele é chamado (e quando não é)
 - [ ] Explicar a diferença entre `private` e `#campo`
 - [ ] Reconhecer os erros do `tsc` ligados a acesso e a getters
@@ -24,7 +23,7 @@ Ao final deste módulo você será capaz de:
 Imagine que `idade` fosse um campo aberto, como era num registro do módulo 02:
 
 ```ts
-maria.idade = -50;   // e nada impede
+maria.idade = -50;   // E nada impede
 ```
 
 Num programa com milhares de linhas, descobrir QUEM estragou o dado é um pesadelo. O encapsulamento resolve invertendo o controle: **o próprio objeto é o guardião dos seus dados**, e o acesso de fora só acontece pelas portas que o objeto escolhe abrir.
@@ -59,19 +58,19 @@ export class Pessoa {
         this._idade = idade;
     }
 
-    get nome(): string {              // roda em: pessoa.nome
+    get nome(): string {              // Roda em: pessoa.nome
         return this._nome;
     }
 
-    set nome(novoNome: string) {      // roda em: pessoa.nome = "Ana"
+    set nome(novoNome: string) {      // Roda em: pessoa.nome = "Ana"
         this._nome = novoNome;
     }
 }
 ```
 
 ```ts
-console.log(pessoa.nome);    // chama o getter
-pessoa.nome = "Joao";        // chama o setter
+console.log(pessoa.nome);    // Chama o getter
+pessoa.nome = "Joao";        // Chama o setter
 ```
 
 **Convenção da trilha, valendo a partir daqui:** o campo guardado é `private` e começa com `_` (`_nome`); o getter e o setter têm o nome limpo (`nome`). Quem usa a classe só enxerga `pessoa.nome`.
@@ -93,7 +92,7 @@ Um acessor `get` sem o `set` correspondente cria uma propriedade que **só pode 
 get idade(): number {
     return this._idade;
 }
-// sem "set idade": ninguem de fora consegue trocar a idade
+// Sem "set idade": ninguém de fora consegue trocar a idade
 ```
 
 ```ts
@@ -147,6 +146,8 @@ O JavaScript chama `toString()` sozinho quando o objeto vira texto:
 A última linha é a armadilha: o `console.log` com o objeto sozinho mostra os campos guardados (com o `_` e tudo), não o seu `toString()`. Isso não é bug, é o jeito do Node mostrar objetos para quem programa. Para ver o seu texto, converta antes: `console.log(String(pessoa))` ou `` console.log(`${pessoa}`) ``.
 
 Uma diferença em relação ao Java: não existe `@Override`. Em TypeScript, `toString()` é um método comum que você escreve. A palavra `override` só vale quando a classe tem `extends`; sem herança, usá-la é erro (`TS4112`). O módulo 11 volta a isso.
+
+O diagrama de classes resume a `Pessoa` deste módulo:
 
 ```mermaid
 classDiagram
@@ -245,14 +246,11 @@ Crie cada solução em `minhas-solucoes/modulo-05/exNN/`, com as pastas `model/`
 | Erro | O que está acontecendo |
 | --- | --- |
 | `pessoa._nome = "Ana"` fora da classe | `TS2341`: o campo é `private`. Use `pessoa.nome = "Ana"` |
-| Criar o setter e esquecer o `this.` no corpo | `_nome = novoNome;` não compila (`TS2663`): falta `this._nome = novoNome;` |
 | Dar ao campo e ao acessor o mesmo nome | `TS2300`: o campo ganha o `_` (`_nome`) e o acessor fica com `nome` |
-| Escrever `pessoa.nome()` com parênteses | O getter se usa como atributo (`pessoa.nome`), sem parênteses (`TS6234`) |
 | Imprimir com `console.log(pessoa)` e ver `Pessoa { _nome: 'Davi', ... }` | O `console.log` mostra os campos do objeto e não chama o `toString()`. Use `` `${pessoa}` `` ou `String(pessoa)` |
 | Escrever `${pessoa}` e ver `[object Object]` | A classe não tem `toString()`. Esse é o comportamento padrão, não um bug |
 | Achar que setter sem validação já é seguro | Ele só organiza o acesso; a proteção de verdade vem no módulo 06 |
 | Achar que `private` impede qualquer acesso na execução | Só o `tsc` o confere: `conta["_saldo"]` passa. Para blindar na execução, use `#` |
-| Escrever `override toString()` | `TS4112`: sem `extends`, não há o que sobrescrever. Escreva só `toString()` |
 
 ---
 

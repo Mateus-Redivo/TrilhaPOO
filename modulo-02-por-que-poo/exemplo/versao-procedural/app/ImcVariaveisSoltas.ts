@@ -1,5 +1,5 @@
-// ETAPA 1 do estilo procedural: variaveis soltas.
-// Para UMA pessoa isso funciona. Repare no que acontece com TRES.
+// ETAPA 1 do estilo procedural: variáveis soltas.
+// Para UMA pessoa isso funciona. Repare no que acontece com TRÊS.
 
 const nome1 = "Ana";
 const peso1 = 62.0;
@@ -21,6 +21,6 @@ console.log(`${nome1}: IMC ${imc1.toFixed(2)}`);
 console.log(`${nome2}: IMC ${imc2.toFixed(2)}`);
 console.log(`${nome3}: IMC ${imc3.toFixed(2)}`);
 
-// Para 3 pessoas ja sao 12 variaveis e a mesma conta copiada 3 vezes.
-// Para 30 pessoas seriam 120 variaveis. Alem disso, nao existe como
-// escrever UMA funcao que sirva para todas: ela nao sabe "de quem" e o dado.
+// Para 3 pessoas já são 12 variáveis e a mesma conta copiada 3 vezes.
+// Para 30 pessoas seriam 120 variáveis. Além disso, não existe como
+// escrever UMA função que sirva para todas: ela não sabe "de quem" é o dado.

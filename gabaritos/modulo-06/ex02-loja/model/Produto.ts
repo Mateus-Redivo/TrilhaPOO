@@ -5,10 +5,10 @@ export class Produto {
     private _quantidadeEmEstoque: number = 0;
 
     constructor(nome: string, preco: number, quantidadeEmEstoque: number) {
-        // O nome nao tem setter, entao a regra dele mora aqui no construtor
+        // O nome não tem setter, então a regra dele mora aqui no construtor
         this._nome = nome.trim() === "" ? "Sem nome" : nome;
 
-        // Preco e estoque passam pelos setters
+        // Preço e estoque passam pelos setters
         this.preco = preco;
         this.quantidadeEmEstoque = quantidadeEmEstoque;
     }
@@ -26,7 +26,7 @@ export class Produto {
     }
 
     set preco(novoPreco: number) {
-        // !(x > 0) tambem recusa NaN, que nao e maior que nada
+        // !(x > 0) também recusa NaN, que não é maior que nada
         if (!Number.isFinite(novoPreco) || !(novoPreco > 0)) {
             console.log(`Erro: preco invalido (${novoPreco}). Deve ser maior que zero.`);
             return;

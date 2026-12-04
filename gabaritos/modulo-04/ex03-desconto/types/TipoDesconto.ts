@@ -1,2 +1,2 @@
-// Tipo primeiro: um desconto e percentual ou fixo, nada alem disso.
+// Tipo primeiro: um desconto é percentual ou fixo, nada além disso.
 export type TipoDesconto = "percentual" | "fixo";

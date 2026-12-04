@@ -5,8 +5,8 @@ export class Pizza {
     private tamanho: Tamanho;
     private quantidadeFatias: number;
 
-    // Aqui basta VALOR PADRAO, sem assinaturas de sobrecarga: os tres jeitos de
-    // criar so diferem em quantos argumentos faltam, e o que falta tem valor padrao.
+    // Aqui basta VALOR PADRÃO, sem assinaturas de sobrecarga: os três jeitos de
+    // criar só diferem em quantos argumentos faltam, e o que falta tem valor padrão.
     //   new Pizza("Calabresa", "grande")
     //   new Pizza("Marguerita")   -> tamanho vira "media"
     //   new Pizza()               -> "Mussarela", "media"
@@ -16,7 +16,7 @@ export class Pizza {
         this.quantidadeFatias = this.calcularFatias(tamanho);
     }
 
-    // O switch cobre os tres valores do tipo Tamanho: nao precisa de "valor inesperado"
+    // O switch cobre os três valores do tipo Tamanho: não precisa de "valor inesperado"
     private calcularFatias(tamanho: Tamanho): number {
         switch (tamanho) {
             case "pequena":
@@ -28,7 +28,7 @@ export class Pizza {
         }
     }
 
-    // Metodo comum que devolve um valor (ainda nao e o getter do modulo 05)
+    // Método comum que devolve um valor (ainda não é o getter do módulo 05)
     obterQuantidadeFatias(): number {
         return this.quantidadeFatias;
     }

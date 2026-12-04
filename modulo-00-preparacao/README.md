@@ -15,17 +15,21 @@ Ao final deste módulo você será capaz de:
 
 Nenhum. Este é o ponto de partida.
 
-## Preparando a máquina
+## Conceito
 
-Siga o passo a passo completo de instalação no [GUIA-DO-ALUNO.md](../GUIA-DO-ALUNO.md). Volte aqui quando `node -v` e `npm -v` responderem no seu terminal e o `npm install` tiver terminado na raiz do repositório.
+### Preparando a máquina
 
-## Entendendo o que acontece ao "rodar TypeScript"
+Siga o passo a passo completo de instalação no [Guia do aluno](../GUIA-DO-ALUNO.md). Volte aqui quando `node -v` e `npm -v` responderem no seu terminal e o `npm install` tiver terminado na raiz do repositório.
 
-TypeScript é JavaScript com **tipos**. As versões atuais do Node.js conseguem executar um arquivo `.ts` diretamente: elas simplesmente **apagam os tipos** e rodam o JavaScript que sobra. O que o Node **não** faz é conferir se os tipos estão certos. Quem confere é outra ferramenta, o `tsc`:
+### Verificar e executar são coisas diferentes
+
+Pense num texto que passa por um revisor e depois é lido em voz alta. O revisor aponta os erros antes, mas quem lê em voz alta lê o que estiver escrito, certo ou errado.
+
+TypeScript é JavaScript com **tipos**. As versões atuais do Node.js conseguem executar um arquivo `.ts` diretamente: elas simplesmente **apagam os tipos** e rodam o JavaScript que sobra. O que o Node **não** faz é conferir se os tipos estão certos. Quem confere é outra ferramenta, o `tsc`. O diagrama mostra os dois caminhos que o mesmo arquivo percorre:
 
 ```mermaid
 flowchart LR
-    A["OlaTurma.ts<br>(codigo-fonte que voce escreve)"] -->|"npx tsc --noEmit"| B["Verificacao<br>(aponta erros de sintaxe e de tipo)"]
+    A["OlaTurma.ts<br>(código-fonte que você escreve)"] -->|"npx tsc --noEmit"| B["Verificação<br>(aponta erros de sintaxe e de tipo)"]
     A -->|"node OlaTurma.ts"| C["Node apaga os tipos<br>(sem conferir)"]
     C --> D["JavaScript executa<br>(motor V8)"]
 ```
@@ -33,33 +37,44 @@ flowchart LR
 - `tsc` é o **verificador**. Ele lê o projeto inteiro, confere a sintaxe e os tipos e aponta os erros **antes** de o programa rodar. Com a opção `--noEmit` ele não gera arquivo nenhum: só fala se algo está errado. As regras dele estão no arquivo `tsconfig.json` da raiz (modo `strict`).
 - `node` é o **executor**. Ele apaga os tipos do seu `.ts` e roda o JavaScript resultante, em qualquer sistema operacional.
 
-> **Atenção, regra da trilha:** as duas etapas são independentes. Um **erro de tipo não impede o `node` de executar** o programa, porque o `node` não confere tipos. Por isso, o hábito certo é: **verifique (`tsc`) antes de executar (`node`)**. Os sublinhados vermelhos do VS Code são o `tsc` trabalhando em tempo real: leve-os a sério.
+Um exemplo de linha que o `tsc` recusa e o `node` executa sem reclamar:
+
+```ts
+const ano: number = "2027";   // O tsc aponta o erro, o node nem percebe
+console.log(ano);
+```
+
+> **Regra de ouro:** as duas etapas são independentes. Um **erro de tipo não impede o `node` de executar** o programa, porque o `node` não confere tipos. Por isso, o hábito certo é: **verifique (`tsc`) antes de executar (`node`)**. Os sublinhados vermelhos do VS Code são o `tsc` trabalhando em tempo real: leve-os a sério.
 
 Essa é a ideia central do TypeScript: **os tipos existem só para você e para o `tsc`; na hora de executar, eles desaparecem.** O [módulo 01](../modulo-01-tipos/) é inteiro dedicado a eles.
 
-## Seu primeiro programa
+## Exemplo guiado
 
-Na raiz do repositório, crie a pasta `minhas-solucoes/modulo-00/` e, dentro dela, um arquivo chamado `OlaTurma.ts` com este conteúdo. Digite, não copie, para começar a criar memória muscular:
+O código está em [exemplo/](exemplo/):
 
-```ts
-console.log("Ola, turma de POO!");
-console.log("Ambiente configurado com sucesso.");
-```
+- [app/OlaTurma.ts](exemplo/app/OlaTurma.ts): o primeiro programa, com duas mensagens no terminal.
 
-No terminal, **na raiz do repositório**:
+Verifique e execute, **na raiz do repositório**:
 
 ```bash
 npx tsc --noEmit
-node minhas-solucoes/modulo-00/OlaTurma.ts
+node modulo-00-preparacao/exemplo/app/OlaTurma.ts
 ```
 
-Se o `tsc` não escreveu nada (silêncio significa que está tudo certo) e as duas mensagens apareceram no `node`, parabéns: seu ambiente está pronto.
+Roteiro de leitura:
 
-Sobre o código: `console.log(...)` escreve uma linha no terminal. Em TypeScript não existe um método `main`: o Node executa o arquivo **de cima para baixo**, linha por linha. Nos módulos seguintes você vai separar o código em arquivos de classes (`model/`) e um arquivo de entrada (`app/`), que é quem começa a execução.
+1. Leia o arquivo. `console.log(...)` escreve uma linha no terminal. Em TypeScript não existe um método `main`: o Node executa o arquivo **de cima para baixo**.
+2. Rode os dois comandos. Se o `tsc` não escreveu nada (silêncio significa que está tudo certo) e as duas mensagens apareceram, seu ambiente está pronto.
+3. Agora crie a sua cópia: na raiz do repositório, crie a pasta `minhas-solucoes/modulo-00/` e, dentro dela, um arquivo `OlaTurma.ts` com o mesmo conteúdo. Digite, não copie, para começar a criar memória muscular.
+4. Verifique de novo e execute a sua cópia com `node minhas-solucoes/modulo-00/OlaTurma.ts`.
 
-## Experimente quebrar
+Experimente: acrescente uma terceira mensagem na sua cópia e preveja a ordem das linhas antes de rodar.
 
-Aprender a ler erros agora vai economizar horas depois. Faça cada sabotagem abaixo e, para **cada uma**, rode as duas ferramentas (`npx tsc --noEmit` e `node minhas-solucoes/modulo-00/OlaTurma.ts`) e anote qual delas reclamou:
+Nos módulos seguintes você vai separar o código em arquivos de classes (`model/`) e um arquivo de entrada (`app/`), que é quem começa a execução.
+
+### Experimente quebrar
+
+Aprender a ler erros agora vai economizar horas depois. Faça cada sabotagem abaixo na sua cópia e, para **cada uma**, rode as duas ferramentas (`npx tsc --noEmit` e `node minhas-solucoes/modulo-00/OlaTurma.ts`) e anote qual delas reclamou:
 
 1. Remova o `)` do final de um `console.log`.
 2. Escreva `Console.log` com "C" maiúsculo.
@@ -95,8 +110,7 @@ Antes de ir ao módulo 01, confirme:
 | `error TS5112: tsconfig.json is present but will not be loaded if files are specified on commandline` | Você escreveu `npx tsc --noEmit arquivo.ts`. Rode **sem** o nome do arquivo: `npx tsc --noEmit` |
 | O `tsc` aponta erro e o `node` executa normalmente | É o esperado: o `node` não confere tipos. Corrija o erro apontado pelo `tsc` mesmo assim |
 | `SyntaxError [ERR_INVALID_TYPESCRIPT_SYNTAX]` ao rodar `node` | Erro de sintaxe no arquivo: o `node` nem começa a executar. Rode o `tsc` para ver a linha e a coluna |
-| `error TS1294: This syntax is not allowed when 'erasableSyntaxOnly' is enabled` | Você usou um recurso que o Node não consegue apenas "apagar" (como `enum`). A trilha evita esses recursos de propósito |
 
 ---
 
-Próxima parada: [Módulo 01: Tipos](../modulo-01-tipos/)
+Próximo: [Módulo 01 — Tipos](../modulo-01-tipos/)

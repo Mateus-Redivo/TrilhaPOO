@@ -7,10 +7,10 @@ Consulta rápida da sintaxe usada nos módulos, na ordem em que aparece. Para os
 ## Verificar e executar (módulo 00)
 
 ```bash
-npm install                        # uma vez so, na raiz
-npx tsc --noEmit                   # VERIFICA os tipos (nao executa nada)
-node caminho/do/Programa.ts        # EXECUTA (apaga os tipos, nao confere)
-npm run verificar                  # verifica e roda todos os programas de entrada
+npm install                        # Uma vez só, na raiz
+npx tsc --noEmit                   # VERIFICA os tipos (não executa nada)
+node caminho/do/Programa.ts        # EXECUTA (apaga os tipos, não confere)
+npm run verificar                  # Verifica e roda todos os programas de entrada
 ```
 
 Regra da trilha: **verifique antes de executar**.
@@ -18,17 +18,17 @@ Regra da trilha: **verifique antes de executar**.
 ## Variáveis, tipos e listas (módulo 01)
 
 ```ts
-const nome: string = "Ana";          // texto
-let idade: number = 20;              // qualquer numero (inteiro ou decimal)
-const ativo: boolean = true;         // verdadeiro ou falso
-const peso = 62.5;                   // tipo inferido: number
+const nome: string = "Ana";          // Texto
+let idade: number = 20;              // Qualquer número (inteiro ou decimal)
+const ativo: boolean = true;         // Verdadeiro ou falso
+const peso = 62.5;                   // Tipo inferido: number
 
-const notas: number[] = [8, 9, 7.5]; // lista tipada
-notas.push(6);                       // adiciona no fim
-notas.length;                        // quantidade
-notas[0];                            // primeiro (indice comeca em 0)
+const notas: number[] = [8, 9, 7.5]; // Lista tipada
+notas.push(6);                       // Adiciona no fim
+notas.length;                        // Quantidade
+notas[0];                            // Primeiro (índice começa em 0)
 
-for (const nota of notas) {          // percorre a lista
+for (const nota of notas) {          // Percorre a lista
     console.log(nota);
 }
 ```
@@ -38,7 +38,7 @@ for (const nota of notas) {          // percorre a lista
 ## Textos (módulo 01)
 
 ```ts
-const msg = `Ola, ${nome}! Voce tem ${idade} anos.`;   // template literal
+const msg = `Ola, ${nome}! Voce tem ${idade} anos.`;   // Template literal
 const media = 8.2345;
 media.toFixed(1);                    // "8.2" (texto com 1 casa decimal)
 ```
@@ -46,7 +46,7 @@ media.toFixed(1);                    // "8.2" (texto com 1 casa decimal)
 ## Funções com tipos (módulo 01)
 
 ```ts
-function calcularMedia(notas: number[]): number {      // parametros e retorno tipados
+function calcularMedia(notas: number[]): number {      // Parâmetros e retorno tipados
     let soma = 0;
     for (const nota of notas) {
         soma += nota;
@@ -54,7 +54,7 @@ function calcularMedia(notas: number[]): number {      // parametros e retorno t
     return soma / notas.length;
 }
 
-function avisar(texto: string): void {                 // void = nao devolve nada
+function avisar(texto: string): void {                 // void = não devolve nada
     console.log(texto);
 }
 ```
@@ -63,17 +63,17 @@ function avisar(texto: string): void {                 // void = nao devolve nad
 
 ```ts
 export interface Aluno {
-    readonly nome: string;           // so recebe valor na criacao
+    readonly nome: string;           // Só recebe valor na criação
     notas: number[];
-    observacao?: string;             // opcional: string | undefined
+    observacao?: string;             // Opcional: string | undefined
 }
 
 const ana: Aluno = { nome: "Ana", notas: [8, 9, 7.5] };
 
-if (ana.observacao !== undefined) {  // checar antes de usar
+if (ana.observacao !== undefined) {  // Checar antes de usar
     console.log(ana.observacao);
 }
-console.log(ana.observacao ?? "sem observacao");   // valor padrao com ??
+console.log(ana.observacao ?? "sem observacao");   // Valor padrão com ??
 ```
 
 ## União literal (módulo 01)
@@ -91,8 +91,8 @@ let s: Situacao = "aprovado";        // "aprovada" seria erro de tipo
 export interface Aluno { /* ... */ }
 
 // util/boletim.ts
-import type { Aluno } from "../types/Aluno.ts";   // tipo: import type + extensao .ts
-import { calcularMedia } from "./outro.ts";       // valor (funcao, classe): import normal
+import type { Aluno } from "../types/Aluno.ts";   // Tipo: import type + extensão .ts
+import { calcularMedia } from "./outro.ts";       // Valor (função, classe): import normal
 ```
 
 Receita: `types/` (descrever) → `util/` ou `model/` (funções e classes) → `app/` (programa que executa).
@@ -100,8 +100,8 @@ Receita: `types/` (descrever) → `util/` ou `model/` (funções e classes) → 
 ## Comparar valores
 
 ```ts
-a === b          // igualdade (use sempre ===, nunca ==)
-a !== b          // diferente
+a === b          // Igualdade (use sempre ===, nunca ==)
+a !== b          // Diferente
 ```
 
 ## Classe, atributos, construtor e `new` (módulo 03)
@@ -109,16 +109,16 @@ a !== b          // diferente
 ```ts
 // model/Pessoa.ts
 export class Pessoa {
-    private nome: string;                    // atributos tipados, no topo
+    private nome: string;                    // Atributos tipados, no topo
     private idade: number;
 
-    constructor(nome: string, idade: number) {   // sempre "constructor"
-        this.nome = nome;                    // this = este objeto (obrigatorio)
+    constructor(nome: string, idade: number) {   // Sempre "constructor"
+        this.nome = nome;                    // this = este objeto (obrigatório)
         this.idade = idade;
     }
 
-    fazerAniversario(): void {               // metodo: sem "function"
-        this.idade = this.idade + 1;         // this. tambem nos metodos
+    fazerAniversario(): void {               // Método: sem "function"
+        this.idade = this.idade + 1;         // this. também nos métodos
     }
 }
 ```
@@ -127,8 +127,8 @@ export class Pessoa {
 // app/Teste.ts
 import { Pessoa } from "../model/Pessoa.ts";
 
-const ana = new Pessoa("Ana", 30);           // instanciar (new chama o constructor)
-ana.fazerAniversario();                      // chamar metodo
+const ana = new Pessoa("Ana", 30);           // Instanciar (new chama o constructor)
+ana.fazerAniversario();                      // Chamar método
 ```
 
 Sem o atalho `constructor(private nome: string)`: o `tsconfig.json` da trilha o proíbe (`erasableSyntaxOnly`).
@@ -138,24 +138,24 @@ Sem o atalho `constructor(private nome: string)`: o `tsconfig.json` da trilha o 
 Só existe **um** `constructor` com corpo por classe. Três ferramentas no lugar da sobrecarga do Java:
 
 ```ts
-// 1. Parametro com valor padrao (o mais simples)
+// 1. Parâmetro com valor padrão (o mais simples)
 constructor(nome: string, idade: number, altura: number = 1.70) { /* ... */ }
-constructor(largura: number = 1, altura: number = largura) { /* ... */ }  // padrao pode usar parametro anterior
-constructor(nome: string, altura?: number) { this.altura = altura ?? 1.70; }  // opcional sem padrao
+constructor(largura: number = 1, altura: number = largura) { /* ... */ }  // Padrão pode usar parâmetro anterior
+constructor(nome: string, altura?: number) { this.altura = altura ?? 1.70; }  // Opcional sem padrão
 
-// 2. Assinaturas de sobrecarga + UMA implementacao
-constructor(minutos: number);                       // assinatura (sem corpo, termina em ;)
-constructor(horas: number, minutos: number);        // assinatura
-constructor(horasOuMinutos: number, minutos?: number) {   // implementacao (invisivel para quem chama)
+// 2. Assinaturas de sobrecarga + UMA implementação
+constructor(minutos: number);                       // Assinatura (sem corpo, termina em ;)
+constructor(horas: number, minutos: number);        // Assinatura
+constructor(horasOuMinutos: number, minutos?: number) {   // Implementação (invisível para quem chama)
     /* ... */
 }
 
-// 3. Metodo estatico de fabrica (nome conta o que e criado)
-private constructor(tipo: TipoDesconto, valor: number) { /* ... */ }   // so a classe usa
+// 3. Método estático de fábrica (nome conta o que é criado)
+private constructor(tipo: TipoDesconto, valor: number) { /* ... */ }   // Só a classe usa
 static fixo(valor: number): Desconto {
     return new Desconto("fixo", valor);
 }
-const d = Desconto.fixo(15);        // chamado pela CLASSE, nao por um objeto
+const d = Desconto.fixo(15);        // Chamado pela CLASSE, não por um objeto
 ```
 
 Regras: parâmetro opcional vai sempre no fim; não existe `this(...)` para encadear construtores; `10` e `10.0` são o mesmo `number`, então não dá para sobrecarregar por `int` x `double`.
@@ -164,7 +164,7 @@ Regras: parâmetro opcional vai sempre no fim; não existe `this(...)` para enca
 
 ```ts
 export class Pessoa {
-    private _nome: string;                   // campo guardado: private e com "_"
+    private _nome: string;                   // Campo guardado: private e com "_"
     private _idade: number;
 
     constructor(nome: string, idade: number) {
@@ -172,38 +172,38 @@ export class Pessoa {
         this._idade = idade;
     }
 
-    get nome(): string {                     // lido como atributo: pessoa.nome
+    get nome(): string {                     // Lido como atributo: pessoa.nome
         return this._nome;
     }
-    set nome(novoNome: string) {             // escrito como atributo: pessoa.nome = "Ana"
+    set nome(novoNome: string) {             // Escrito como atributo: pessoa.nome = "Ana"
         this._nome = novoNome;
     }
 
-    get idade(): number {                    // sem "set idade": so leitura
+    get idade(): number {                    // Sem "set idade": só leitura
         return this._idade;
     }
 
-    get dobroDaIdade(): number {             // getter que CALCULA (nao existe campo guardado)
+    get dobroDaIdade(): number {             // Getter que CALCULA (não existe campo guardado)
         return this._idade * 2;
     }
 
-    toString(): string {                     // sem "override": a classe nao tem extends
+    toString(): string {                     // Sem "override": a classe não tem extends
         return `Pessoa [nome=${this._nome}, idade=${this._idade}]`;
     }
 }
 ```
 
 ```ts
-console.log(`${pessoa}`);          // chama o toString()
-console.log("x: " + pessoa);       // chama o toString()
-console.log(String(pessoa));       // chama o toString()
-console.log(pessoa);               // NAO chama: mostra os campos guardados
+console.log(`${pessoa}`);          // Chama o toString()
+console.log("x: " + pessoa);       // Chama o toString()
+console.log(String(pessoa));       // Chama o toString()
+console.log(pessoa);               // NÃO chama: mostra os campos guardados
 ```
 
 ```ts
 class Conta {
-    #saldo: number = 0;              // "private" garantido pelo JavaScript, na execucao
-    get saldo(): number {            // sem conflito de nome: o campo e "#saldo"
+    #saldo: number = 0;              // "private" garantido pelo JavaScript, na execução
+    get saldo(): number {            // Sem conflito de nome: o campo é "#saldo"
         return this.#saldo;
     }
 }
@@ -215,7 +215,7 @@ class Conta {
 
 ```ts
 export class Pessoa {
-    private _idade: number = 0;                  // valor seguro de partida (evita TS2564)
+    private _idade: number = 0;                  // Valor seguro de partida (evita TS2564)
 
     constructor(idade: number) {
         this.idade = idade;                      // SEM o "_": passa pelo setter e valida
@@ -224,7 +224,7 @@ export class Pessoa {
     set idade(novaIdade: number) {
         if (!Number.isInteger(novaIdade) || novaIdade < 0 || novaIdade > 150) {
             console.log(`Erro: idade invalida: ${novaIdade}`);
-            return;                              // recusa: o campo nao muda (set nao devolve valor)
+            return;                              // Recusa: o campo não muda (set não devolve valor)
         }
         this._idade = novaIdade;
     }

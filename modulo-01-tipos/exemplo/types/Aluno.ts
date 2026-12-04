@@ -2,6 +2,6 @@
 // Um tipo não executa nada: ele é só uma regra que o tsc usa para conferir o código.
 export interface Aluno {
     readonly nome: string; // readonly: depois de criado, o nome não pode ser trocado
-    notas: number[];       // uma lista de números
-    observacao?: string;   // o "?" quer dizer opcional: pode existir ou não
+    notas: number[];       // Uma lista de números
+    observacao?: string;   // O "?" quer dizer opcional: pode existir ou não
 }

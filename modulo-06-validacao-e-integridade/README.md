@@ -27,17 +27,19 @@ Ao final deste módulo você será capaz de:
 set idade(novaIdade: number) {
     if (!Number.isInteger(novaIdade) || novaIdade < 0 || novaIdade > 150) {
         console.log(`Erro: idade invalida: ${novaIdade}`);
-        return;                 // recusa o valor, o atributo nao muda
+        return;                 // Recusa o valor, o atributo não muda
     }
     this._idade = novaIdade;
 }
 ```
 
+O diagrama mostra os dois destinos de um valor que chega de fora:
+
 ```mermaid
 flowchart LR
-    A["Codigo externo"] -->|"pessoa.idade = -50"| B{"Validacao<br>no setter"}
-    B -->|"valor valido"| C["Campo atualizado"]
-    B -->|"valor invalido"| D["Valor recusado<br>objeto continua integro"]
+    A["Código externo"] -->|"pessoa.idade = -50"| B{"Validação<br>no setter"}
+    B -->|"valor válido"| C["Campo atualizado"]
+    B -->|"valor inválido"| D["Valor recusado<br>objeto continua íntegro"]
 ```
 
 Regra de ouro: **não existe caminho para o campo que passe por fora da validação**. É isso que garante que o objeto nunca fica num estado inválido.
@@ -68,14 +70,14 @@ Se só o setter validasse, o construtor ainda poderia criar um objeto com dados 
 
 ```ts
 export class Pessoa {
-    private _nome: string = "Sem nome";    // valores seguros de partida
+    private _nome: string = "Sem nome";    // Valores seguros de partida
     private _idade: number = 0;
     private _altura: number = 1.70;
 
     constructor(nome: string, idade: number, altura: number) {
-        this.nome = nome;        // chama "set nome": se for recusado, vale o valor seguro
-        this.idade = idade;      // chama "set idade"
-        this.altura = altura;    // chama "set altura"
+        this.nome = nome;        // Chama "set nome": se for recusado, vale o valor seguro
+        this.idade = idade;      // Chama "set idade"
+        this.altura = altura;    // Chama "set altura"
     }
 }
 ```
@@ -158,7 +160,6 @@ Crie cada solução em `minhas-solucoes/modulo-06/exNN/`, com as pastas `model/`
 | Validar só com `x < 0 \|\| x > 150` | `NaN` passa, porque toda comparação com ele é falsa. Comece por `Number.isInteger(x)` ou `Number.isFinite(x)` |
 | Esquecer o valor seguro no campo | `TS2564`: o `tsc` não vê a atribuição feita por meio do setter |
 | Tentar fazer o setter devolver `false` | `TS2408`: um `set` não devolve valor. Avise com uma mensagem (e, no módulo 15, lance uma exceção) |
-| Achar que o tipo `number` já valida a idade | O tipo só confere a forma. `-50` e `NaN` são `number` |
 
 ---
 

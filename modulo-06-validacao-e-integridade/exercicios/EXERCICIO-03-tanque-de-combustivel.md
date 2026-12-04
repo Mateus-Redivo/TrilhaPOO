@@ -84,6 +84,10 @@ Tanque [nivelAtual=0.00, capacidadeMaxima=50.00, percentualCheio=0.00%]
 - [ ] `tanque.nivelAtual = 40` fora da classe é recusado pelo `tsc` (teste, leia a mensagem e apague)
 - [ ] Nenhuma classe ou arquivo de validações foi criado: as regras estão dentro dos próprios métodos de `TanqueDeCombustivel`
 
+## Dica
+
+Escreva as recusas primeiro, cada uma terminando em `return;`, e deixe a linha que altera o nível por último. Assim, só chega nela quem passou por todas as conferências.
+
 ## Para pensar (traga para a aula)
 
 Repare que a regra "não pode abastecer além da capacidade" e a regra "não pode consumir além do que tem" são parecidas, mas moram em métodos diferentes, e cada uma faz sua própria conta. No próximo módulo você vai aprender a extrair regras assim para um lugar único, reaproveitável entre vários métodos e até vários objetos.

@@ -1,2 +1,2 @@
-// Tipo primeiro: so estes tres tamanhos existem.
+// Tipo primeiro: só estes três tamanhos existem.
 export type Tamanho = "pequena" | "media" | "grande";

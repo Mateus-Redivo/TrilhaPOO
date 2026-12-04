@@ -8,8 +8,7 @@ Este módulo ensina também uma forma de trabalhar que vamos repetir na trilha i
 
 Ao final deste módulo você será capaz de:
 
-- [ ] Declarar variáveis, parâmetros e retornos com tipos (`string`, `number`, `boolean`) e saber quando a inferência dispensa a anotação
-- [ ] Criar e usar listas tipadas (`number[]`, `Aluno[]`)
+- [ ] Declarar variáveis, listas, parâmetros e retornos com tipos e saber quando a inferência dispensa a anotação
 - [ ] Descrever a forma de um objeto com `interface`, usando campos opcionais (`?`) e `readonly`
 - [ ] Criar um tipo de valores permitidos (união literal), como `"aprovado" | "reprovado"`
 - [ ] Guardar cada tipo em seu próprio arquivo em `types/` e importá-lo com `import type`
@@ -51,14 +50,14 @@ E uma regrinha de bolso: use `const` por padrão (o nome não pode ser reatribu�
 
 ```ts
 const notas: number[] = [8, 9, 7.5];
-notas.push(6);                 // ok
+notas.push(6);                 // Ok
 // notas.push("dez");          // erro: "dez" não é um number
 
-for (const nota of notas) {    // percorre a lista, uma nota por vez
+for (const nota of notas) {    // Percorre a lista, uma nota por vez
     console.log(nota);
 }
-console.log(notas.length);     // quantidade de elementos
-console.log(notas[0]);         // primeiro elemento (os índices começam em 0)
+console.log(notas.length);     // Quantidade de elementos
+console.log(notas[0]);         // Primeiro elemento (os índices começam em 0)
 ```
 
 Lembre do exercício 03 do módulo 00: se você pedir `notas[10]` numa lista de 4 elementos, o `tsc` não reclama (ele não sabe o tamanho da lista, isso só existe na execução) e o resultado é `undefined`.
@@ -121,9 +120,11 @@ Dois detalhes importantes:
 
 ### A receita: tipo primeiro
 
+O diagrama mostra a ordem em que escrevemos cada programa da trilha:
+
 ```mermaid
 flowchart LR
-    T["1. types/<br>descrever os dados"] --> U["2. util/<br>funcoes que usam os tipos"]
+    T["1. types/<br>descrever os dados"] --> U["2. util/<br>funções que usam os tipos"]
     U --> A["3. app/<br>programa que monta e executa"]
 ```
 
@@ -161,7 +162,7 @@ Roteiro de leitura sugerido:
    Carla: media 3.0 (reprovado)
    ```
 
-5. **Experimente quebrar**, um de cada vez, rodando `npx tsc --noEmit` e lendo a mensagem:
+5. Experimente: faça uma sabotagem de cada vez, rode `npx tsc --noEmit` e leia a mensagem:
    - Em `classificar`, troque `"aprovado"` por `"aprovada"`.
    - Em `TesteBoletim.ts`, escreva `aluno.nome = "X";` dentro do `for`.
    - Chame `calcularMedia("8")`.
@@ -194,10 +195,8 @@ Depois de cada um, desfaça e confirme que o `tsc` volta a ficar em silêncio.
 | `TS2339: Property 'marca' does not exist on type 'Produto'` | O campo não existe na `interface`: erro de digitação, ou faltou declará-lo |
 | `TS18048: 'x.desconto' is possibly 'undefined'` | O campo é opcional (`?`) e você o usou sem checar antes. Cheque com `if` ou use `??` |
 | `TS2540: Cannot assign to 'codigo' because it is a read-only property` | O campo é `readonly`: só recebe valor na criação do objeto |
-| `TS2554: Expected 1 arguments, but got 2` | A função declara um parâmetro, e você passou dois |
 | `TS1484: 'Aluno' is a type and must be imported using a type-only import` | Faltou o `type` no `import` de um tipo |
 | `TS2835: Relative import paths need explicit file extensions` | Faltou a extensão no caminho do `import`. Escreva `.ts` (o `tsc` sugere `.js`, ignore) |
-| O `tsc` acusa erro, mas o `node` roda | Esperado: o `node` apaga os tipos sem conferi-los. Verifique sempre com o `tsc` antes |
 
 ---
 
