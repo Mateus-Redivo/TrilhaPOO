@@ -1,4 +1,4 @@
-# Resumo de sintaxe — cola rápida de POO em TypeScript
+# Resumo de sintaxe: cola rápida de POO em TypeScript
 
 Consulta rápida da sintaxe usada nos módulos, na ordem em que aparece. Para os conceitos, veja o [GLOSSARIO](../GLOSSARIO.md); aqui é só o "como se escreve".
 
