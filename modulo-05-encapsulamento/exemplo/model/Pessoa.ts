@@ -48,7 +48,7 @@ export class Pessoa {
     }
 
     // toString() é um método comum: você decide o texto que representa o objeto.
-    // Não existe "@Override" aqui, e a palavra "override" nem pode ser usada,
+    // A palavra "override" nem pode ser usada aqui,
     // porque esta classe não herda de nenhuma outra (herança: módulo 11).
     toString(): string {
         return `Pessoa [nome=${this._nome}, idade=${this._idade}, altura=${this._altura}]`;
