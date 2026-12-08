@@ -2,64 +2,63 @@
 
 | Nível | Tempo estimado | Conceitos |
 | --- | --- | --- |
-| 1 de 3 | 40 min | leitura de código, rastreio, identificação de decisões de projeto |
+| 1 de 3 | 40 min | leitura de código, rastreio, decisões de projeto |
 
 ## Objetivo
 
-Entender o sistema bancário do módulo sem alterar uma linha. Você vai usá-lo, mapeá-lo e rastrear uma operação de ponta a ponta, antes de tentar mexer nele nos próximos dois exercícios.
+Entender o sistema bancário sem alterar uma linha.
 
-## Parte 1: use antes de ler
+## Requisitos
 
-Rode [exemplo/app/Main.java](../exemplo/app/Main.java) e faça, nesta ordem:
+### Parte 1: use antes de ler
 
-1. Crie uma `ContaCorrente` e uma `ContaPoupanca`.
+Rode [exemplo/app/Main.ts](../exemplo/app/Main.ts) e faça, nesta ordem:
+
+1. Crie uma conta corrente e uma poupança.
 2. Deposite em cada uma.
 3. Saque um valor válido de cada uma.
 4. Tente sacar mais do que o saldo de uma delas.
-5. Rode o fechamento mensal (`processarMensal`) e veja o efeito em cada tipo de conta.
+5. Tente depositar um valor negativo.
+6. Feche o mês e liste as contas.
 
-Anote **o que aconteceu** em cada passo, principalmente no passo 4.
+Anote o que a tela disse e o que aconteceu com o saldo.
 
-## Parte 2: o mapa
+### Parte 2: o mapa
 
-Só agora releia o código com calma. Preencha:
-
-| Classe | Responsabilidade principal | Depende de quem? |
+| Arquivo | Responsabilidade | Depende de quem? |
 | --- | --- | --- |
-| Conta | | |
-| ContaCorrente | | |
-| ContaPoupanca | | |
-| Banco | | |
+| `Conta` | | |
+| `ContaCorrente` | | |
+| `ContaPoupanca` | | |
+| `Banco` | | |
+| `Teclado` | | |
+| `Main` | | |
 
-E responda:
+Responda: onde exatamente o saldo é protegido?
 
-**a)** Onde exatamente `saldo` é protegido? Mostre a linha.
+### Parte 3: rastreie o fechamento
 
-**b)** `ContaCorrente` e `ContaPoupanca` repetem algum código entre si? Se sim, qual, e por que ele não precisou ser repetido (o que a herança já resolveu)?
+1. Que estrutura o `Banco` usa para decidir o que fazer?
+2. O que acontece com uma conta de um tipo novo que ninguém lembrou de incluir?
+3. O que acontece com a tarifa de uma conta corrente sem saldo?
 
-## Parte 3: rastreie o processarMensal
+### Parte 4: o saque que mente
 
-1. Abra `Banco.processarMensal`. Que estrutura de decisão ele usa para saber o que fazer com cada conta?
-2. Para uma `ContaCorrente`, qual método é chamado? E para uma `ContaPoupanca`?
-3. Se alguém criar uma `ContaSalario` nova (mais uma filha de `Conta`) e esquecer de atualizar `processarMensal`, o que acontece quando o fechamento mensal rodar para essa conta? O programa quebra, ou faz silenciosamente a coisa errada?
-
-## Parte 4: o saque silencioso
-
-No passo 4 da Parte 1, você tentou sacar mais do que o saldo.
-
-**a)** Em qual linha exata do `sacar()` isso é decidido?
-
-**b)** O que a tela mostrou? O saldo mudou?
-
-**c)** Um colega que só olhasse a tela (sem saber ler código) perceberia que a operação falhou?
+1. Em que linha o saque é recusado?
+2. Que linha imprime "Saque realizado"?
+3. Por que as duas não conversam?
 
 ## Critérios de aceitação
 
-- [ ] O sistema foi usado antes de o código ser reaberto com calma
-- [ ] A tabela da Parte 2 está completa, com responsabilidade e dependência de cada classe
-- [ ] A Parte 3 identifica corretamente a cadeia de `instanceof` e prevê o comportamento com uma conta nova
-- [ ] A Parte 4 aponta a linha exata do saque silencioso e descreve o que a tela mostrou
+- [ ] O sistema foi usado antes de o código ser lido com calma
+- [ ] A tabela está completa
+- [ ] A Parte 3 prevê o comportamento sem alterar o código
+- [ ] A Parte 4 aponta as duas linhas
+
+## Dica
+
+Anote o saldo antes e depois de cada operação. Um número que não mudou também é informação.
 
 ---
 
-Gabarito: não há, e é de propósito. Este exercício produz **o seu** mapa do sistema. Compare suas respostas com as de um colega: onde vocês divergiram, alguém enxergou algo que o outro não viu. As Partes 3 e 4 são exatamente os dois problemas que os exercícios 2 e 3 deste módulo vão resolver.
+Gabarito: não há, e é de propósito. Este exercício produz **o seu** mapa. Compare com o de um colega: onde divergirem, alguém viu algo que o outro não viu.

@@ -1,121 +1,118 @@
-# Módulo 16 — Estudo de caso: sistema bancário
+# Módulo 17 — Estudo de caso: banco
 
-Chegou a hora de ver todos os conceitos dos módulos anteriores trabalhando juntos em um sistema clássico: um banco com tipos diferentes de conta. Este módulo é menos sobre conceito novo e mais sobre **leitura crítica**: você vai estudar o sistema, entender as decisões de projeto e depois melhorá-lo nos exercícios.
+Hora de ver os conceitos da trilha trabalhando juntos num sistema clássico: um banco com tipos diferentes de conta. Há pouco conceito novo e muita **leitura crítica**: você vai estudar o sistema, entender as decisões e depois corrigir o que ele faz mal.
 
 ## Objetivos de aprendizagem
 
 Ao final deste módulo você será capaz de:
 
-- [ ] Ler um sistema orientado a objetos completo e explicar o papel de cada classe
+- [ ] Ler um sistema completo e explicar o papel de cada classe
 - [ ] Reconhecer os conceitos dos módulos anteriores aplicados em conjunto
-- [ ] Criticar decisões de projeto e propor melhorias fundamentadas
-- [ ] Estender um sistema existente sem quebrar o que já funciona
+- [ ] Criticar decisões de projeto com argumentos
+- [ ] Estender um sistema sem quebrar o que funciona
 
 ## Pré-requisitos
 
-Módulos 02 a 15 concluídos. Este módulo usa todos.
+Módulos 03 a 16 concluídos. Este módulo usa todos.
 
-## O sistema
+## Conceito
+
+### Ler antes de escrever
+
+Programadores passam mais tempo lendo do que escrevendo. Ler um sistema pronto é como estudar a planta antes de reformar: primeiro quem existe, depois quem fala com quem, e só então o que pode melhorar. Uma boa pergunta para cada classe é "o que deixaria de funcionar se ela sumisse?".
+
+O mesmo vale para uma linha:
+
+```ts
+banco.processarMensal(conta);   // Quem decide o que acontece com cada tipo?
+```
+
+Duas ferramentas do editor ajudam muito: ir para a definição (F12) e listar todas as referências (Shift+F12).
+
+### O sistema
 
 ```mermaid
 classDiagram
     class Conta {
-        -int numero
-        -String titular
-        -double saldo
-        +depositar(valor) void
-        +sacar(valor) void
-        +getSaldo() double
-        +toString() String
+        +numero : number
+        +titular : string
+        -_saldo : number
+        +depositar(valor)
+        +sacar(valor)
+        +toString() string
     }
     class ContaCorrente {
-        -double tarifaMensal
-        +descontarTarifaMensal() void
+        +descontarTarifaMensal()
     }
     class ContaPoupanca {
-        +renderJuros() void
+        +renderJuros()
     }
     class Banco {
-        +processarMensal(conta) void
+        +processarMensal(conta)
     }
     Conta <|-- ContaCorrente
     Conta <|-- ContaPoupanca
     Banco ..> Conta : usa
 ```
 
-- [model/Conta.java](exemplo/model/Conta.java): a base: saldo encapsulado, depósito e saque com proteções.
-- [model/ContaCorrente.java](exemplo/model/ContaCorrente.java): especializa com tarifa mensal.
-- [model/ContaPoupanca.java](exemplo/model/ContaPoupanca.java): especializa com rendimento de juros.
-- [model/Banco.java](exemplo/model/Banco.java): processa o fechamento mensal de qualquer conta.
-- [util/Validacoes.java](exemplo/util/Validacoes.java): leitura validada de dados no console, a mesma auxiliar do módulo 08.
-- [app/Main.java](exemplo/app/Main.java): menu interativo de operações.
+> Este sistema foi escrito **de propósito** com problemas, como se fosse um código antigo que você herdou. Ele passa no `tsc`, roda e ainda assim engana quem o usa. Descobrir como é parte do estudo.
+
+## Exemplo guiado
+
+O código está em [exemplo/](exemplo/):
+
+- [model/Conta.ts](exemplo/model/Conta.ts): a base, com o saldo encapsulado.
+- [model/ContaCorrente.ts](exemplo/model/ContaCorrente.ts): tarifa mensal.
+- [model/ContaPoupanca.ts](exemplo/model/ContaPoupanca.ts): rendimento.
+- [model/Banco.ts](exemplo/model/Banco.ts): o fechamento do mês.
+- [util/Teclado.ts](exemplo/util/Teclado.ts): leitura conferida, como no [módulo 09](../modulo-09-entrada-e-menus/).
+- [app/Main.ts](exemplo/app/Main.ts): o menu.
 
 ```bash
-cd exemplo
-javac -d bin model/*.java util/*.java app/*.java
-java -cp bin app.Main
+npx tsc --noEmit
+node modulo-17-estudo-de-caso-banco/exemplo/app/Main.ts
 ```
 
-## Roteiro de estudo guiado
+Roteiro de leitura, com o código aberto:
 
-Siga nesta ordem, com o código aberto:
-
-### 1. Conta: o encapsulamento protegendo dinheiro
-
-Repare que `saldo` é `private` e que `sacar` só executa se `valor > 0 && valor <= saldo`. Nenhum código externo consegue deixar o saldo negativo: a integridade mora DENTRO da classe (módulo 05 em ação).
-
-### 2. As filhas: herança com propósito
-
-`ContaCorrente` e `ContaPoupanca` não repetem nada de `Conta`: herdam tudo e adicionam apenas sua especialidade. Repare como `renderJuros()` usa `getSaldo()` e `depositar()`: a filha respeita o encapsulamento da mãe em vez de mexer direto no saldo (módulos 04 e 10 juntos).
-
-### 3. Banco: um ponto para discussão
-
-Olhe o `processarMensal` do `Banco`:
-
-```java
-if (conta instanceof ContaCorrente cc) {
-    cc.descontarTarifaMensal();
-} else if (conta instanceof ContaPoupanca cp) {
-    cp.renderJuros();
-}
-```
-
-Funciona, mas depois do módulo 12, esse `instanceof` em cadeia deveria incomodar você. Se amanhã surgir uma `ContaSalario`, alguém PRECISA lembrar de alterar o `Banco`. Compare com o `for` de formas do módulo 12, que aceitava novas filhas sem mudar. Pergunta para a aula: **como o polimorfismo eliminaria esses `instanceof`?**
+1. **`Conta`: o encapsulamento protegendo dinheiro.** `_saldo` é `private` e `sacar` só executa com valor positivo e saldo suficiente. Nenhum código de fora deixa o saldo negativo.
+2. **As filhas: herança com propósito.** Elas não repetem nada de `Conta`. `renderJuros()` usa `saldo` e `depositar()`, respeitando a mãe em vez de mexer no campo.
+3. **`Banco`: um ponto para discussão.** A cadeia de `instanceof` deveria incomodar você depois do [módulo 12](../modulo-12-sobrescrita-e-polimorfismo/). Se surgir uma `ContaSalario`, alguém precisa lembrar de alterar o `Banco`. Como o polimorfismo resolveria?
+4. **O saque que mente.** Saque 500 de uma conta com 100 e leia a mensagem. Depois do [módulo 15](../modulo-15-excecoes/), você sabe qual é o problema e qual a ferramenta.
 
 <details>
-<summary>Pense antes de abrir a resposta</summary>
+<summary>Pense antes de abrir a resposta do item 3</summary>
 
-Criando um método comum, por exemplo, um abstrato `processarFimDeMes()` em `Conta`, que cada filha implementa do seu jeito (a corrente desconta tarifa, a poupança rende juros). O `Banco` viraria uma linha: `conta.processarFimDeMes();`. Essa melhoria é exatamente o exercício 2.
+Um método comum, por exemplo `processarFimDeMes()` abstrato em `Conta`, que cada filha implementa do seu jeito. O `Banco` passa a chamar uma linha por conta. É o exercício 2.
 
 </details>
 
-### 4. O silêncio do sacar
-
-`sacar(5000)` numa conta com R$ 100 simplesmente... não faz nada. Depois do módulo 14 você sabe que isso é um problema, e sabe a ferramenta certa. É o exercício 3.
+Experimente: comente o ramo da poupança no `Banco`, feche o mês e veja o que deixa de acontecer, sem nenhum aviso. Desfaça em seguida.
 
 ## Exercícios
 
-Os três exercícios seguem o roteiro de estudo: primeiro mapear o sistema, depois transformar as críticas em trabalho prático.
+Primeiro mapear o sistema, depois transformar as críticas em trabalho. Crie as soluções em `minhas-solucoes/modulo-17/exNN/`.
 
-1. [EXERCICIO-01-mapeando-o-sistema.md](exercicios/EXERCICIO-01-mapeando-o-sistema.md) (fixação): use, leia e rastreie o sistema antes de mexer nele. Sem gabarito, de propósito.
-2. [EXERCICIO-02-polimorfismo-no-banco.md](exercicios/EXERCICIO-02-polimorfismo-no-banco.md) (aplicação): elimine os `instanceof` com um método polimórfico.
-3. [EXERCICIO-03-excecoes-no-banco.md](exercicios/EXERCICIO-03-excecoes-no-banco.md) (desafio): acabe com as falhas silenciosas usando exceções personalizadas.
+1. [EXERCICIO-01-mapeando-o-sistema.md](exercicios/EXERCICIO-01-mapeando-o-sistema.md) (fixação): usar, ler e rastrear antes de mexer. Sem gabarito, de propósito.
+2. [EXERCICIO-02-polimorfismo-no-banco.md](exercicios/EXERCICIO-02-polimorfismo-no-banco.md) (aplicação): eliminar os `instanceof`.
+3. [EXERCICIO-03-excecoes-no-banco.md](exercicios/EXERCICIO-03-excecoes-no-banco.md) (desafio): acabar com as falhas silenciosas.
 
 ## Auto-avaliação
 
-- [ ] Sei explicar o papel de cada uma das 6 classes sem olhar o código
-- [ ] Sei apontar onde estão encapsulamento, herança e validação no sistema
-- [ ] Entendi por que o `instanceof` em cadeia é um sinal de alerta
-- [ ] Fiz os três exercícios e o sistema continuou funcionando
+- [ ] Sei explicar o papel de cada arquivo sem olhar o código
+- [ ] Sei apontar onde estão encapsulamento, herança e validação
+- [ ] Entendi por que a cadeia de `instanceof` é um sinal de alerta
+- [ ] Sei por que o `tsc` não acusa nenhum dos dois problemas
 
-## Erros comuns nesta fase
+## Erros comuns
 
 | Erro | O que está acontecendo |
 | --- | --- |
-| Estender o sistema alterando a classe mãe para cada caso novo | Prefira adicionar filhas; a mãe deve ficar estável |
-| Filha acessando `saldo` diretamente | `saldo` é `private` de propósito: use `depositar`/`sacar`/`getSaldo` |
-| Resolver o exercício 2 mantendo os `instanceof` "só por garantia" | O objetivo é exatamente removê-los; confie no polimorfismo |
+| Alterar a classe mãe a cada caso novo | Prefira acrescentar filhas; a mãe deve ficar estável |
+| Tornar `_saldo` `protected` para a filha mexer | Use `depositar` e `sacar`, que guardam a regra |
+| Manter os `instanceof` "por garantia" | O objetivo é removê-los |
+| Confiar que o `tsc` vai apontar quem não trata o erro | Não vai. Procure as referências de `sacar` |
 
 ---
 
-Anterior: [Módulo 15](../modulo-16-refatoracao/) | Próximo: [Módulo 17 — Projeto integrador](../modulo-18-projeto-integrador/)
+Anterior: [Módulo 16 — Refatoração](../modulo-16-refatoracao/) | Próximo: [Módulo 18 — Projeto integrador](../modulo-18-projeto-integrador/)

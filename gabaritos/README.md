@@ -49,7 +49,8 @@ Exercícios de leitura/análise (sem código para escrever do zero) têm gabarit
 | [14 — Interfaces](../modulo-14-interfaces/) | [ex01-formas-de-pagamento](modulo-14/ex01-formas-de-pagamento/) · [ex02-dispositivos](modulo-14/ex02-dispositivos/) · [ex03-central-multimidia](modulo-14/ex03-central-multimidia/) |
 | [15 — Exceções](../modulo-15-excecoes/) | [ex01-calculadora-de-desconto](modulo-15/ex01-calculadora-de-desconto/) · [ex02-caixa-eletronico](modulo-15/ex02-caixa-eletronico/) · [ex03-estacionamento-com-excecoes](modulo-15/ex03-estacionamento-com-excecoes/) |
 | [16 — Refatoração](../modulo-16-refatoracao/) | [ex01-recibo-de-compra](modulo-16/ex01-recibo-de-compra/) · [ex02-refatorar-farmacia](modulo-16/ex02-refatorar-farmacia/) · [ex03-eliminando-a-escada-de-if](modulo-16/ex03-eliminando-a-escada-de-if/) |
-| 17 a 18 | Em construção: os gabaritos das pastas `modulo-17` a `modulo-17` são provisórios e ficam prontos junto com seus módulos. O módulo 18 (projeto integrador) não tem gabarito, de propósito. |
+| [17 — Estudo de caso: banco](../modulo-17-estudo-de-caso-banco/) | [ex02-polimorfismo](modulo-17/ex02-polimorfismo/) · [ex03-excecoes](modulo-17/ex03-excecoes/) |
+| [18 — Projeto integrador](../modulo-18-projeto-integrador/) | Não tem gabarito, de propósito. |
 
 Todo módulo de conteúdo tem exatamente 3 exercícios, em ordem crescente de dificuldade (fixação → aplicação → desafio). O módulo 18 não tem exercícios próprios: ele é, inteiro, o exercício final.
 
