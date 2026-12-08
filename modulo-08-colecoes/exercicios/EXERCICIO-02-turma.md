@@ -2,77 +2,74 @@
 
 | Nível | Tempo estimado | Conceitos |
 | --- | --- | --- |
-| 2 de 3 | 1h | ArrayList, busca linear, filtrar para uma nova lista, agregação |
+| 2 de 3 | 1h | `find`, `filter`, cálculo sobre a lista, `undefined` |
 
 ## Objetivo
 
-Praticar três operações clássicas sobre uma lista: buscar um item, calcular algo sobre todos, e filtrar alguns para uma lista nova. Ainda sem Scanner e sem menu.
+Praticar três operações clássicas: buscar um item, calcular algo sobre todos e separar alguns numa lista nova.
 
 ## Requisitos
 
-### Classe Aluno (pacote `model`)
+### Classe Aluno (pasta `model/`)
 
-Atributos:
+- Campos `readonly`: `nome` (`string`) e `notaFinal` (`number`).
+- `foiAprovado()`: `true` se a nota for 6 ou mais.
+- `toString()`: nome e nota com 1 casa decimal.
 
-- `nome` (String)
-- `notaFinal` (double)
+### Classe Turma (pasta `model/`)
 
-Construtor:
-
-- Recebe os dois valores.
-
-Métodos:
-
-- Getters para os dois atributos (você já sabe fazer isso desde o módulo 04).
-- `exibirDados()`: imprime nome e nota.
-- `foiAprovado()`: retorna `true` se `notaFinal >= 6.0`.
-
-### Classe Turma (pacote `model`)
-
-Atributo:
-
-- `nome` (String)
-- `alunos` (`List<Aluno>`)
-
-Construtor:
-
-- Recebe o `nome` da turma e cria a lista vazia.
+Campo: `_alunos` (`Aluno[]`), começa vazio.
 
 Métodos:
 
-- `matricular(Aluno aluno)`: adiciona o aluno à lista.
-- `calcularMediaDaTurma()`: percorre todos os alunos e devolve a média das notas. Se a turma estiver vazia, devolve `0.0` (e não quebra).
-- `listarAprovados()`: devolve uma **nova** `List<Aluno>` só com quem tem `foiAprovado() == true`. A lista original (`alunos`) não é alterada.
-- `buscarPorNome(String nome)`: percorre a lista procurando um aluno com esse nome exato; devolve o `Aluno` se achar, ou `null` se não achar.
+- `matricular(aluno: Aluno)`
+- `calcularMedia(): number`: turma vazia devolve `0`.
+- `listarAprovados(): Aluno[]`: uma lista **nova**.
+- `buscarPorNome(nome: string): Aluno | undefined`
 
-### Classe TesteTurma (pacote `app`)
+### Programa TesteTurma (pasta `app/`)
 
-1. Crie uma `Turma` e matricule pelo menos 5 alunos, com notas variadas (algumas acima de 6, outras abaixo).
-2. Exiba a média da turma.
-3. Liste os aprovados (percorra a lista devolvida e exiba cada um).
-4. Busque um aluno que existe pelo nome e exiba o resultado.
-5. Busque um aluno que **não** existe e trate o `null` (exiba uma mensagem, não deixe o programa quebrar com `NullPointerException`).
+1. Matricule Ana (8.5), Bruno (5), Carla (9.2), Davi (4) e Elisa (6).
+2. Mostre a média com 2 casas.
+3. Liste os aprovados.
+4. Busque "Carla" e depois "Fernanda", tratando o caso de não achar.
 
 ## Estrutura de pastas
 
 ```text
-model/
-  Aluno.java
-  Turma.java
-app/
-  TesteTurma.java
+minhas-solucoes/modulo-08/ex02/
+  model/
+    Aluno.ts
+    Turma.ts
+  app/
+    TesteTurma.ts
+```
+
+## Exemplo de saída
+
+```text
+Media da turma: 6.54
+
+--- Aprovados ---
+Ana, nota: 8.5
+Carla, nota: 9.2
+Elisa, nota: 6.0
+
+--- Busca ---
+Carla, nota: 9.2
+Aluno nao encontrado.
 ```
 
 ## Critérios de aceitação
 
-- [ ] `calcularMediaDaTurma()` não quebra numa turma vazia
-- [ ] `listarAprovados()` devolve uma lista NOVA; alterar essa lista não afeta `turma.alunos`
-- [ ] `buscarPorNome` devolve `null` quando não encontra, e o `TesteTurma` trata esse caso sem lançar `NullPointerException`
-- [ ] Nenhuma das buscas ou filtros usa índice fixo (`get(0)`, `get(1)`...); tudo percorre com for-each ou for indexado genérico
+- [ ] `npx tsc --noEmit` passa sem erros e o programa executa com `node`
+- [ ] `calcularMedia()` não devolve `NaN` numa turma vazia
+- [ ] Alterar a lista de aprovados não altera a turma
+- [ ] O caso "não encontrado" é tratado antes de usar o aluno
 
 ## Dica
 
-Para `buscarPorNome`, percorra a lista com um `for` e, ao achar `aluno.getNome().equals(nome)`, retorne aquele aluno imediatamente com `return`. Se o laço terminar sem achar, o `return null;` no final resolve.
+`filter` e `find` recebem a mesma espécie de função. A diferença está no que devolvem: uma lista ou um item.
 
 ---
 

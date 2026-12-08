@@ -2,73 +2,76 @@
 
 | Nível | Tempo estimado | Conceitos |
 | --- | --- | --- |
-| 1 de 3 | 45 min | ArrayList, for-each, acesso por índice |
+| 1 de 3 | 45 min | lista tipada, `for...of`, índice, `at`, `splice` |
 
 ## Objetivo
 
-Guardar vários objetos numa lista e percorrê-la para calcular informações agregadas, sem Scanner e sem menu (isso vem no próximo módulo).
+Guardar vários objetos numa lista e percorrê-la para calcular uma informação sobre todos.
 
 ## Requisitos
 
-### Classe Musica (pacote `model`)
+### Classe Musica (pasta `model/`)
 
-Atributos:
-
-- `titulo` (String)
-- `artista` (String)
-- `duracaoSegundos` (int)
+Campos: `_titulo` (`string`), `_artista` (`string`) e `_duracaoSegundos` (`number`).
 
 Construtor: recebe os três valores.
 
-Métodos:
+Acessores e métodos:
 
-- `exibirDados()` imprime título, artista e duração no formato `mm:ss`.
+- `get duracaoSegundos`.
+- `static formatarDuracao(segundos: number): string`: devolve no formato `mm:ss`.
+- `toString()`: título, artista entre parênteses e duração formatada.
 
-### Classe TestePlaylist (pacote `app`)
+### Programa TestePlaylist (pasta `app/`)
 
-1. Crie uma `List<Musica>` e adicione pelo menos 5 músicas.
-2. Percorra a lista com for-each imprimindo cada uma com `exibirDados()`.
-3. Some a duração total da playlist e mostre o resultado também em `mm:ss`.
-4. Mostre a primeira e a última música da lista (usando índice, não for-each).
-5. Remova a música do meio da lista (por índice) e imprima a lista de novo, agora com uma a menos.
+1. Crie uma `Musica[]` com cinco músicas (225, 250, 355, 150 e 200 segundos).
+2. Imprima cada uma com `for...of`.
+3. Some a duração total e mostre em `mm:ss`.
+4. Mostre a primeira e a última pela posição.
+5. Remova a música do meio e imprima a lista de novo.
 
 ## Estrutura de pastas
 
 ```text
-model/
-  Musica.java
-app/
-  TestePlaylist.java
+minhas-solucoes/modulo-08/ex01/
+  model/
+    Musica.ts
+  app/
+    TestePlaylist.ts
 ```
 
-## Exemplo de saída (trecho)
+## Exemplo de saída
 
 ```text
 --- Playlist ---
-Musica 1 (Coldplay) - 03:45
-Musica 2 (Adele) - 04:10
-Musica 3 (Queen) - 05:55
-Musica 4 (Beatles) - 02:30
-Musica 5 (Rihanna) - 03:20
+Musica 1 (Coldplay) 03:45
+Musica 2 (Adele) 04:10
+Musica 3 (Queen) 05:55
+Musica 4 (Beatles) 02:30
+Musica 5 (Rihanna) 03:20
 
 Duracao total: 19:40
-Primeira: Musica 1 (Coldplay)
-Ultima: Musica 5 (Rihanna)
+Primeira: Musica 1 (Coldplay) 03:45
+Ultima: Musica 5 (Rihanna) 03:20
 
 --- Apos remover a musica do meio ---
-Musica 1 (Coldplay) - 03:45
-Musica 2 (Adele) - 04:10
-Musica 4 (Beatles) - 02:30
-Musica 5 (Rihanna) - 03:20
+Musica 1 (Coldplay) 03:45
+Musica 2 (Adele) 04:10
+Musica 4 (Beatles) 02:30
+Musica 5 (Rihanna) 03:20
 ```
 
 ## Critérios de aceitação
 
-- [ ] A lista aceita só `Musica` (o tipo genérico está correto)
-- [ ] A duração total soma corretamente os segundos de todas as músicas e converte para `mm:ss`
-- [ ] Primeira e última música são acessadas por índice (`get(0)` e `get(size() - 1)`)
-- [ ] A remoção usa o índice certo, e a lista final tem uma música a menos
+- [ ] `npx tsc --noEmit` passa sem erros e o programa executa com `node`
+- [ ] A lista é do tipo `Musica[]`
+- [ ] A conversão para `mm:ss` existe num lugar só
+- [ ] A última música é obtida sem escrever o número da posição
 
 ## Dica
 
-Para converter segundos totais em `mm:ss`: minutos é `total / 60` e segundos é `total % 60`.
+Minutos é `Math.floor(total / 60)` e segundos é `total % 60`. Para completar com zero, use `String(valor).padStart(2, "0")`.
+
+---
+
+Gabarito: [gabaritos/modulo-08/ex01-playlist/](../../gabaritos/modulo-08/ex01-playlist/), depois de tentar, não antes.

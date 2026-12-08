@@ -32,7 +32,13 @@ Os termos estão em ordem alfabética, e a marca no fim de cada verbete diz em q
 
 **Exceção**: um objeto que representa um erro durante a execução, lançado com `throw` e tratado com `try/catch`. Em TypeScript nada obriga a tratá-lo, e o valor capturado no `catch` chega como `unknown`. *(Módulo 15)*
 
+## F
+
+**Função de seta**: forma curta de escrever uma função, `(a) => a.idade`. Muito usada com `find`, `filter` e `map`. *(Módulo 08)*
+
 ## G
+
+**Generics**: tipo que recebe outro tipo entre `<` e `>`, como `Array<Aluno>` e `Map<string, number>`. *(Módulo 08)*
 
 **Getter e Setter**: acessores escritos com `get` e `set`, que de fora parecem um atributo (`pessoa.nome`) mas executam um método. Um `get` sem `set` cria uma propriedade só de leitura. *(Módulo 05)*
 
@@ -60,6 +66,8 @@ Os termos estão em ordem alfabética, e a marca no fim de cada verbete diz em q
 
 ## M
 
+**`Map`**: coleção de pares chave e valor, para buscar pela chave. `get` devolve `undefined` quando a chave não existe. *(Módulo 08)*
+
 **Método**: uma ação que o objeto sabe realizar, geralmente usando os próprios atributos. `calcularImc()` é um método de `Pessoa`. *(Módulo 03)*
 
 **Método estático de fábrica**: método `static` que monta e devolve um objeto da própria classe, com um nome que explica o que está sendo criado (`Desconto.fixo(15)`). Costuma ser combinado com um `private constructor`. *(Módulo 04)*
@@ -85,6 +93,8 @@ Os termos estão em ordem alfabética, e a marca no fim de cada verbete diz em q
 **Refatoração**: melhorar a estrutura interna do código sem mudar o comportamento, como extrair funções e classes, renomear e eliminar repetição. *(Módulo 16)*
 
 ## S
+
+**`Set`**: coleção que não repete valores. *(Módulo 08)*
 
 **Sobrecarga (overload)**: várias formas de chamar o mesmo método ou construtor. Em TypeScript são assinaturas sem corpo seguidas de uma única implementação, conferidas só pelo `tsc`. *(Módulo 04)*
 

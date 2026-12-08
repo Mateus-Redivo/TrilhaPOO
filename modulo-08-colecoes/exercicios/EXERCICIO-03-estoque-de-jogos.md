@@ -2,67 +2,78 @@
 
 | Nível | Tempo estimado | Conceitos |
 | --- | --- | --- |
-| 3 de 3 | 1h | busca linear com dois desfechos possíveis, filtro para lista nova, agregação com multiplicação |
+| 3 de 3 | 1h | `Map`, `Set`, filtro, dois tipos de falha |
 
 ## Objetivo
 
-Uma busca que precisa diferenciar dois tipos de "não deu certo": item que não existe, e item que existe mas está sem estoque. São mensagens diferentes, e só um `for` com bandeira (uma variável booleana marcando se achou) resolve isso direito.
+Um estoque que busca pelo título e diferencia dois problemas: o jogo que não existe e o jogo que existe mas acabou.
 
 ## Requisitos
 
-### Classe Jogo (pacote `model`)
+### Classe Jogo (pasta `model/`)
 
-Atributos:
+- Campos `readonly`: `titulo`, `genero` e `preco`.
+- Campo `private _quantidade`, com `get quantidade`.
+- `retirarUnidade(): boolean`: devolve `false` se a quantidade for 0. Senão diminui 1 e devolve `true`.
+- `toString()`.
 
-- `titulo` (String)
-- `genero` (String)
-- `preco` (double)
-- `quantidade` (int)
+### Classe Estoque (pasta `model/`)
 
-Construtor:
-
-- Recebe os quatro valores.
+Campo: um `Map<string, Jogo>` em que a chave é o título.
 
 Métodos:
 
-- Getters para todos os atributos, setter só para `quantidade`.
-- `exibirDados()`: imprime todos os dados numa linha.
+- `adicionar(jogo: Jogo)`
+- `calcularValorTotal(): number`: soma de preço vezes quantidade.
+- `listarPorGenero(genero: string): Jogo[]`
+- `listarGeneros(): string[]`: sem repetição.
+- `venderUnidade(titulo: string)`: imprime "Jogo nao encontrado", "Sem estoque" ou a confirmação.
 
-### Classe Estoque (pacote `model`)
+### Programa TesteEstoque (pasta `app/`)
 
-Atributo:
+1. Adicione Corrida Extrema (Corrida, 99.9, 5), Velocidade Maxima (Corrida, 79.9, 0), Aventura Epica (Aventura, 129.9, 3), Puzzle Mental (Puzzle, 39.9, 10) e Corrida Noturna (Corrida, 89.9, 2).
+2. Mostre o valor total e os gêneros.
+3. Liste os jogos de Corrida.
+4. Venda um jogo com estoque, um sem estoque e um que não existe.
 
-- `jogos` (`List<Jogo>`)
+## Estrutura de pastas
 
-Métodos:
+```text
+minhas-solucoes/modulo-08/ex03/
+  model/
+    Jogo.ts
+    Estoque.ts
+  app/
+    TesteEstoque.ts
+```
 
-- `adicionar(Jogo jogo)`: adiciona à lista.
-- `calcularValorTotalEstoque()`: soma, para cada jogo, `preco * quantidade`, e devolve o total.
-- `listarPorGenero(String genero)`: devolve uma **nova** lista só com os jogos daquele gênero (comparação exata com `.equals`).
-- `venderUnidade(String titulo)`: procura um jogo com esse título.
-  - Se não encontrar NENHUM jogo com esse título: imprime `"Jogo nao encontrado: " + titulo`.
-  - Se encontrar mas a quantidade já estiver em `0`: imprime `"Sem estoque de " + titulo`.
-  - Se encontrar e tiver estoque: diminui a quantidade em 1 e imprime confirmação.
+## Exemplo de saída
 
-### Classe TesteEstoque (pacote `app`)
+```text
+Valor total do estoque: R$ 1468.00
+Generos: Corrida, Aventura, Puzzle
 
-1. Crie um `Estoque` e adicione pelo menos 5 jogos, de pelo menos 2 gêneros diferentes, com quantidades variadas (inclusive um com quantidade `0`).
-2. Mostre o valor total do estoque.
-3. Liste os jogos de um gênero específico.
-4. Venda uma unidade de um jogo que tem estoque (deve funcionar).
-5. Tente vender um jogo que está com quantidade `0` (mensagem de "sem estoque").
-6. Tente vender um jogo com título que não existe (mensagem de "não encontrado", diferente da anterior).
+--- Jogos de Corrida ---
+Corrida Extrema | Corrida | R$ 99.90 | qtd: 5
+Velocidade Maxima | Corrida | R$ 79.90 | qtd: 0
+Corrida Noturna | Corrida | R$ 89.90 | qtd: 2
+
+--- Vendas ---
+Vendida 1 unidade de Corrida Extrema. Restam: 4
+Sem estoque de Velocidade Maxima
+Jogo nao encontrado: Jogo Inexistente
+```
 
 ## Critérios de aceitação
 
-- [ ] `venderUnidade` distingue corretamente "não encontrado" de "sem estoque" (são mensagens diferentes, testadas nos passos 5 e 6)
-- [ ] `listarPorGenero` devolve uma lista NOVA; ela não é a mesma referência que `jogos`
-- [ ] `calcularValorTotalEstoque` multiplica preço por quantidade de cada jogo antes de somar
-- [ ] Nenhum método usa índice fixo; toda busca percorre a lista inteira quando precisa
+- [ ] `npx tsc --noEmit` passa sem erros e o programa executa com `node`
+- [ ] A venda busca com `get`, sem percorrer a coleção
+- [ ] "Não encontrado" e "sem estoque" são mensagens diferentes
+- [ ] A quantidade nunca fica negativa, e quem garante é o `Jogo`
 
 ## Dica
 
-Para separar "não encontrado" de "sem estoque" dentro do mesmo `for`, uma técnica comum é: quando achar o título, resolva tudo ali dentro (confira a quantidade, aja de acordo, e dê um `return` para sair do método). Se o `for` terminar sem nenhum `return` ter acontecido, você sabe que caiu no caso "não encontrado": trate isso depois do laço.
+`[...mapa.values()]` transforma os valores do `Map` numa lista, e aí `filter` e `map` funcionam.
 
 ---
 

@@ -2,7 +2,7 @@
 
 Consulta rápida da sintaxe usada nos módulos, na ordem em que aparece. Para os conceitos, veja o [GLOSSARIO](../GLOSSARIO.md); aqui é só o "como se escreve".
 
-> Esta cola cobre os módulos **00 a 07**, já convertidos. As seções dos demais módulos entram aqui conforme cada módulo for convertido.
+> Esta cola cobre os módulos **00 a 08**, já convertidos. As seções dos demais módulos entram aqui conforme cada módulo for convertido.
 
 ## Verificar e executar (módulo 00)
 
@@ -265,7 +265,29 @@ function planoValido(texto: string): texto is Plano {     // Guarda de tipo
 }
 ```
 
-## Quando o `tsc` reclama (módulos 00 a 07)
+## Coleções (módulo 08)
+
+```ts
+const lista: Aluno[] = [];
+lista.push(aluno);                       // Adiciona no fim
+lista.at(-1);                            // Último: Aluno | undefined
+lista.splice(posicao, 1);                // Remove 1 item
+lista.find((a) => a.nome === "Ana");     // Aluno | undefined
+lista.filter((a) => a.idade >= 18);      // Lista nova
+lista.map((a) => a.nome);                // Lista transformada
+
+const porChave = new Map<string, Aluno>();
+porChave.set("Ana", aluno);
+porChave.get("Ana");                     // Aluno | undefined
+
+const semRepetir = new Set<string>(["a", "a"]);   // size 1
+
+get alunos(): readonly Aluno[] {         // Entrega só para leitura
+    return this._alunos;
+}
+```
+
+## Quando o `tsc` reclama (módulos 00 a 08)
 
 | Código | Mensagem (resumo) | Causa comum |
 | --- | --- | --- |
@@ -295,9 +317,11 @@ function planoValido(texto: string): texto is Plano {     // Guarda de tipo
 | `TS18013` | Property #X is not accessible outside class | Leu ou escreveu um `#campo` fora da classe |
 | `TS1095` | A 'set' accessor cannot have a return type annotation | Declarou tipo de retorno num `set` |
 | `TS2408` | Setters cannot return a value | Usou `return false` (ou outro valor) dentro de um `set` |
+| `TS2345` | Argument of type X is not assignable to parameter of type Y | Passou um argumento de tipo errado |
+| `TS2532` | Object is possibly undefined | Usou o resultado de `find` ou `get` sem conferir |
 
 Já `TS2540` (escrever numa propriedade só de leitura) e `TS2564` (campo sem valor inicial) valem também para getters sem setter e para campos preenchidos só por setters.
 
 ## Seções dos próximos módulos
 
-Coleções, entrada de dados, igualdade, herança, polimorfismo, abstração, interfaces e exceções serão adicionados conforme os módulos 08 a 15 forem convertidos.
+As seções dos módulos 09 a 15 entram aqui conforme cada um for convertido.

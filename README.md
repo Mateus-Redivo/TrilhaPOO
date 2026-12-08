@@ -1,6 +1,6 @@
 # Programação Orientada a Objetos com TypeScript
 
-> **Trilha em construção.** Os módulos **00 a 07** estão prontos. Os demais serão publicados aos poucos, na ordem.
+> **Trilha em construção.** Os módulos **00 a 08** estão prontos. Os demais serão publicados aos poucos, na ordem.
 
 Bem-vindo! Este repositório é a trilha oficial da disciplina de POO. Ele foi organizado como uma **sequência de módulos**: cada módulo é uma aula autocontida, com teoria, exemplo comentado, exercícios e um checklist para você saber se está pronto para avançar.
 
@@ -69,7 +69,7 @@ flowchart TD
 | [05](modulo-05-encapsulamento/) | Encapsulamento | `private` e `#campo`, `get`/`set`, propriedade só de leitura, `toString()` | Pronto |
 | [06](modulo-06-validacao-e-integridade/) | Validação e integridade | Recusar valores inválidos (inclusive `NaN`), construtor que valida | Pronto |
 | [07](modulo-07-static-e-classes-utilitarias/) | static e classes utilitárias | Membros `static`, `static readonly`, classes utilitárias e `as const` | Pronto |
-| [08](modulo-08-colecoes/) | Coleções | Listas tipadas, `for...of`, `Map`, `Set` | Em construção |
+| [08](modulo-08-colecoes/) | Coleções | Listas tipadas, `find` e `filter`, listas `readonly`, `Map` e `Set` | Pronto |
 | [09](modulo-09-scanner-e-menus/) | Entrada de dados e menus | Leitura do teclado, menus interativos, CRUD em memória | Em construção |
 | [10](modulo-10-igualdade-de-objetos/) | Igualdade de objetos | `===` vs igualdade por conteúdo, objetos em `Map` e `Set` | Em construção |
 | [11](modulo-11-heranca/) | Herança | `extends`, `super`, `override`, reaproveitamento de código | Em construção |
