@@ -2,97 +2,77 @@
 
 | Nível | Tempo estimado | Conceitos |
 | --- | --- | --- |
-| 2 de 3 | 1h | classe utilitária `static`, `static final`, invariante de classe, validação que depende de outro atributo |
+| 2 de 3 | 1h | classe utilitária, `static readonly`, invariante, validação que depende de outro atributo |
 
 ## Objetivo
 
-Até agora cada regra de validação que você escreveu olhava para **um** atributo de cada vez: idade
-tem faixa, nome não pode ser vazio. Aqui a coisa muda de patamar: a regra depende de **dois
-atributos ao mesmo tempo**. A temperatura mínima só é válida em relação à máxima, e a
-máxima só é válida em relação à mínima. E, como vimos no exemplo guiado deste módulo, essas regras
-vão morar numa classe `Validacoes` separada, com métodos `static`.
-
-Essa relação que precisa valer sempre tem nome: **invariante da classe**. É a promessa que o
-objeto faz sobre si mesmo e nunca pode quebrar, nem no construtor, nem em nenhum setter, nem
-depois de mil chamadas em qualquer ordem.
+Até agora cada regra olhava para **um** atributo de cada vez. Aqui a coisa muda de patamar: a mínima só é válida em relação à máxima, e a máxima só é válida em relação à mínima. Uma relação que precisa valer sempre se chama **invariante da classe**: a promessa que o objeto nunca quebra, nem no construtor, nem num setter, nem depois de mil chamadas em qualquer ordem.
 
 ## Requisitos
 
-### Classe Termostato (pacote `model`)
+### Classe Validacoes (pasta `util/`)
 
-Constantes (use `static final`, com nome em MAIUSCULAS):
+Constantes (`static readonly`):
 
-- `MINIMA_ABSOLUTA = -50` e `MAXIMA_ABSOLUTA = 60`: nenhum valor pode sair desta faixa, nunca.
+- `MINIMA_ABSOLUTA = -50` e `MAXIMA_ABSOLUTA = 60`
 
-Atributos (todos privados):
+Métodos (todos `static`, sem guardar estado):
 
-- `temperaturaMinima` (int), piso configurado pelo usuário
-- `temperaturaMaxima` (int), teto configurado pelo usuário
-- `temperaturaAtual` (int), temperatura que o ambiente está marcando agora
+- `dentroDaFaixaAbsoluta(temperatura: number): boolean`: número inteiro entre os dois limites.
+- `faixaValida(minima: number, maxima: number): boolean`: a mínima é **menor** que a máxima.
+- `valorNaFaixa(valor: number, minima: number, maxima: number): boolean`: o valor está entre as duas.
 
-Os três invariantes que o objeto deve garantir **o tempo todo**:
+### Classe Termostato (pasta `model/`)
 
-1. Toda temperatura fica entre `MINIMA_ABSOLUTA` e `MAXIMA_ABSOLUTA`.
-2. `temperaturaMinima` é sempre **menor** que `temperaturaMaxima` (nunca igual).
-3. `temperaturaAtual` fica sempre entre `temperaturaMinima` e `temperaturaMaxima`.
+Campos `private`: `_minima`, `_maxima` e `_atual`, todos `number`. Valores seguros de partida: 16, 28 e 22.
+
+Os três invariantes que o objeto garante **o tempo todo**:
+
+1. Mínima e máxima ficam entre os limites absolutos.
+2. A mínima é sempre menor que a máxima.
+3. A atual fica sempre entre a mínima e a máxima.
 
 Construtor:
 
-- Recebe mínima, máxima e atual, nesta ordem, e valida o trio.
-- Se algo for recusado, o objeto ainda assim nasce válido: escolha valores de partida seguros e
-  documente sua escolha em um comentário.
+- Recebe mínima, máxima e atual, nesta ordem.
+- Valida o **par** mínima e máxima junto. Se for recusado, avisa e mantém os valores de partida.
+- Se a atual for recusada, avisa e usa o meio da faixa, arredondado com `Math.round`.
 
-Métodos:
+Acessores e métodos:
 
-- Getters para os três atributos.
-- `setTemperaturaMinima(int)`: recusa se invadir a máxima atual ou sair da faixa absoluta.
-- `setTemperaturaMaxima(int)`: recusa se invadir a mínima atual ou sair da faixa absoluta.
-- `aquecer(int graus)`: só aceita `graus` positivo e recusa se o resultado passar da máxima.
-- `resfriar(int graus)`: só aceita `graus` positivo e recusa se o resultado ficar abaixo da mínima.
-- `estaConfortavel()`: devolve `true` se a atual estiver entre 18 e 24 graus.
-- `toString()` sobrescrito.
+- Getters para os três.
+- `set minima` e `set maxima`: recusam valor fora dos limites absolutos ou que invada o outro lado. Se a nova faixa deixar a atual de fora, ajuste a atual para a borda e avise.
+- `aquecer(graus: number)` e `resfriar(graus: number)`: só aceitam inteiro positivo e recusam o que sairia da faixa.
+- `estaConfortavel(): boolean`: a atual está entre 18 e 24 graus (duas constantes `private static readonly`).
+- `toString()`.
 
-### Classe Validacoes (pacote `util`)
+> **A pergunta que vale o exercício:** `set minima` recebe um número só. Como ele decide, se a regra depende da máxima? Ele pergunta a `Validacoes` usando o valor novo **junto com** o que o objeto já tem: `Validacoes.faixaValida(novaMinima, this._maxima)`. Guardar o estado é trabalho do objeto. Conhecer a regra é trabalho da classe utilitária.
 
-- `dentroDaFaixaAbsoluta(int temperatura)`: a regra 1.
-- `faixaValida(int minima, int maxima)`: a regra 2. Repare que este método recebe **dois**
-  parâmetros: a regra fala sobre o par, não sobre um valor solto.
-- `valorNaFaixa(int valor, int minima, int maxima)`: a regra 3.
+### Programa TesteTermostato (pasta `app/`)
 
-Todos `static`, todos sem guardar estado.
-
-> **A pergunta que vale o exercício:** `setTemperaturaMinima` recebe só um número. Como ele decide
-> se esse número é válido, se a regra depende da máxima? Resposta: ele pergunta a `Validacoes`
-> usando o valor novo **junto com** o valor que o objeto já tem: `faixaValida(nova, this.temperaturaMaxima)`.
-> Guardar o estado é trabalho do objeto; conhecer a regra é trabalho da classe utilitária.
-
-### Classe TesteTermostato (pacote `app`)
-
-Roteiro de ataque:
-
-1. Crie um termostato válido (ex.: mínima 16, máxima 28, atual 22) e imprima.
-2. Tente `setTemperaturaMinima(30)`: invadiria a máxima. Deve recusar.
-3. Tente `setTemperaturaMaxima(10)`: invadiria a mínima. Deve recusar.
-4. Tente `setTemperaturaMinima(-80)`: fora da faixa absoluta. Deve recusar.
-5. Aqueça 3 graus (deve funcionar) e depois aqueça 50 (deve recusar).
-6. Resfrie 20 graus de uma vez (deve recusar, ficaria abaixo da mínima).
-7. Tente `aquecer(-5)`: aquecer com número negativo é resfriar disfarçado. Deve recusar.
-8. Crie um termostato com o trio invertido (`new Termostato(40, 10, 100)`) e imprima: ele deve
-   nascer válido mesmo assim.
-9. Imprima o objeto do passo 1 no final e confira: os três invariantes continuam de pé.
+1. Crie um termostato com 16, 28 e 22 e imprima.
+2. Tente `minima = 30` (invadiria a máxima).
+3. Tente `maxima = 10` (invadiria a mínima).
+4. Tente `minima = -80` (fora do limite absoluto).
+5. Aqueça 3 graus (funciona) e depois 50 (recusa).
+6. Resfrie 20 graus de uma vez (recusa).
+7. Tente `aquecer(-5)`: seria resfriar disfarçado.
+8. Crie `new Termostato(40, 10, 100)` e imprima: ele nasce válido mesmo assim.
+9. Imprima o objeto do passo 1 e confira os três invariantes.
 
 ## Estrutura de pastas
 
 ```text
-model/
-  Termostato.java
-util/
-  Validacoes.java
-app/
-  TesteTermostato.java
+minhas-solucoes/modulo-07/ex02/
+  util/
+    Validacoes.ts
+  model/
+    Termostato.ts
+  app/
+    TesteTermostato.ts
 ```
 
-## Exemplo de saída (trecho)
+## Exemplo de saída
 
 ```text
 Termostato [minima=16, maxima=28, atual=22, confortavel=true]
@@ -102,23 +82,30 @@ Erro: temperatura fora da faixa permitida (-50 a 60).
 Aquecido para 25 graus.
 Erro: aquecer 50 graus passaria da maxima (28).
 Erro: resfriar 20 graus ficaria abaixo da minima (16).
-Erro: informe um numero positivo de graus.
+Erro: informe um numero inteiro positivo de graus.
+Erro: faixa invalida no construtor, usando 16 a 28.
+Erro: temperatura atual fora da faixa, ajustada para 22.
+Termostato [minima=16, maxima=28, atual=22, confortavel=true]
 Termostato [minima=16, maxima=28, atual=25, confortavel=false]
 ```
 
 ## Critérios de aceitação
 
-- [ ] Nenhuma sequência de chamadas, em nenhuma ordem, quebra os três invariantes
-- [ ] `MINIMA_ABSOLUTA` e `MAXIMA_ABSOLUTA` são `static final`, não existe `-50` solto no código
-- [ ] `setTemperaturaMinima` consulta a máxima atual para decidir (e vice-versa)
+- [ ] `npx tsc --noEmit` passa sem erros e o programa executa com `node`
+- [ ] Nenhuma sequência de chamadas quebra os três invariantes
+- [ ] Os números `-50` e `60` aparecem uma única vez no código
+- [ ] `set minima` consulta a máxima atual, e `set maxima` consulta a mínima
 - [ ] `aquecer(-5)` é recusado, e não tratado como resfriamento
 - [ ] O construtor produz um objeto válido mesmo recebendo um trio impossível
-- [ ] Cada regra existe em um só lugar: os setters não repetem o `if` da faixa absoluta
+
+## Dica
+
+Escreva primeiro os três métodos de `Validacoes` e teste cada um sozinho. Depois o `Termostato` só precisa fazer as perguntas certas.
 
 ## Para pensar (traga para a aula)
 
-O construtor recebeu dados impossíveis e você o obrigou a produzir um objeto válido mesmo assim,
-inventando valores de partida. Isso é honesto? Um programa que pede 40 de mínima e recebe 16
-calado pode enganar quem o usa. A alternativa seria **recusar a criação do objeto**, mas para isso
-precisamos de uma ferramenta que ainda não temos. Ela chega no
-[módulo 14 — Exceções](../../modulo-15-excecoes/).
+O construtor recebeu dados impossíveis e entregou um objeto válido com valores que ninguém pediu. Isso é honesto? A alternativa seria **recusar a criação**, mas falta uma ferramenta que você ainda vai conhecer no [módulo 15](../../modulo-15-excecoes/).
+
+---
+
+Gabarito: [gabaritos/modulo-07/ex02-termostato/](../../gabaritos/modulo-07/ex02-termostato/), depois de tentar, não antes.

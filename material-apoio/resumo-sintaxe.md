@@ -2,7 +2,7 @@
 
 Consulta rápida da sintaxe usada nos módulos, na ordem em que aparece. Para os conceitos, veja o [GLOSSARIO](../GLOSSARIO.md); aqui é só o "como se escreve".
 
-> Esta cola cobre os módulos **00 a 06**, já convertidos. As seções dos demais módulos entram aqui conforme cada módulo for convertido.
+> Esta cola cobre os módulos **00 a 07**, já convertidos. As seções dos demais módulos entram aqui conforme cada módulo for convertido.
 
 ## Verificar e executar (módulo 00)
 
@@ -240,7 +240,32 @@ export class Pessoa {
 
 `NaN < 0` e `NaN > 150` são ambos `false`: só comparar limites deixa o `NaN` passar.
 
-## Quando o `tsc` reclama (módulos 00 a 06)
+## static, constantes e `as const` (módulo 07)
+
+```ts
+export class Validacoes {
+    static readonly IDADE_MAXIMA = 150;      // Constante da classe
+    private static _total: number = 0;       // Estado compartilhado
+
+    private constructor() {}                 // Classe utilitária
+
+    static idadeValida(idade: number): boolean {
+        return idade <= Validacoes.IDADE_MAXIMA;   // Nome da classe, não "this"
+    }
+}
+Validacoes.idadeValida(30);                  // Sem new
+```
+
+```ts
+export const PLANO = { BASICO: "Basico", PREMIUM: "Premium" } as const;
+export type Plano = (typeof PLANO)[keyof typeof PLANO];   // "Basico" | "Premium"
+
+function planoValido(texto: string): texto is Plano {     // Guarda de tipo
+    return texto === PLANO.BASICO || texto === PLANO.PREMIUM;
+}
+```
+
+## Quando o `tsc` reclama (módulos 00 a 07)
 
 | Código | Mensagem (resumo) | Causa comum |
 | --- | --- | --- |
@@ -275,4 +300,4 @@ Já `TS2540` (escrever numa propriedade só de leitura) e `TS2564` (campo sem va
 
 ## Seções dos próximos módulos
 
-`static`, coleções, entrada de dados, igualdade, herança, polimorfismo, abstração, interfaces e exceções serão adicionados conforme os módulos 07 a 15 forem convertidos.
+Coleções, entrada de dados, igualdade, herança, polimorfismo, abstração, interfaces e exceções serão adicionados conforme os módulos 08 a 15 forem convertidos.

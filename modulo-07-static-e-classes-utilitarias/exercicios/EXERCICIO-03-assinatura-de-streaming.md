@@ -2,70 +2,94 @@
 
 | Nível | Tempo estimado | Conceitos |
 | --- | --- | --- |
-| 3 de 3 | 1h | `this(...)` encadeado em mais de dois níveis, `static final`, classe utilitária junto com sobrecarga |
+| 3 de 3 | 1h | `as const`, guarda de tipo, valores padrão que usam outros valores, contador `static` |
 
 ## Objetivo
 
-No exemplo do módulo, um construtor chamava o outro uma vez só (o de 2 parâmetros chamava direto o de 3). Aqui você vai encadear em **três níveis**: o construtor sem parâmetros chama o de um parâmetro, que chama o completo. E a classe utilitária, dessa vez, não só valida: ela também calcula um valor padrão.
+Criar assinaturas de vários jeitos com **um construtor só**, sem repetir nenhum valor padrão, e proteger um conjunto fechado de planos contra textos que vêm de fora.
 
 ## Requisitos
 
-### Classe ValidacoesAssinatura (pacote `util`)
+### Planos (pasta `types/`, arquivo `Plano.ts`)
 
-- `static boolean planoValido(String plano)`: `true` só para `"Basico"`, `"Padrao"` ou `"Premium"` (exatamente esses textos).
-- `static double precoPadraoDoPlano(String plano)`: devolve `19.90` para `"Basico"`, `29.90` para `"Padrao"`, `44.90` para `"Premium"`, e `29.90` (o preço do Padrão) para qualquer outro texto.
-- Construtor privado.
+- Objeto `PLANO` com `as const`: `BASICO: "Basico"`, `PADRAO: "Padrao"` e `PREMIUM: "Premium"`.
+- Tipo `Plano` com os valores do objeto.
 
-### Classe Assinatura (pacote `model`)
+### Classe ValidacoesAssinatura (pasta `util/`)
 
-Constante:
+- `static planoValido(texto: string): texto is Plano`: `true` só para os três planos.
+- `static precoPadraoDoPlano(plano: string): number`: `19.9` para o Básico, `44.9` para o Premium e `29.9` para o Padrão ou qualquer outro texto.
+- `private constructor`.
 
-- `static final int DIAS_TESTE_PADRAO = 7;`
+### Classe Assinatura (pasta `model/`)
 
-Atributos:
+Membros da classe:
 
-- `plano` (String)
-- `precoMensal` (double)
-- `diasTesteGratis` (int)
+- `static readonly DIAS_TESTE_PADRAO: number = 7`
+- Um contador `private static`, consultado por `static get totalCriadas()`.
 
-Construtores (encadeados; preste atenção em quem chama quem):
+Campos:
 
-- `Assinatura(String plano, double precoMensal, int diasTesteGratis)`: o construtor completo. Se `plano` não for válido (use `ValidacoesAssinatura.planoValido`), troque para `"Padrao"` e avise. Atribui os três atributos diretamente (este é o único construtor que não usa `this(...)`, os outros dois chamam ele, direta ou indiretamente).
-- `Assinatura(String plano)`: chama `this(plano, ValidacoesAssinatura.precoPadraoDoPlano(plano), DIAS_TESTE_PADRAO)`.
-- `Assinatura()`: chama `this("Padrao")` (que por sua vez chama o construtor completo). Ou seja: `Assinatura()` → `Assinatura(String)` → `Assinatura(String, double, int)`, uma cadeia de três.
+- `_plano` (`Plano`), valor de partida `PLANO.PADRAO`
+- `_precoMensal` (`number`)
+- `_diasTesteGratis` (`number`)
 
-Métodos:
+Construtor, com três parâmetros opcionais:
 
-- `toString()` sobrescrito.
+- `plano: string`, com padrão `PLANO.PADRAO`. É `string` porque o valor pode vir de fora.
+- `precoMensal`, com padrão igual ao preço do plano recebido.
+- `diasTesteGratis`, com padrão igual a `DIAS_TESTE_PADRAO`.
 
-### Classe TesteAssinatura (pacote `app`)
+Plano inválido: avise e fique com o Padrão. O preço e os dias recebidos são respeitados.
 
-1. Crie `new Assinatura("Premium", 39.90, 14)` (construtor completo, com valores customizados) e exiba.
-2. Crie `new Assinatura("Basico")` (deve pegar o preço padrão do Básico e 7 dias de teste) e exiba.
-3. Crie `new Assinatura()` (deve virar Padrão, 29.90, 7 dias) e exiba.
-4. Crie `new Assinatura("Vip", 99.0, 30)` (plano inválido) e exiba, confirmando que o plano virou `"Padrao"`.
-5. Num comentário, desenhe a cadeia de chamadas do passo 3: qual construtor chama qual, em ordem.
+Método:
+
+- `toString()`, com o preço em 2 casas decimais.
+
+### Programa TesteAssinatura (pasta `app/`)
+
+1. Crie uma Premium com preço 39.9 e 14 dias, e exiba.
+2. Crie uma Básica informando só o plano, e exiba.
+3. Crie uma sem informar nada, e exiba.
+4. Crie `new Assinatura("Vip", 99, 30)` e exiba.
+5. Imprima o total de assinaturas criadas.
+
+## Estrutura de pastas
+
+```text
+minhas-solucoes/modulo-07/ex03/
+  types/
+    Plano.ts
+  util/
+    ValidacoesAssinatura.ts
+  model/
+    Assinatura.ts
+  app/
+    TesteAssinatura.ts
+```
 
 ## Exemplo de saída
 
 ```text
-Assinatura [plano=Premium, precoMensal=39.9, diasTesteGratis=14]
-Assinatura [plano=Basico, precoMensal=19.9, diasTesteGratis=7]
-Assinatura [plano=Padrao, precoMensal=29.9, diasTesteGratis=7]
+Assinatura [plano=Premium, precoMensal=39.90, diasTesteGratis=14]
+Assinatura [plano=Basico, precoMensal=19.90, diasTesteGratis=7]
+Assinatura [plano=Padrao, precoMensal=29.90, diasTesteGratis=7]
 Erro: plano "Vip" invalido, usando Padrao.
-Assinatura [plano=Padrao, precoMensal=99.0, diasTesteGratis=30]
+Assinatura [plano=Padrao, precoMensal=99.00, diasTesteGratis=30]
+Assinaturas criadas: 4
 ```
 
 ## Critérios de aceitação
 
-- [ ] Existe uma cadeia de `this(...)` com 3 níveis: `Assinatura()` → `Assinatura(String)` → construtor completo
-- [ ] `DIAS_TESTE_PADRAO` é `static final` e é usado (não existe `7` solto repetido)
-- [ ] `ValidacoesAssinatura` não guarda estado e tem construtor privado
-- [ ] Plano inválido no construtor completo vira `"Padrao"`, mas o `precoMensal` e `diasTesteGratis` recebidos são respeitados (não são sobrescritos, só o plano muda)
+- [ ] `npx tsc --noEmit` passa sem erros e o programa executa com `node`
+- [ ] A classe tem um único `constructor`
+- [ ] O número `7` aparece uma única vez no código
+- [ ] `_plano` é do tipo `Plano`, e só recebe o texto depois da guarda de tipo
+- [ ] Com plano inválido, o preço e os dias informados continuam valendo
 
 ## Dica
 
-`this(...)` só pode ser a PRIMEIRA linha de um construtor. Se você quiser validar `plano` e DEPOIS chamar outro construtor, a validação precisa acontecer dentro do construtor que é o "final" da cadeia (o completo), não no meio.
+O valor padrão de um parâmetro pode usar um parâmetro que veio **antes** dele (módulo 04), e pode ser o resultado de um método `static`.
 
 ---
 

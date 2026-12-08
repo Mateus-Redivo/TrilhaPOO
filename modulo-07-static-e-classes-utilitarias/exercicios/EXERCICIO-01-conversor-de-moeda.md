@@ -2,7 +2,7 @@
 
 | Nível | Tempo estimado | Conceitos |
 | --- | --- | --- |
-| 1 de 3 | 45 min | classe utilitária `static`, `static final`, método static chamado de dentro de outra classe |
+| 1 de 3 | 45 min | classe utilitária, `static readonly`, método `static` usado por outra classe |
 
 ## Objetivo
 
@@ -10,19 +10,19 @@ Praticar uma classe utilitária de conversão, usada por uma classe de domínio.
 
 ## Requisitos
 
-### Classe Cambio (pacote `util`)
+### Classe Cambio (pasta `util/`)
 
-- Constante `static final double TAXA_DOLAR = 5.20;` (cotação fixa, só para o exercício).
-- `static double paraReais(double valorEmDolares)`: retorna `valorEmDolares * TAXA_DOLAR`.
-- `static double paraDolares(double valorEmReais)`: retorna `valorEmReais / TAXA_DOLAR`.
-- Construtor privado (é uma classe utilitária, ninguém deveria instanciá-la).
+- Constante `static readonly TAXA_DOLAR = 5.2` (cotação fixa, só para o exercício).
+- `static paraReais(valorEmDolares: number): number`: multiplica pela taxa.
+- `static paraDolares(valorEmReais: number): number`: divide pela taxa.
+- `private constructor`: ninguém deve criar um objeto `Cambio`.
 
-### Classe ProdutoImportado (pacote `model`)
+### Classe ProdutoImportado (pasta `model/`)
 
-Atributos:
+Campos:
 
-- `nome` (String)
-- `precoEmDolares` (double)
+- `_nome` (`string`)
+- `_precoEmDolares` (`number`)
 
 Construtor:
 
@@ -30,32 +30,45 @@ Construtor:
 
 Métodos:
 
-- `exibirPrecoConvertido()`: imprime o nome, o preço em dólares, e o preço convertido para reais (chamando `Cambio.paraReais(...)`).
+- `exibirPrecoConvertido()`: imprime o nome, o preço em dólares e o preço em reais, os dois com 2 casas decimais. A conversão vem de `Cambio.paraReais(...)`.
 
-### Classe TesteConversor (pacote `app`)
+### Programa TesteConversor (pasta `app/`)
 
-1. Crie dois `ProdutoImportado` com preços diferentes em dólares.
-2. Chame `exibirPrecoConvertido()` dos dois.
-3. Sem criar nenhum objeto `Cambio` (lembre-se: o construtor é privado), converta um valor solto de reais para dólares, chamando `Cambio.paraDolares(...)` diretamente.
+1. Crie dois produtos: um fone por 45 dólares e um teclado por 89.9.
+2. Chame `exibirPrecoConvertido()` nos dois.
+3. Converta 100 reais para dólares chamando `Cambio.paraDolares(...)` direto, sem objeto.
+
+## Estrutura de pastas
+
+```text
+minhas-solucoes/modulo-07/ex01/
+  util/
+    Cambio.ts
+  model/
+    ProdutoImportado.ts
+  app/
+    TesteConversor.ts
+```
 
 ## Exemplo de saída
 
 ```text
-Fone de Ouvido: US$ 45.0 (R$ 234.0)
-Teclado Mecanico: US$ 89.9 (R$ 467.48)
-100.0 reais equivalem a 19.23076923076923 dolares
+Fone de Ouvido: US$ 45.00 (R$ 234.00)
+Teclado Mecanico: US$ 89.90 (R$ 467.48)
+R$ 100.00 equivalem a US$ 19.23
 ```
 
 ## Critérios de aceitação
 
-- [ ] `Cambio` não tem nenhum atributo de instância (só a constante `static final`)
-- [ ] `TAXA_DOLAR` é usada dentro de `paraReais` e `paraDolares`; não existe `5.20` solto repetido em outro lugar
-- [ ] `ProdutoImportado.exibirPrecoConvertido()` chama `Cambio.paraReais(...)` em vez de repetir a conta
-- [ ] `Cambio.paraDolares(...)` é chamado sem nenhum `new Cambio()` em lugar nenhum
+- [ ] `npx tsc --noEmit` passa sem erros e o programa executa com `node`
+- [ ] `Cambio` não tem nenhum campo de instância
+- [ ] O número `5.2` aparece uma única vez no código
+- [ ] `ProdutoImportado` chama `Cambio.paraReais(...)` em vez de repetir a conta
+- [ ] Não existe `new Cambio()` em lugar nenhum
 
 ## Dica
 
-Se o compilador reclamar de "Cambio() has private access", é o construtor privado funcionando como deveria: você não precisa (e não deve) criar um objeto `Cambio` para usar os métodos `static`.
+Se o `tsc` reclamar que o construtor é privado (`TS2673`), é a proteção funcionando. Os métodos `static` são chamados pelo nome da classe.
 
 ---
 

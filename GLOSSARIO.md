@@ -10,6 +10,8 @@ Os termos estão em ordem alfabética, e a marca no fim de cada verbete diz em q
 
 **Abstração**: o pilar de "modelar só o que importa" para o problema. Na classe `Aluno` de uma academia, guardamos nome, idade e plano, e ignoramos a cor dos olhos. *(Módulo 02)*
 
+**`as const`**: pede ao `tsc` que trate os valores de um objeto como fixos, cada um com seu próprio tipo literal. Usado para representar um conjunto fechado de valores. *(Módulo 07)*
+
 **Atributo**: uma variável que pertence ao objeto e guarda o estado dele, declarada com seu tipo no topo da classe. `nome` e `idade` são atributos de `Pessoa`. *(Módulo 03)*
 
 ## C
@@ -17,6 +19,8 @@ Os termos estão em ordem alfabética, e a marca no fim de cada verbete diz em q
 **Classe**: o molde que define quais dados e comportamentos os objetos daquele tipo terão. Ao criar a classe `Pessoa`, você ganha também um tipo com o mesmo nome. *(Módulo 03)*
 
 **Classe abstrata**: classe marcada com `abstract`, que não pode ser criada com `new` e existe para ser mãe de outras. Pode ter métodos sem corpo, que as filhas são obrigadas a implementar. *(Módulo 13)*
+
+**Classe utilitária**: classe que só tem membros `static` e um `private constructor`, usada para agrupar funções e constantes relacionadas. *(Módulo 07)*
 
 **Construtor**: o método chamado na hora do `new`, responsável por inicializar o objeto. Em TypeScript tem sempre o nome `constructor` e não declara tipo de retorno. *(Módulo 03)*
 
@@ -31,6 +35,8 @@ Os termos estão em ordem alfabética, e a marca no fim de cada verbete diz em q
 ## G
 
 **Getter e Setter**: acessores escritos com `get` e `set`, que de fora parecem um atributo (`pessoa.nome`) mas executam um método. Um `get` sem `set` cria uma propriedade só de leitura. *(Módulo 05)*
+
+**Guarda de tipo**: função com retorno `valor is Tipo`. Quando devolve `true`, o `tsc` passa a tratar o valor como aquele tipo. *(Módulo 07)*
 
 ## H
 
@@ -85,6 +91,8 @@ Os termos estão em ordem alfabética, e a marca no fim de cada verbete diz em q
 **Sobrescrita (override)**: a classe filha fornece uma nova implementação para um método herdado. Marcamos com a palavra `override`, e o `tsc` confere que o método existe na mãe. *(Módulo 11)*
 
 **`static`**: marca membros que pertencem à classe, e não a cada objeto. Aparece nos métodos de fábrica do módulo 04 e é aprofundado no módulo 07. *(Módulo 04)*
+
+**`static readonly`**: constante da classe. O `tsc` impede reatribuí-la, mas a proteção desaparece na execução. *(Módulo 07)*
 
 **`super`**: dentro da classe filha, referencia a classe mãe. `super(...)` chama o construtor dela e vem antes de qualquer uso de `this`. *(Módulo 11)*
 

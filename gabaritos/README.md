@@ -39,7 +39,8 @@ Exercícios de leitura/análise (sem código para escrever do zero) têm gabarit
 | [04 — Construtores e sobrecarga](../modulo-04-construtores-e-sobrecarga/) | [ex01-retangulo](modulo-04/ex01-retangulo/) · [ex02-pedido-de-pizza](modulo-04/ex02-pedido-de-pizza/) · [ex03-desconto](modulo-04/ex03-desconto/) |
 | [05 — Encapsulamento](../modulo-05-encapsulamento/) | [ex01-produto](modulo-05/ex01-produto/) · [ex02-biblioteca](modulo-05/ex02-biblioteca/) · [ex03-temperatura](modulo-05/ex03-temperatura/) |
 | [06 — Validação e integridade](../modulo-06-validacao-e-integridade/) | [ex01-conta-de-jogador](modulo-06/ex01-conta-de-jogador/) · [ex02-loja](modulo-06/ex02-loja/) · [ex03-tanque-de-combustivel](modulo-06/ex03-tanque-de-combustivel/) |
-| 07 a 18 | Em construção: os gabaritos das pastas `modulo-07` a `modulo-17` são provisórios e ficam prontos junto com seus módulos. O módulo 18 (projeto integrador) não tem gabarito, de propósito. |
+| [07 — static e classes utilitárias](../modulo-07-static-e-classes-utilitarias/) | [ex01-conversor-de-moeda](modulo-07/ex01-conversor-de-moeda/) · [ex02-termostato](modulo-07/ex02-termostato/) · [ex03-assinatura-de-streaming](modulo-07/ex03-assinatura-de-streaming/) |
+| 08 a 18 | Em construção: os gabaritos das pastas `modulo-08` a `modulo-17` são provisórios e ficam prontos junto com seus módulos. O módulo 18 (projeto integrador) não tem gabarito, de propósito. |
 
 Todo módulo de conteúdo tem exatamente 3 exercícios, em ordem crescente de dificuldade (fixação → aplicação → desafio). O módulo 18 não tem exercícios próprios: ele é, inteiro, o exercício final.
 
