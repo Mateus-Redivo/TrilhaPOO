@@ -6,116 +6,83 @@
 
 ## Objetivo
 
-O exercício mais completo até aqui: uma hierarquia com classe abstrata, métodos sobrecarregados E sobrescritos, fechando com uma folha de pagamento 100% polimórfica.
+Juntar o bloco inteiro numa folha de pagamento que não pergunta o cargo de ninguém.
 
 ## Requisitos
 
-### Classe abstrata Funcionario (pacote `model`)
+### Classe abstrata Funcionario (pasta `model/`)
 
-Atributos protegidos:
+- `readonly nome`, salário base `protected`, departamento privado com `get`.
+- `abstract get cargo()`, `abstract salario()` e `abstract bonus()`.
+- `promover(novoDepartamento?: string)`: com departamento, muda; sem, promove no mesmo.
+- `exibirInfo()`.
 
-- `nome` (String)
-- `salarioBase` (double)
-- `departamento` (String)
-- `ativo` (boolean), valor inicial `true`
+### Classe Vendedor (pasta `model/`)
 
-Construtor:
+- Recebe também a comissão (0.05 é 5%). Vendas começam em zero.
+- Salário: base mais vendas vezes comissão.
+- Bônus: 10% das vendas quando passam de 10000, senão zero.
+- `registrarVenda` com sobrecarga: `(valor: number, cliente?: string)` e `(valores: number[])`.
 
-- Receba `nome`, `salarioBase` e `departamento`.
+### Classe Gerente (pasta `model/`)
 
-Métodos abstratos:
+- Recebe também o tamanho da equipe.
+- Salário: base vezes 1,5.
+- Bônus: 20% da base com 5 pessoas ou mais, senão 10%.
+- `definirMeta(valor, meses)`: sem valor, a meta é 10000 por pessoa da equipe; sem meses, é 1.
 
-- `calcularSalario()`: retorna `double` com o salário final
-- `calcularBonus()`: retorna `double` com o bônus
+### Programa TesteFuncionarios (pasta `app/`)
 
-Métodos concretos:
-
-- `promover(String novoDepartamento)`: altera o departamento e imprime mensagem
-- `promover()`: SOBRECARGA, promove sem mudar de departamento
-- `exibirInfo()`: mostra as informações básicas (pode ser sobrescrito)
-- `demitir()`: altera `ativo` para `false` e imprime mensagem
-- Getters: `getNome()`, `getSalarioBase()`, `getDepartamento()`, `isAtivo()`
-
-### Classe Vendedor (pacote `model`, herda de Funcionario)
-
-Atributos privados:
-
-- `vendas` (double), total de vendas do mês, inicia em 0.0
-- `comissao` (double), percentual (ex.: 0.05 = 5%)
-
-Construtor: recebe `nome`, `salarioBase`, `departamento` e `comissao`.
-
-Sobrescritas (com `@Override`):
-
-- `calcularSalario()`: `salarioBase + (vendas * comissao)`
-- `calcularBonus()`: 10% do total de vendas se `vendas > 10000`, senão 0
-- `exibirInfo()`: chama a versão da mãe e acrescenta vendas e comissão
-
-Sobrecargas:
-
-- `registrarVenda(double valor)`
-- `registrarVenda(double valor, String cliente)`: registra e imprime o cliente
-- `registrarVenda(double[] valores)`: registra várias de uma vez
-
-Getters: `getVendas()`, `getComissao()`.
-
-### Classe Gerente (pacote `model`, herda de Funcionario)
-
-Atributos privados:
-
-- `equipe` (int), tamanho da equipe
-- `metaMensal` (double), padrão 50000.0
-
-Construtor: recebe `nome`, `salarioBase`, `departamento` e `equipe`.
-
-Sobrescritas:
-
-- `calcularSalario()`: `salarioBase * 1.5`
-- `calcularBonus()`: `salarioBase * 0.2` se `equipe >= 5`, senão `salarioBase * 0.1`
-- `exibirInfo()`: chama a versão da mãe e acrescenta equipe e meta
-
-Sobrecargas:
-
-- `definirMeta(double novaMeta)`
-- `definirMeta(double novaMeta, int meses)`
-- `definirMeta()`: meta automática baseada no tamanho da equipe
-
-Getters: `getEquipe()`, `getMetaMensal()`.
-
-### Classe TesteFuncionarios (pacote `app`)
-
-Parte A (sobrecarga):
-
-1. Teste os dois `promover()` de um funcionário.
-2. Teste os três `registrarVenda()` do Vendedor.
-3. Teste os três `definirMeta()` do Gerente.
-
-Parte B (sobrescrita e polimorfismo):
-
-1. Crie um array (ou lista) de `Funcionario` contendo Vendedores e Gerentes.
-2. Em UM único laço, chame `calcularSalario()` e `calcularBonus()` de cada um.
-3. Calcule a folha de pagamento total da empresa.
-4. Num comentário, explique como o Java escolheu o método certo em cada volta do laço.
+1. Crie Ana, vendedora (3000, "Vendas", 0.05), e Carlos, gerente (8000, "Vendas", 6).
+2. Use as duas formas de `promover`, as três vendas (4000; 2500 para um cliente; a lista 3000 e 3800) e as três formas de `definirMeta`.
+3. Percorra um `Funcionario[]`, mostrando salário e bônus e somando o custo total.
 
 ## Estrutura de pastas
 
 ```text
-model/
-  Funcionario.java   (abstrata)
-  Vendedor.java
-  Gerente.java
-app/
-  TesteFuncionarios.java
+minhas-solucoes/modulo-13/ex03/
+  model/
+    Funcionario.ts
+    Vendedor.ts
+    Gerente.ts
+  app/
+    TesteFuncionarios.ts
+```
+
+## Exemplo de saída
+
+```text
+--- Mais de um jeito de chamar ---
+Ana foi promovido(a) para o departamento: Vendas Premium
+Ana foi promovido(a) no mesmo departamento: Vendas Premium
+Venda de R$ 4000.00
+Venda de R$ 2500.00 para Mercado Central
+Venda de R$ 3000.00
+Venda de R$ 3800.00
+Meta de Carlos: R$ 80000.00 em 1 mes(es)
+Meta de Carlos: R$ 200000.00 em 3 mes(es)
+Meta de Carlos: R$ 60000.00 em 1 mes(es)
+
+--- Folha de pagamento ---
+Ana | Vendedor | Vendas Premium
+  salario: R$ 3665.00 | bonus: R$ 1330.00
+Carlos | Gerente | Vendas
+  salario: R$ 12000.00 | bonus: R$ 1600.00
+
+Custo total: R$ 18595.00
 ```
 
 ## Critérios de aceitação
 
-- [ ] `new Funcionario(...)` não compila (e você entende por quê)
-- [ ] As três sobrecargas de `registrarVenda` funcionam, inclusive a com array
-- [ ] O laço da Parte B usa SÓ o tipo `Funcionario`, nenhum `instanceof`, nenhum cast
-- [ ] A folha total soma salários + bônus corretamente
-- [ ] Comentário da Parte B item 4 responde com as palavras "tipo do objeto real"... ou equivalente
+- [ ] `npx tsc --noEmit` passa sem erros e o programa executa com `node`
+- [ ] `registrarVenda` tem duas assinaturas e um corpo
+- [ ] O laço da folha não usa `instanceof`
+- [ ] A soma de vendas está escrita num lugar só
 
-## Armadilha conhecida
+## Dica
 
-Se o seu laço precisar de `instanceof` para funcionar, algo está errado no desenho: os métodos abstratos existem exatamente para o laço NÃO precisar saber o tipo concreto.
+`Array.isArray(valores)` estreita o tipo entre `number` e `number[]`.
+
+---
+
+Gabarito: [gabaritos/modulo-13/ex03-funcionarios/](../../gabaritos/modulo-13/ex03-funcionarios/), depois de tentar, não antes.

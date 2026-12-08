@@ -1,6 +1,6 @@
 # Programação Orientada a Objetos com TypeScript
 
-> **Trilha em construção.** Os módulos **00 a 12** estão prontos. Os demais serão publicados aos poucos, na ordem.
+> **Trilha em construção.** Os módulos **00 a 13** estão prontos. Os demais serão publicados aos poucos, na ordem.
 
 Bem-vindo! Este repositório é a trilha oficial da disciplina de POO. Ele foi organizado como uma **sequência de módulos**: cada módulo é uma aula autocontida, com teoria, exemplo comentado, exercícios e um checklist para você saber se está pronto para avançar.
 
@@ -74,7 +74,7 @@ flowchart TD
 | [10](modulo-10-igualdade-de-objetos/) | Igualdade de objetos | Referências, `===`, comparação por identidade, `Map` por chave e tipagem estrutural | Pronto |
 | [11](modulo-11-heranca/) | Herança | `extends`, `super`, `override` e `protected` | Pronto |
 | [12](modulo-12-sobrescrita-e-polimorfismo/) | Sobrescrita e polimorfismo | Polimorfismo, ligação dinâmica, estreitamento com `instanceof` e união discriminada | Pronto |
-| [13](modulo-13-abstracao/) | Abstração | Classes e métodos abstratos | Em construção |
+| [13](modulo-13-abstracao/) | Abstração | `abstract`, programar contra o tipo geral e `reduce` | Pronto |
 | [14](modulo-14-interfaces/) | Interfaces | Contratos entre classes, `implements`, múltiplas interfaces | Em construção |
 | [15](modulo-15-excecoes/) | Exceções | `try/catch/finally`, `throw`, classes de erro personalizadas | Em construção |
 | [16](modulo-16-refatoracao/) | Refatoração | Extrair funções e classes, eliminar repetição, melhorar nomes | Em construção |

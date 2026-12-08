@@ -20,7 +20,7 @@ Os termos estão em ordem alfabética, e a marca no fim de cada verbete diz em q
 
 **Classe**: o molde que define quais dados e comportamentos os objetos daquele tipo terão. Ao criar a classe `Pessoa`, você ganha também um tipo com o mesmo nome. *(Módulo 03)*
 
-**Classe abstrata**: classe marcada com `abstract`, que não pode ser criada com `new` e existe para ser mãe de outras. Pode ter métodos sem corpo, que as filhas são obrigadas a implementar. *(Módulo 13)*
+**Classe abstrata**: classe que não pode ser instanciada e serve de base, podendo exigir métodos das filhas. *(Módulo 13)*
 
 **Classe mãe e classe filha**: a filha declara `extends` e recebe os campos e métodos da mãe, podendo acrescentar ou substituir. *(Módulo 11)*
 
@@ -80,6 +80,8 @@ Os termos estão em ordem alfabética, e a marca no fim de cada verbete diz em q
 
 **Método**: uma ação que o objeto sabe realizar, geralmente usando os próprios atributos. `calcularImc()` é um método de `Pessoa`. *(Módulo 03)*
 
+**Método abstrato**: assinatura sem corpo que toda filha concreta é obrigada a implementar. *(Módulo 13)*
+
 **Método estático de fábrica**: método `static` que monta e devolve um objeto da própria classe, com um nome que explica o que está sendo criado (`Desconto.fixo(15)`). Costuma ser combinado com um `private constructor`. *(Módulo 04)*
 
 **Modo estrito (`strict`)**: configuração do `tsc` que liga as verificações mais rígidas, como atributo sem valor inicial e uso indevido de `undefined`. Está ligado em toda a trilha. *(Módulo 00)*
@@ -105,6 +107,8 @@ Os termos estão em ordem alfabética, e a marca no fim de cada verbete diz em q
 **`protected`**: visível na própria classe e nas filhas. *(Módulo 11)*
 
 ## R
+
+**`reduce`**: percorre um array acumulando um único resultado. *(Módulo 13)*
 
 **Refatoração**: melhorar a estrutura interna do código sem mudar o comportamento, como extrair funções e classes, renomear e eliminar repetição. *(Módulo 16)*
 

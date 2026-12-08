@@ -1,101 +1,142 @@
-# Módulo 12 — Abstração
+# Módulo 13 — Abstração
 
-Pergunta: o que é "uma forma geométrica" de área...? Área de quê? A pergunta não faz sentido sem saber SE é círculo ou retângulo. `Forma` é um conceito, não uma coisa completa, e o Java tem um recurso exatamente para isso: classes e métodos abstratos.
+Qual é a área de "uma forma geométrica"? A pergunta não faz sentido sem saber se é um círculo ou um retângulo. `Forma` é um conceito, não uma coisa completa, e o TypeScript tem um recurso exatamente para isso: classes e membros abstratos.
 
 ## Objetivos de aprendizagem
 
 Ao final deste módulo você será capaz de:
 
-- [ ] Criar classes abstratas e métodos abstratos, e explicar quando usá-los
+- [ ] Declarar uma classe `abstract` com métodos e `get` abstratos
 - [ ] Explicar por que `new` numa classe abstrata não compila
-- [ ] Programar contra o tipo abstrato (`List<Forma>`) em vez do tipo concreto
+- [ ] Programar contra o tipo abstrato (`Forma[]`) em vez do concreto
+- [ ] Somar e comparar valores de uma lista com `reduce`
 
 ## Pré-requisitos
 
-[Módulo 11](../modulo-12-sobrescrita-e-polimorfismo/) concluído.
+[Módulo 12](../modulo-12-sobrescrita-e-polimorfismo/) concluído.
 
 ## Conceito
 
 ### Classe abstrata: o molde que não fabrica sozinho
 
-```java
-public abstract class Forma {
-    public abstract double calcularArea();   // sem corpo: cada filha implementa
+```ts
+export abstract class Forma {
+    abstract get nome(): string;   // Sem corpo: cada filha responde
+    abstract area(): number;
+
+    descricao(): string {          // Com corpo: todas herdam pronto
+        return `${this.nome} | area: ${this.area().toFixed(2)}`;
+    }
 }
 ```
 
-- `new Forma(...)` não compila. Só as filhas concretas podem ser instanciadas.
-- Todo método `abstract` é uma obrigação: `Circulo` e `Retangulo` DEVEM implementar `calcularArea()`, senão nem compilam.
-- A classe abstrata ainda pode ter métodos normais com corpo (como `exibirInfo()`), que as filhas herdam prontos.
+- `new Forma()` não compila. Só as filhas concretas podem ser instanciadas.
+- Cada membro `abstract` é uma obrigação: sem `area()`, a classe `Circulo` nem passa no `tsc`.
+- A filha implementa o membro. O `override` aqui é opcional para o `tsc`, mas o curso o escreve: se você errar o nome, o erro aparece na linha certa.
+- Um método concreto pode chamar um abstrato, porque na execução o objeto é sempre uma filha completa.
 
 ```mermaid
 classDiagram
     class Forma {
         <<abstract>>
-        #String nome
-        #String cor
-        +calcularArea()* double
-        +calcularPerimetro()* double
-        +pintar() void
-        +exibirInfo() void
+        +cor : string
+        +nome()* string
+        +area()* number
+        +perimetro()* number
+        +descricao() string
     }
     class Circulo {
-        -double raio
-        +calcularArea() double
-        +calcularPerimetro() double
+        +raio : number
+        +area() number
+        +perimetro() number
     }
     class Retangulo {
-        -double base
-        -double altura
-        +calcularArea() double
-        +calcularPerimetro() double
+        +largura : number
+        +altura : number
+        +area() number
+        +perimetro() number
     }
     Forma <|-- Circulo
     Forma <|-- Retangulo
 ```
 
-### Por que não deixar Forma concreta, com calcularArea() retornando 0?
+### Por que não devolver 0 na classe mãe?
 
-Você poderia escrever uma `Forma` normal, com `calcularArea()` retornando `0` por padrão, e deixar cada filha sobrescrever se quiser. O problema é que, se uma filha nova **esquecer** de sobrescrever, o programa compila e roda, só que devolve uma área errada, silenciosamente. Com `abstract`, esse erro vira um erro de **compilação**, pego antes de qualquer execução. Errar cedo é sempre mais barato.
+Seria possível deixar `Forma` concreta, com `area()` devolvendo `0`, e esperar que cada filha sobrescreva. Se uma filha nova **esquecer**, o programa roda e entrega uma área errada, em silêncio. Com `abstract`, o esquecimento vira erro antes de qualquer execução. Errar cedo é mais barato.
 
-### Abstração, de novo (agora com código)
+### Programar contra o conceito
 
-Você já viu "abstrair é decidir o que entra no modelo" no [módulo 01](../modulo-02-por-que-poo/). Aqui os dois lados se encontram: além de modelar só o que importa, abstrair também é **programar contra o conceito geral** (`Forma`) sem depender dos detalhes de cada caso (`Circulo`, `Retangulo`). Uma `List<Forma>` aceita qualquer forma futura sem precisar saber, hoje, quais formas vão existir.
+Um `Forma[]` aceita qualquer forma, inclusive as que ainda não existem. Quem percorre a lista conhece só o que `Forma` promete:
+
+```ts
+const areaTotal = formas.reduce((soma, forma) => soma + forma.area(), 0);
+```
+
+`reduce` percorre o array acumulando um resultado. A função recebe o acumulado e o item da vez; o segundo argumento (`0`) é o valor inicial.
+
+### Quem garante o abstract
+
+Como o `private`, o `abstract` é uma conferência do `tsc` e desaparece na execução. Por isso rodar `npx tsc --noEmit` antes do `node` faz parte do trabalho: sem ele, um `new Forma()` só apareceria como um erro estranho no meio do programa.
+
+| | Classe comum | Classe abstrata |
+| --- | --- | --- |
+| Aceita `new` | Sim | Não |
+| Métodos com corpo | Sim | Sim |
+| Métodos sem corpo | Não | Sim, marcados `abstract` |
 
 ## Exemplo guiado
 
-- [model/Forma.java](exemplo/model/Forma.java): abstrata, com dois métodos abstratos e dois concretos.
-- [model/Circulo.java](exemplo/model/Circulo.java) e [model/Retangulo.java](exemplo/model/Retangulo.java): implementam os métodos abstratos, cada uma com sua fórmula.
-- [app/TesteFormas.java](exemplo/app/TesteFormas.java): array de `Forma` misturando os dois tipos.
+O código está em [exemplo/](exemplo/):
+
+- [model/Forma.ts](exemplo/model/Forma.ts): a classe abstrata, com um `get` e dois métodos a cumprir.
+- [model/Circulo.ts](exemplo/model/Circulo.ts) e [model/Retangulo.ts](exemplo/model/Retangulo.ts): as fórmulas de cada uma.
+- [app/TesteFormas.ts](exemplo/app/TesteFormas.ts): lista mista, soma e maior área.
 
 ```bash
-cd exemplo
-javac -d bin model/*.java app/*.java
-java -cp bin app.TesteFormas
+npx tsc --noEmit
+node modulo-13-abstracao/exemplo/app/TesteFormas.ts
 ```
 
-Experimente: tente `new Forma("X", "Azul")` em algum lugar do teste. Leia a mensagem de erro do compilador.
+Roteiro de leitura:
+
+1. Em `Forma.ts`, separe o que é obrigação do que já vem pronto.
+2. Repare que `descricao()` nunca é sobrescrito e mesmo assim muda de forma para forma.
+3. Leia os dois `reduce` e diga o que cada um acumula.
+4. Experimente: crie um `Triangulo` e veja o `tsc` listar o que falta antes de você terminar.
+
+### Experimente quebrar
+
+| Sabotagem | O que acontece |
+| --- | --- |
+| Instanciar a classe abstrata: `new Forma()` | `TS2511: Cannot create an instance of an abstract class.` |
+| Criar `Triangulo` sem implementar nada | `TS2654: Non-abstract class 'Triangulo' is missing implementations for the following members of 'Forma': 'nome', 'area', 'perimetro'.` |
+| Errar o nome: `override aera()` | `TS4113: This member cannot have an 'override' modifier because it is not declared in the base class 'Forma'.` |
+| Declarar um método `abstract` numa classe comum | `TS1244: Abstract methods can only appear within an abstract class.` |
 
 ## Exercícios
 
-1. [EXERCICIO-01-meios-de-transporte.md](exercicios/EXERCICIO-01-meios-de-transporte.md) (fixação): sua primeira classe abstrata do zero.
-2. [EXERCICIO-02-formas-tridimensionais.md](exercicios/EXERCICIO-02-formas-tridimensionais.md) (aplicação): classe abstrata com dois métodos abstratos, agregação sobre uma lista.
-3. [EXERCICIO-03-funcionarios.md](exercicios/EXERCICIO-03-funcionarios.md) (desafio): o grande exercício final do bloco, com classe abstrata, sobrecarga, sobrescrita e polimorfismo juntos, numa folha de pagamento.
+Crie cada solução em `minhas-solucoes/modulo-13/exNN/`.
+
+1. [EXERCICIO-01-meios-de-transporte.md](exercicios/EXERCICIO-01-meios-de-transporte.md) (fixação): sua primeira classe abstrata.
+2. [EXERCICIO-02-formas-tridimensionais.md](exercicios/EXERCICIO-02-formas-tridimensionais.md) (aplicação): vários membros abstratos e uma soma sobre a lista.
+3. [EXERCICIO-03-funcionarios.md](exercicios/EXERCICIO-03-funcionarios.md) (desafio): folha de pagamento juntando o bloco inteiro.
 
 ## Auto-avaliação
 
-- [ ] Sei explicar por que `new Forma(...)` não deve existir
-- [ ] Sei explicar o que ganho ao programar "contra a abstração" (`List<Forma>` e não `List<Circulo>`)
-- [ ] Sei por que um método abstrato é mais seguro que um método concreto com um valor padrão "bobo"
+- [ ] Sei explicar por que `new Forma()` não deve existir
+- [ ] Sei o que ganho ao declarar `Forma[]` no lugar de `Circulo[]`
+- [ ] Sei por que um método abstrato é mais seguro que um valor padrão sem sentido
+- [ ] Sei somar um valor de todos os itens com `reduce`
 
 ## Erros comuns
 
 | Erro | O que está acontecendo |
 | --- | --- |
-| `Forma is abstract; cannot be instantiated` | Tentou `new Forma(...)`. Instancie uma filha concreta |
-| `... is not abstract and does not override abstract method...` | A filha esqueceu de implementar um método abstrato |
-| Achar que uma classe abstrata não pode ter métodos com corpo | Pode: só os métodos marcados `abstract` ficam sem corpo |
+| `Cannot create an instance of an abstract class` | Tentou `new` na classe abstrata. Instancie uma filha |
+| `Non-abstract class does not implement inherited abstract member` | A filha esqueceu uma obrigação |
+| Achar que classe abstrata não pode ter código | Pode: só os membros `abstract` ficam sem corpo |
+| `reduce` sem valor inicial para somar números de objetos | O primeiro objeto vira o acumulado. Passe o `0` |
 
 ---
 
-Anterior: [Módulo 11](../modulo-12-sobrescrita-e-polimorfismo/) | Próximo: [Módulo 13 — Interfaces](../modulo-14-interfaces/)
+Anterior: [Módulo 12 — Sobrescrita e polimorfismo](../modulo-12-sobrescrita-e-polimorfismo/) | Próximo: [Módulo 14 — Interfaces](../modulo-14-interfaces/)

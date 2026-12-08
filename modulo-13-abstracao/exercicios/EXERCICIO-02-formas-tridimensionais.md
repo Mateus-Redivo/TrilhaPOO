@@ -2,66 +2,65 @@
 
 | Nível | Tempo estimado | Conceitos |
 | --- | --- | --- |
-| 2 de 3 | 1h | classe abstrata com dois métodos abstratos, polimorfismo, agregação sobre uma lista |
+| 2 de 3 | 1h | vários membros abstratos, `get` abstrato, `reduce` |
 
 ## Objetivo
 
-Praticar uma classe abstrata com MAIS de um método abstrato, e usar uma lista polimórfica para somar um resultado sobre formas diferentes.
+Usar uma lista polimórfica para calcular um total sobre formas diferentes.
 
 ## Requisitos
 
-### Classe abstrata FormaTridimensional (pacote `model`)
+### Classe abstrata FormaTridimensional (pasta `model/`)
 
-Atributo protegido:
+- `abstract get nome()`, `abstract volume()` e `abstract areaDaSuperficie()`.
+- `exibirInfo()` concreto, chamando os três.
 
-- `nome` (String)
+### Classes concretas (pasta `model/`)
 
-Construtor protegido: recebe `nome`.
+| Classe | Volume | Área da superfície |
+| --- | --- | --- |
+| `Cubo(lado)` | lado³ | 6 · lado² |
+| `Esfera(raio)` | 4/3 · π · raio³ | 4 · π · raio² |
+| `Cilindro(raio, altura)` | π · raio² · altura | 2 · π · raio · (raio + altura) |
 
-Métodos abstratos:
+### Programa TesteFormas3D (pasta `app/`)
 
-- `calcularVolume()`: retorna `double`.
-- `calcularAreaSuperficie()`: retorna `double`.
+1. Monte uma lista com `Cubo(3)`, `Esfera(2)` e `Cilindro(2, 5)`.
+2. Exiba as informações de cada uma.
+3. Some o volume de todas com `reduce`.
 
-Método concreto:
+## Estrutura de pastas
 
-- `exibirInfo()`: imprime nome, volume e área de superfície (chamando os dois métodos abstratos; mesmo sendo abstratos na classe mãe, o método concreto pode chamá-los, porque em tempo de execução sempre existe uma implementação real na filha).
+```text
+minhas-solucoes/modulo-13/ex02/
+  model/
+    FormaTridimensional.ts
+    Cubo.ts
+    Esfera.ts
+    Cilindro.ts
+  app/
+    TesteFormas3D.ts
+```
 
-### Classe Cubo (pacote `model`, herda de FormaTridimensional)
+## Exemplo de saída
 
-- Atributo: `lado` (double).
-- `calcularVolume()`: `lado³`.
-- `calcularAreaSuperficie()`: `6 * lado²`.
+```text
+Cubo | volume: 27.00 | area: 54.00
+Esfera | volume: 33.51 | area: 50.27
+Cilindro | volume: 62.83 | area: 87.96
 
-### Classe Esfera (pacote `model`, herda de FormaTridimensional)
-
-- Atributo: `raio` (double).
-- `calcularVolume()`: `(4.0/3.0) * Math.PI * raio³`.
-- `calcularAreaSuperficie()`: `4 * Math.PI * raio²`.
-
-### Classe Cilindro (pacote `model`, herda de FormaTridimensional)
-
-- Atributos: `raio` (double), `altura` (double).
-- `calcularVolume()`: `Math.PI * raio² * altura`.
-- `calcularAreaSuperficie()`: `2 * Math.PI * raio * (raio + altura)`.
-
-### Classe TesteFormas3D (pacote `app`)
-
-1. Crie um `Cubo`, uma `Esfera` e um `Cilindro`.
-2. Coloque os três numa `List<FormaTridimensional>`.
-3. Num único laço, chame `exibirInfo()` de cada um.
-4. No mesmo laço (ou em outro), some o volume de todos e exiba o volume total.
+Volume total: 123.34
+```
 
 ## Critérios de aceitação
 
-- [ ] `FormaTridimensional` tem DOIS métodos abstratos, ambos implementados nas três filhas
-- [ ] `exibirInfo()` (método concreto da mãe) chama os métodos abstratos sem erro, e cada filha responde com sua própria fórmula
-- [ ] O laço usa só o tipo `FormaTridimensional`, sem `instanceof`
-- [ ] O volume total soma corretamente os três volumes diferentes
+- [ ] `npx tsc --noEmit` passa sem erros e o programa executa com `node`
+- [ ] As três filhas implementam os três membros com `override`
+- [ ] Não há `instanceof`
 
 ## Dica
 
-Um método CONCRETO numa classe abstrata pode chamar um método ABSTRATO da mesma classe sem problema. Parece estranho ("como ele chama algo que não tem corpo?"), mas funciona porque, quando `exibirInfo()` realmente executa, o objeto já é um `Cubo`, uma `Esfera` ou um `Cilindro` de verdade, com a implementação real disponível.
+O operador `**` é a potência. Uma filha de classe sem construtor ainda precisa chamar `super()` se escrever o próprio.
 
 ---
 

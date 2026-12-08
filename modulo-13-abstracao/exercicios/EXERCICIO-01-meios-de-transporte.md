@@ -2,51 +2,65 @@
 
 | Nível | Tempo estimado | Conceitos |
 | --- | --- | --- |
-| 1 de 3 | 40 min | classe abstrata, método abstrato, método concreto herdado |
+| 1 de 3 | 40 min | classe abstrata, método abstrato, método herdado |
 
 ## Objetivo
 
-Criar sua primeira classe abstrata do zero, sem copiar o exemplo de `Forma`.
+Escrever uma classe abstrata do zero, sem copiar o exemplo das formas.
 
 ## Requisitos
 
-### Classe abstrata MeioDeTransporte (pacote `model`)
+### Classe abstrata MeioDeTransporte (pasta `model/`)
 
-Atributos protegidos:
+- `readonly nome` e a velocidade média como `protected readonly`.
+- Construtor recebendo os dois.
+- `abstract tempoDeViagem(distancia: number): number`, em horas.
+- `exibirInfo()`: nome e velocidade média.
 
-- `nome` (String)
-- `velocidadeMediaKmH` (double)
+### Classes Carro e Bicicleta (pasta `model/`)
 
-Construtor protegido: recebe os dois valores.
+- `Carro`: tempo é a distância dividida pela velocidade.
+- `Bicicleta`: a mesma conta com 15% a mais por causa do descanso. O 15% é uma constante com nome.
 
-Método abstrato:
+### Programa TesteTransportes (pasta `app/`)
 
-- `calcularTempoViagem(double distanciaKm)`: retorna `double`, o tempo em horas que a viagem levaria (`distanciaKm / velocidadeMediaKmH`). Cada filha implementa isso à sua maneira (algumas podem ter um ajuste extra, veja abaixo).
+1. Crie um carro (60 km/h) e uma bicicleta (15 km/h).
+2. Mostre o tempo de cada um para 60 km, com duas casas.
+3. Percorra um `MeioDeTransporte[]` mostrando as informações e o tempo para 100 km.
 
-Método concreto:
+## Estrutura de pastas
 
-- `exibirInfo()`: imprime nome e velocidade média.
+```text
+minhas-solucoes/modulo-13/ex01/
+  model/
+    MeioDeTransporte.ts
+    Carro.ts
+    Bicicleta.ts
+  app/
+    TesteTransportes.ts
+```
 
-### Classe Carro (pacote `model`, herda de MeioDeTransporte)
+## Exemplo de saída
 
-- `calcularTempoViagem`: implementação direta da fórmula (`distanciaKm / velocidadeMediaKmH`).
+```text
+Tempo de carro para 60 km: 1.00 h
+Tempo de bicicleta para 60 km: 4.60 h
 
-### Classe Bicicleta (pacote `model`, herda de MeioDeTransporte)
-
-- `calcularTempoViagem`: a fórmula direta, mas acrescenta 15% de tempo a mais (parênteses de descanso). Ou seja: `(distanciaKm / velocidadeMediaKmH) * 1.15`.
-
-### Classe TesteTransportes (pacote `app`)
-
-1. Tente escrever `new MeioDeTransporte("Generico", 50)` em algum lugar (só para ver o erro) e depois comente ou apague essa linha.
-2. Crie um `Carro` e uma `Bicicleta`.
-3. Para uma distância de `60` km, calcule e exiba o tempo de viagem de cada um.
-4. Crie um array ou lista de `MeioDeTransporte` com os dois, e num único laço, exiba `exibirInfo()` e o tempo de viagem de cada um para uma distância de `100` km.
+Carro popular (velocidade media: 60 km/h)
+Tempo para 100 km: 1.67 h
+Bicicleta urbana (velocidade media: 15 km/h)
+Tempo para 100 km: 7.67 h
+```
 
 ## Critérios de aceitação
 
-- [ ] `MeioDeTransporte` não compila com `new` direto (você confirmou isso no passo 1)
-- [ ] `Bicicleta.calcularTempoViagem` aplica o ajuste de 15%, `Carro` não
-- [ ] O laço do passo 4 usa só o tipo `MeioDeTransporte`
+- [ ] `npx tsc --noEmit` passa sem erros e o programa executa com `node`
+- [ ] `new MeioDeTransporte(...)` não compila (teste e apague)
+- [ ] O laço usa só o tipo `MeioDeTransporte`
+
+## Dica
+
+`toFixed(2)` devolve o número como texto com duas casas.
 
 ---
 

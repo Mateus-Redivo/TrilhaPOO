@@ -2,7 +2,7 @@
 
 Consulta rápida da sintaxe usada nos módulos, na ordem em que aparece. Para os conceitos, veja o [GLOSSARIO](../GLOSSARIO.md); aqui é só o "como se escreve".
 
-> Esta cola cobre os módulos **00 a 12**, já convertidos. As seções dos demais módulos entram aqui conforme cada módulo for convertido.
+> Esta cola cobre os módulos **00 a 13**, já convertidos. As seções dos demais módulos entram aqui conforme cada módulo for convertido.
 
 ## Verificar e executar (módulo 00)
 
@@ -342,7 +342,19 @@ if (v instanceof Moto) v.empinar();            // Estreitamento
 default: { const faltou: never = forma; }      // Todos os casos tratados?
 ```
 
-## Quando o `tsc` reclama (módulos 00 a 12)
+## Classes abstratas (módulo 13)
+
+```ts
+export abstract class Forma {
+    abstract get nome(): string;
+    abstract area(): number;
+    descricao(): string { return `${this.nome}: ${this.area()}`; }
+}
+
+const total = formas.reduce((soma, f) => soma + f.area(), 0);
+```
+
+## Quando o `tsc` reclama (módulos 00 a 13)
 
 | Código | Mensagem (resumo) | Causa comum |
 | --- | --- | --- |
@@ -382,9 +394,12 @@ default: { const faltou: never = forma; }      // Todos os casos tratados?
 | `TS2445` | Property is protected and only accessible within class and its subclasses | Acessou um membro `protected` de fora |
 | `TS2416` | Property in type is not assignable to the same property in base type | Sobrescrita com assinatura incompatível |
 | `TS2393` | Duplicate function implementation | Dois métodos com o mesmo nome e dois corpos |
+| `TS2511` | Cannot create an instance of an abstract class | `new` numa classe abstrata |
+| `TS2515` | Non-abstract class does not implement inherited abstract member | Filha sem um método obrigatório |
+| `TS1244` | Abstract methods can only appear within an abstract class | Método `abstract` em classe comum |
 
 Já `TS2540` (escrever numa propriedade só de leitura) e `TS2564` (campo sem valor inicial) valem também para getters sem setter e para campos preenchidos só por setters.
 
 ## Seções dos próximos módulos
 
-As seções dos módulos 13 a 15 entram aqui conforme cada um for convertido.
+As seções dos módulos 14 a 15 entram aqui conforme cada um for convertido.
