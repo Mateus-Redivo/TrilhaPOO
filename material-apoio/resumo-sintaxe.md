@@ -429,13 +429,13 @@ Ciclo: rodar e guardar a saída, mudar pouco, `tsc`, rodar, comparar.
 | `TS1308` | await expressions are only allowed within async functions | Usou `await` numa função sem `async` |
 | `TS2367` | This comparison appears to be unintentional because the types have no overlap | Comparou valores de tipos que nunca seriam iguais |
 | `TS2377` | Constructors for derived classes must contain a 'super' call | Construtor da filha sem `super(...)` |
-| `TS4113` | This member cannot have an 'override' modifier because it is not declared in the base class | `override` num nome que a mãe não tem |
+| `TS4113` ou `TS4117` | This member cannot have an 'override' modifier because it is not declared in the base class | `override` num nome que a mãe não tem |
 | `TS4114` | This member must have an 'override' modifier because it overrides a member in the base class | Sobrescreveu sem avisar |
 | `TS2445` | Property is protected and only accessible within class and its subclasses | Acessou um membro `protected` de fora |
 | `TS2416` | Property in type is not assignable to the same property in base type | Sobrescrita com assinatura incompatível |
 | `TS2393` | Duplicate function implementation | Dois métodos com o mesmo nome e dois corpos |
 | `TS2511` | Cannot create an instance of an abstract class | `new` numa classe abstrata |
-| `TS2515` | Non-abstract class does not implement inherited abstract member | Filha sem um método obrigatório |
+| `TS2515` ou `TS2654` | Non-abstract class does not implement inherited abstract member | Filha sem um método obrigatório |
 | `TS1244` | Abstract methods can only appear within an abstract class | Método `abstract` em classe comum |
 | `TS2420` | Class incorrectly implements interface | Contrato assinado e não cumprido |
 | `TS2693` | 'X' only refers to a type, but is being used as a value here | `new` ou `instanceof` com interface |

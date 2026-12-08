@@ -53,7 +53,7 @@ Em todo o projeto: `npx tsc --noEmit` sem erros, sem `any` e sem `@ts-ignore`.
 
 Em [exemplo-referencia/](exemplo-referencia/) há um sistema de estoque com cadastro, busca, movimentação e remoção. Ele mostra o **tamanho** esperado de um projeto: nem trivial, nem gigante.
 
-Ele **não atende a todos os requisitos** da tabela: não tem herança, interface nem erros próprios. Um bom aquecimento é apontar quais requisitos ele descumpre e como você os atenderia.
+Ele **não atende a todos os requisitos** da tabela: não tem herança, por exemplo, e há regra de negócio morando no `Main.ts`. Um bom aquecimento é conferir linha por linha quais requisitos ele descumpre e como você os atenderia.
 
 ```bash
 npx tsc --noEmit
