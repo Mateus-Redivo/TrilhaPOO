@@ -2,7 +2,7 @@
 
 Consulta rápida da sintaxe usada nos módulos, na ordem em que aparece. Para os conceitos, veja o [GLOSSARIO](../GLOSSARIO.md); aqui é só o "como se escreve".
 
-> Esta cola cobre os módulos **00 a 14**, já convertidos. As seções dos demais módulos entram aqui conforme cada módulo for convertido.
+> Esta cola cobre os módulos **00 a 15**, já convertidos. As seções dos demais módulos entram aqui conforme cada módulo for convertido.
 
 ## Verificar e executar (módulo 00)
 
@@ -367,7 +367,26 @@ export interface Estudio extends Reproduzivel, Gravavel {}
 if ("avaliar" in item) {}   // Interface não existe na execução
 ```
 
-## Quando o `tsc` reclama (módulos 00 a 14)
+## Exceções (módulo 15)
+
+```ts
+export class SaldoError extends Error {
+    override readonly name = "SaldoError";
+}
+
+try {
+    conta.sacar(500);
+} catch (erro) {                     // unknown
+    if (!(erro instanceof SaldoError)) throw erro;
+    console.log(erro.message);
+} finally {
+    console.log("fim");
+}
+
+throw new Error("traduzido", { cause: erro });
+```
+
+## Quando o `tsc` reclama (módulos 00 a 15)
 
 | Código | Mensagem (resumo) | Causa comum |
 | --- | --- | --- |
@@ -412,9 +431,6 @@ if ("avaliar" in item) {}   // Interface não existe na execução
 | `TS1244` | Abstract methods can only appear within an abstract class | Método `abstract` em classe comum |
 | `TS2420` | Class incorrectly implements interface | Contrato assinado e não cumprido |
 | `TS2693` | 'X' only refers to a type, but is being used as a value here | `new` ou `instanceof` com interface |
+| `TS18046` | 'erro' is of type 'unknown' | Usou o erro do `catch` sem conferir o tipo |
 
 Já `TS2540` (escrever numa propriedade só de leitura) e `TS2564` (campo sem valor inicial) valem também para getters sem setter e para campos preenchidos só por setters.
-
-## Seções dos próximos módulos
-
-As seções dos módulos 15 a 15 entram aqui conforme cada um for convertido.

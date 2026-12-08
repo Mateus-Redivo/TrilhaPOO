@@ -1,56 +1,64 @@
-# Exercício 03 — Estacionamento com exceções (desafio)
+# Exercício 03 — Estacionamento (desafio)
 
 | Nível | Tempo estimado | Conceitos |
 | --- | --- | --- |
-| 3 de 3 | 1h30 | checked × unchecked na mesma classe, exceção com atributos próprios |
+| 3 de 3 | 1h30 | erro com dados, `Set`, validação de formato |
 
 ## Objetivo
 
-Combinar uma exceção checked e uma unchecked no mesmo sistema, cada uma no papel certo: checked para uma falha esperada do negócio, unchecked para um erro de uso do programador. Uma das exceções também vai carregar dados próprios, não só uma mensagem.
+Lançar erros diferentes para situações diferentes e decidir onde cada um deve ser tratado.
 
 ## Requisitos
 
-### Classe VagaOcupadaException (pacote `exception`)
+### Erros (pasta `exception/`)
 
-- Checked (estende `Exception`).
-- Atributo: `numeroDaVaga` (int).
-- Construtor: recebe `numeroDaVaga`, monta a mensagem (`"Vaga " + numeroDaVaga + " ja esta ocupada."`) e repassa para `super(mensagem)`.
-- Método: `getNumeroDaVaga()`.
+- `VagaOcupadaError`: guarda o número da vaga.
+- `TicketInvalidoError`: recebe o ticket.
 
-### Classe TicketInvalidoException (pacote `exception`)
+### Classe Estacionamento (pasta `model/`)
 
-- Unchecked (estende `RuntimeException`).
-- Construtor: recebe uma `String mensagem` e repassa para `super(mensagem)`.
+- `Set<number>` com as vagas ocupadas.
+- `entrar(vaga)`: recusa vaga ocupada.
+- `sair(ticket)`: o ticket válido tem a forma `TK-` seguida de números. Recusa formato errado e vaga que não está ocupada.
 
-### Classe Estacionamento (pacote `model`)
+### Programa TesteEstacionamento (pasta `app/`)
 
-Atributo:
+1. Entre na vaga 12 e tente entrar de novo, mostrando a vaga a partir do erro.
+2. Saia com `TK-012`.
+3. Tente sair com `abc` e com `TK-099`. Escreva num comentário por que decidiu usar `try` ali.
 
-- `vagasOcupadas` (`List<Integer>`, guarda os números das vagas ocupadas no momento)
+## Estrutura de pastas
 
-Métodos:
+```text
+minhas-solucoes/modulo-15/ex03/
+  exception/
+    VagaOcupadaError.ts
+    TicketInvalidoError.ts
+  model/
+    Estacionamento.ts
+  app/
+    TesteEstacionamento.ts
+```
 
-- `entrar(int numeroDaVaga)`: se a vaga já estiver na lista de ocupadas, lança `VagaOcupadaException`. Senão, adiciona a vaga à lista e imprime confirmação. Declare `throws VagaOcupadaException`.
-- `sair(String ticket)`: um "ticket" válido, para este exercício, é uma `String` que começa com `"TK-"` seguida de números (ex.: `"TK-042"`). Se o formato for inválido, lança `TicketInvalidoException` (SEM precisar de `throws` na assinatura, por ser unchecked). Se for válido, extraia o número da vaga do ticket e remova da lista, imprimindo confirmação.
+## Exemplo de saída
 
-### Classe TesteEstacionamento (pacote `app`)
-
-1. Crie um `Estacionamento`.
-2. Entre na vaga `12` (deve funcionar).
-3. Tente entrar na vaga `12` de novo, dentro de um `try/catch` para `VagaOcupadaException`. Ao capturar, imprima `"Falha na vaga " + e.getNumeroDaVaga()` usando o getter da exceção.
-4. Saia usando `"TK-012"` (deve funcionar, liberando a vaga 12).
-5. Tente sair usando um ticket mal formatado, como `"abc"`. Como `TicketInvalidoException` é unchecked, decida: você vai deixar o programa quebrar aqui de propósito, ou vai colocar um `try/catch` mesmo sem ser obrigado? Justifique sua escolha num comentário.
+```text
+Entrada confirmada na vaga 12.
+Falha na vaga 12
+Saida confirmada da vaga 12.
+Erro: Ticket invalido: abc
+Erro: Ticket invalido: TK-099
+```
 
 ## Critérios de aceitação
 
-- [ ] `VagaOcupadaException` é checked e tem um atributo próprio (`numeroDaVaga`) acessível por getter
-- [ ] `TicketInvalidoException` é unchecked; o método `sair` NÃO precisa (nem deve) declarar `throws` para ela
-- [ ] O `catch` do passo 3 usa `e.getNumeroDaVaga()`, não um número reescrito manualmente
-- [ ] O comentário do passo 5 justifica a decisão de tratar ou não a exceção unchecked
+- [ ] `npx tsc --noEmit` passa sem erros e o programa executa com `node`
+- [ ] O número da vaga exibido vem do objeto de erro
+- [ ] Cada `catch` repassa o que não for o erro esperado
 
-## Para pensar (traga para a aula)
+## Dica
 
-Por que faz sentido `VagaOcupadaException` ser checked (o compilador obriga tratamento) enquanto `TicketInvalidoException` é unchecked? Pense: qual das duas é uma situação que o código chamador TEM como prever e decidir o que fazer, e qual é mais parecida com um erro de programação (formato errado, que "não deveria" acontecer se quem chamou tivesse validado antes)?
+`ticket.match(/^TK-(\d+)$/)?.[1]` devolve os dígitos ou `undefined`.
 
 ---
 

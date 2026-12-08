@@ -38,9 +38,11 @@ Os termos estão em ordem alfabética, e a marca no fim de cada verbete diz em q
 
 **Estreitamento (narrowing)**: o `tsc` passa a enxergar um tipo mais específico dentro de um `if` que o testa, por exemplo com `instanceof`. *(Módulo 12)*
 
-**Exceção**: um objeto que representa um erro durante a execução, lançado com `throw` e tratado com `try/catch`. Em TypeScript nada obriga a tratá-lo, e o valor capturado no `catch` chega como `unknown`. *(Módulo 15)*
+**Exceção**: um erro lançado com `throw`, que interrompe a execução até alguém capturá-lo. *(Módulo 15)*
 
 ## F
+
+**`finally`**: bloco que executa com ou sem erro. *(Módulo 15)*
 
 **Função de seta**: forma curta de escrever uma função, `(a) => a.idade`. Muito usada com `find`, `filter` e `map`. *(Módulo 08)*
 
@@ -142,6 +144,8 @@ Os termos estão em ordem alfabética, e a marca no fim de cada verbete diz em q
 
 **`toString()`**: método que devolve o objeto em forma de texto, chamado sozinho em `` `${objeto}` `` e `String(objeto)`. Já `console.log(objeto)` não o chama: o Node mostra os campos guardados. *(Módulo 05)*
 
+**`try`/`catch`**: o trecho que pode falhar e o tratamento da falha. *(Módulo 15)*
+
 **`tsc` e `node`**: o `tsc` verifica os tipos sem executar nada, e o `node` executa o arquivo apagando os tipos sem conferi-los. Por isso verificamos antes de executar. *(Módulo 00)*
 
 ## U
@@ -149,6 +153,8 @@ Os termos estão em ordem alfabética, e a marca no fim de cada verbete diz em q
 **União discriminada**: união de formatos de objeto que têm um campo em comum dizendo qual é qual. *(Módulo 12)*
 
 **União literal**: um tipo que aceita só alguns valores exatos: `type Situacao = "aprovado" | "reprovado"`. *(Módulo 01)*
+
+**`unknown`**: tipo de um valor sobre o qual nada se sabe; é preciso conferir antes de usar. O `catch` recebe um. *(Módulo 15)*
 
 ## V
 

@@ -1,128 +1,178 @@
-# Módulo 14 — Exceções
+# Módulo 15 — Exceções
 
-O que uma conta bancária deve fazer quando alguém tenta sacar mais do que o saldo? Até agora, nossos objetos simplesmente ignoravam a operação em silêncio, e quem chamou fica sem saber que falhou. Neste módulo os objetos aprendem a **avisar que algo deu errado**, do jeito Java: lançando exceções.
+O que uma conta deve fazer quando alguém tenta sacar mais do que o saldo? Até agora os objetos avisavam no console e seguiam em frente, e quem chamou ficava sem saber que a operação falhou. Aqui eles passam a **interromper e avisar quem pediu**.
 
 ## Objetivos de aprendizagem
 
 Ao final deste módulo você será capaz de:
 
-- [ ] Tratar erros com `try/catch/finally`
-- [ ] Lançar exceções com `throw` e declará-las com `throws`
-- [ ] Criar exceções personalizadas com nome e dados do seu domínio
-- [ ] Explicar a diferença entre exceção verificada (checked) e não verificada (unchecked)
+- [ ] Lançar um erro com `throw`
+- [ ] Tratar com `try`, `catch` e `finally`
+- [ ] Criar erros próprios estendendo `Error`, com dados do seu domínio
+- [ ] Estreitar o `unknown` que o `catch` recebe
+- [ ] Escolher entre lançar um erro e devolver um resultado
 
 ## Pré-requisitos
 
-[Módulo 13](../modulo-14-interfaces/) concluído. (Exceções também usam herança: toda exceção estende `Exception` ou `RuntimeException`.)
+[Módulo 14](../modulo-14-interfaces/) concluído. Os erros próprios usam herança, e o menu usa o `await` do [módulo 09](../modulo-09-entrada-e-menus/).
 
 ## Conceito
 
-### O problema do silêncio
+### O problema do aviso que ninguém lê
 
-Olhe a `Conta` que usaremos no módulo 16:
-
-```java
-public void sacar(double valor) {
-    if (valor > 0 && valor <= saldo) {
-        saldo -= valor;
+```ts
+sacar(valor: number): void {
+    if (valor > this._saldo) {
+        console.log("Saldo insuficiente");
+        return;
     }
-    // se o valor for invalido... nada acontece. NINGUEM fica sabendo.
+    this._saldo -= valor;
 }
 ```
 
-Isso é um bug esperando para acontecer: o caixa eletrônico mostraria "operação concluída" sem ter sacado nada. O objeto precisa de um jeito de **recusar E comunicar**. Retornar `false`? Ajuda, mas é fácil de ignorar. A solução idiomática do Java é mais enfática:
+O caixa eletrônico chamaria `sacar` e mostraria "retire suas notas" logo depois. O `console.log` fala com quem olha a tela, não com o código que chamou. `throw` fala com o código:
 
-```java
-public void sacar(double valor) throws SaldoInsuficienteException {
-    if (valor > saldo) {
-        throw new SaldoInsuficienteException(saldo, valor);   // PARA TUDO e avisa
-    }
-    saldo -= valor;
+```ts
+if (valor > this._saldo) {
+    throw new SaldoInsuficienteError(this._saldo, valor);
 }
 ```
 
-### O fluxo do try/catch
+A execução do método para ali. A partir deste módulo é assim que os métodos e `set` recusam um valor inválido.
+
+### try, catch e finally
 
 ```mermaid
 flowchart TD
-    A["try: conta.sacar(500)"] --> B{"Deu erro?"}
-    B -->|"nao"| C["Resto do try executa"]
-    B -->|"sim: throw"| D["Salta direto para o catch"]
-    D --> E["catch trata: mensagem,<br>nova tentativa, log..."]
-    C --> F["finally SEMPRE executa"]
-    E --> F
+    A["try: conta.sacar(500)"] --> B{"Houve throw?"}
+    B -->|"nao"| C["O resto do try executa"]
+    B -->|"sim"| D["Salta para o catch"]
+    C --> E["finally sempre executa"]
+    D --> E
 ```
 
-Três blocos, três papéis:
+- `try`: o código que pode falhar.
+- `catch`: o plano para a falha.
+- `finally`: o que precisa acontecer com ou sem falha.
 
-- `try`: o código que PODE falhar.
-- `catch`: o plano B; recebe o objeto-exceção com os detalhes do erro.
-- `finally`: a arrumação final, executa COM ou SEM erro (fechar Scanner, arquivo, conexão).
+Se ninguém capturar, o erro sobe por quem chamou até derrubar o programa, mostrando a mensagem e a pilha de chamadas. Dentro de uma função `async`, o mesmo `try` captura os erros de um `await`.
 
-### Exceções são objetos (e isso é ótimo)
+### Um erro é um objeto
 
-Uma exceção personalizada é uma classe como outra qualquer, pode ter atributos, construtor e métodos:
+```ts
+export class SaldoInsuficienteError extends Error {
+    override readonly name = "SaldoInsuficienteError";
+    readonly saldo: number;
+    readonly valor: number;
 
-```java
-public class SaldoInsuficienteException extends Exception {
-    private double saldoAtual;
-    private double valorSolicitado;
-    // construtor monta a mensagem; getValorFaltante() ajuda quem tratar
+    constructor(saldo: number, valor: number) {
+        super("Saldo insuficiente");
+        this.saldo = saldo;
+        this.valor = valor;
+    }
 }
 ```
 
-Compare `SaldoInsuficienteException` com um genérico `Exception("erro")`: o nome já diz o que houve, e os atributos permitem que o `catch` reaja de forma inteligente ("faltaram R$ 400,00").
+O nome já diz o que houve, e os campos permitem que o `catch` reaja ("faltaram R$ 400,00"). Os erros próprios moram na pasta `exception/`.
 
-### Checked × unchecked
+Sempre lance objetos de `Error` ou das filhas. `throw "deu ruim"` é aceito, mas perde a pilha de chamadas e o `instanceof`.
 
-| | Checked (verificada) | Unchecked (não verificada) |
-| --- | --- | --- |
-| Estende | `Exception` | `RuntimeException` |
-| Compilador obriga tratar? | SIM (try/catch ou repassar com `throws`) | Não |
-| Use para | Falhas esperadas do negócio (saldo insuficiente) | Erros de programação (valor negativo onde nunca deveria chegar) |
-| No exemplo | `SaldoInsuficienteException` | `ValorInvalidoException` |
+### O catch recebe unknown
 
-Você já conhece unchecked de vista: `NullPointerException` e `IndexOutOfBoundsException` são `RuntimeException` que o Java lança sozinho.
+Qualquer coisa pode ser lançada, então o `tsc` não deixa usar o erro sem conferir:
+
+```ts
+} catch (erro) {
+    if (erro instanceof SaldoInsuficienteError) {
+        console.log(erro.saldo);
+    } else {
+        throw erro;   // Não sei tratar: repasso
+    }
+}
+```
+
+Quando o erro não interessa, dá para omitir a variável: `catch { }`. Use com cuidado.
+
+> **Cheiro de código:** `catch` vazio, ou que só imprime e continua para qualquer erro. Um defeito do programa vira um comportamento misterioso. Trate o que você sabe tratar e repasse o resto.
+
+> **Novidade do JavaScript 2022:** ao traduzir um erro, guarde o original em `cause`:
+>
+> ```ts
+> throw new Error("Nao foi possivel carregar a conta", { cause: erro });
+> ```
+
+### O TypeScript não obriga ninguém a tratar
+
+Não existe na assinatura de um método a lista do que ele pode lançar, e o `tsc` não reclama de uma chamada sem `try`. Quem usa precisa saber pela documentação. Quando a falha é **esperada** e quem chama tem de decidir o que fazer, devolver um resultado faz o `tsc` cobrar:
+
+```ts
+type Resultado = { ok: true; saldo: number } | { ok: false; motivo: string };
+```
+
+Quem recebe só alcança o `saldo` depois de testar o `ok`.
+
+| Situação | Prefira |
+| --- | --- |
+| Argumento inválido, regra quebrada, defeito | `throw` |
+| Falha rotineira que quem chama precisa tratar | Resultado com união |
+| Não achou o que procurava | `undefined`, como no `find` |
+
+Exceção não serve para o fluxo normal, como sair de um laço.
 
 ## Exemplo guiado
 
-Repare no pacote novo, `exception/`: a partir de agora exceções personalizadas têm casa própria.
+O código está em [exemplo/](exemplo/):
 
-- [exception/SaldoInsuficienteException.java](exemplo/exception/SaldoInsuficienteException.java): checked, com atributos úteis.
-- [exception/ValorInvalidoException.java](exemplo/exception/ValorInvalidoException.java): unchecked.
-- [model/ContaSimples.java](exemplo/model/ContaSimples.java): a conta que avisa em vez de silenciar.
-- [app/TesteExcecoes.java](exemplo/app/TesteExcecoes.java): quatro cenários: sucesso, saldo insuficiente, valor inválido e o `finally`.
+- [exception/SaldoInsuficienteError.ts](exemplo/exception/SaldoInsuficienteError.ts) e [exception/ValorInvalidoError.ts](exemplo/exception/ValorInvalidoError.ts): os erros.
+- [model/ContaSimples.ts](exemplo/model/ContaSimples.ts): a conta que lança.
+- [app/TesteExcecoes.ts](exemplo/app/TesteExcecoes.ts): quatro cenários e um erro com causa.
 
 ```bash
-cd exemplo
-javac -d bin exception/*.java model/*.java app/*.java
-java -cp bin app.TesteExcecoes
+npx tsc --noEmit
+node modulo-15-excecoes/exemplo/app/TesteExcecoes.ts
 ```
 
-Experimento: no `TesteExcecoes`, remova o try/catch do TESTE 2 e compile. O compilador vai recusar: essa é a exceção CHECKED trabalhando. Depois remova o do TESTE 3: compila normal (unchecked), mas o programa morre no meio ao executar. Sinta a diferença na prática.
+Roteiro de leitura:
+
+1. Em `ContaSimples.ts`, ache cada `throw`. Repare que o construtor reaproveita `depositar`.
+2. Na função `tentar`, siga o caminho de cada cenário.
+3. Explique por que o saldo não muda quando há erro.
+4. Experimente: chame `conta.sacar(500)` fora de qualquer `try` e leia o que o Node mostra.
+
+### Experimente quebrar
+
+| Sabotagem | O que acontece |
+| --- | --- |
+| Usar `erro.message` sem conferir o tipo | `TS18046: 'erro' is of type 'unknown'.` |
+| Criar o erro sem os dois números | `TS2554: Expected 2 arguments, but got 1.` |
+| Escrever o `constructor` do erro sem `super(...)` | `TS2377: Constructors for derived classes must contain a 'super' call.` |
+| Ler `resultado.saldo` sem testar o `ok` | `TS2339: Property 'saldo' does not exist on type 'Resultado'.` |
 
 ## Exercícios
 
-1. [EXERCICIO-01-calculadora-de-desconto.md](exercicios/EXERCICIO-01-calculadora-de-desconto.md) (fixação): sua primeira exceção personalizada, um único `throw`.
-2. [EXERCICIO-02-caixa-eletronico.md](exercicios/EXERCICIO-02-caixa-eletronico.md) (aplicação): um caixa eletrônico que trata todas as falhas com exceções personalizadas.
-3. [EXERCICIO-03-estacionamento-com-excecoes.md](exercicios/EXERCICIO-03-estacionamento-com-excecoes.md) (desafio): checked e unchecked juntas, exceção com atributos próprios.
+Crie cada solução em `minhas-solucoes/modulo-15/exNN/`.
+
+1. [EXERCICIO-01-calculadora-de-desconto.md](exercicios/EXERCICIO-01-calculadora-de-desconto.md) (fixação): um erro próprio e um `finally`.
+2. [EXERCICIO-02-caixa-eletronico.md](exercicios/EXERCICIO-02-caixa-eletronico.md) (aplicação): um menu que nenhuma entrada derruba.
+3. [EXERCICIO-03-estacionamento-com-excecoes.md](exercicios/EXERCICIO-03-estacionamento-com-excecoes.md) (desafio): erros com dados e decisão de onde tratar.
 
 ## Auto-avaliação
 
-- [ ] Sei escrever try/catch/finally e prever a ordem de execução em cada cenário
-- [ ] Sei a diferença entre `throw` (lançar) e `throws` (declarar no método)
-- [ ] Criei uma exceção personalizada com atributos próprios
-- [ ] Sei decidir entre checked e unchecked para um caso novo
+- [ ] Sei prever a ordem de execução de `try`, `catch` e `finally`
+- [ ] Criei um erro próprio com campos
+- [ ] Sei por que o `catch` recebe `unknown`
+- [ ] Sei quando repassar um erro com `throw erro`
 
 ## Erros comuns
 
 | Erro | O que está acontecendo |
 | --- | --- |
-| `unreported exception ... must be caught or declared` | Método chama algo que lança checked exception: trate com try/catch ou declare `throws` |
-| `catch` vazio (`catch (Exception e) {}`) | Engolir erro é pior que não tratar: o programa falha em silêncio, exatamente o problema que viemos resolver |
-| Capturar `Exception` genérica sempre | Captura demais; prefira o tipo específico para tratar cada erro do seu jeito |
-| Usar exceção para fluxo normal (ex.: sair de um laço) | Exceção é para situação EXCEPCIONAL; para fluxo normal use if/return |
+| `'erro' is of type 'unknown'` | Usou o erro sem conferir. Teste com `instanceof` |
+| `catch` que engole tudo | Defeitos ficam escondidos. Repasse o que não souber tratar |
+| `throw "mensagem"` | Perde a pilha e o `instanceof`. Lance um `Error` |
+| Conferir só `valor <= 0` | `NaN` passa. Use `Number.isFinite` |
+| Alterar o estado antes de conferir | O erro deixa o objeto pela metade. Confira tudo primeiro |
 
 ---
 
-Anterior: [Módulo 13](../modulo-14-interfaces/) | Próximo: [Módulo 15 — Refatoração](../modulo-16-refatoracao/)
+Anterior: [Módulo 14 — Interfaces](../modulo-14-interfaces/) | Próximo: [Módulo 16 — Refatoração](../modulo-16-refatoracao/)

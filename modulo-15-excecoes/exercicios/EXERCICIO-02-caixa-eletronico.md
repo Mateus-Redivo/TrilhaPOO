@@ -2,72 +2,102 @@
 
 | Nível | Tempo estimado | Conceitos |
 | --- | --- | --- |
-| 2 de 3 | 1h30 | throw, throws, try/catch/finally, exceções personalizadas, pacote exception |
+| 2 de 3 | 1h30 | erros próprios, estreitamento no `catch`, menu com `readline` |
 
 ## Objetivo
 
-Construir um caixa eletrônico onde NENHUMA falha passa em silêncio e nenhuma derruba o programa: toda situação anormal vira uma exceção com nome próprio, tratada com mensagem clara para o usuário.
+Construir um caixa em que nenhuma falha passa em silêncio e nenhuma entrada do usuário derruba o programa.
 
 ## Requisitos
 
-### Exceções personalizadas (pacote `exception`)
+### Erros (pasta `exception/`)
 
-- `SaldoInsuficienteException`: checked (estende `Exception`); guarda saldo atual e valor pedido; oferece `getValorFaltante()`
-- `ValorInvalidoException`: unchecked (estende `RuntimeException`); para valores zero ou negativos
-- `NotaIndisponivelException`: checked; lançada quando o valor não é múltiplo de 10 (o caixa só tem notas de 10)
+- `ValorInvalidoError`: valor que não é um número maior que zero.
+- `NotaIndisponivelError`: o caixa só tem notas de 10.
+- `SaldoInsuficienteError`: guarda saldo e valor, com `get faltante`.
 
-### Classe ContaCaixa (pacote `model`)
+### Classe ContaCaixa (pasta `model/`)
 
-- Atributos: `titular`, `saldo`.
-- `sacar(double valor)`: lança `ValorInvalidoException` (valor <= 0), `NotaIndisponivelException` (não múltiplo de 10) ou `SaldoInsuficienteException`, nessa ordem de verificação. Declare as checked com `throws`.
-- `depositar(double valor)`: lança `ValorInvalidoException` se valor <= 0.
+- Saldo privado com `get`.
+- `depositar(valor)` e `sacar(valor)`.
+- O saque confere, nesta ordem: valor, nota, saldo.
 
-### Classe Main (pacote `app`)
+### Programa Main (pasta `app/`)
 
-Menu com Scanner: sacar, depositar, ver saldo, sair.
-
-- Cada operação envolvida em `try/catch`, com UMA mensagem amigável por tipo de exceção (use os dados da exceção: "Faltam R$ X para esse saque").
-- O programa NUNCA encerra por causa de erro do usuário: sempre volta ao menu.
-- Use `finally` para imprimir uma linha de encerramento de operação (para você VER o finally rodando).
-- Feche o `Scanner` na saída do programa.
+- Menu: sacar, depositar, saldo, sair. A conta começa com 100.
+- Uma mensagem para cada tipo de erro.
+- Erro desconhecido é repassado.
+- `finally` imprime `--- operacao encerrada ---`.
+- Feche a interface de leitura na saída.
 
 ## Estrutura de pastas
 
 ```text
-exception/
-  SaldoInsuficienteException.java
-  ValorInvalidoException.java
-  NotaIndisponivelException.java
-model/
-  ContaCaixa.java
-app/
-  Main.java
+minhas-solucoes/modulo-15/ex02/
+  exception/
+    ValorInvalidoError.ts
+    NotaIndisponivelError.ts
+    SaldoInsuficienteError.ts
+  model/
+    ContaCaixa.ts
+  app/
+    Main.ts
 ```
 
-## Exemplo de saída (trecho)
+## Exemplo de saída
 
 ```text
-Saldo atual: R$ 100.00
+
+1 - Sacar | 2 - Depositar | 3 - Saldo | 0 - Sair
+Escolha uma opcao: 1
 Valor do saque: 250
-Nao foi possivel sacar: saldo insuficiente. Faltam R$ 150.00.
+Nao foi possivel concluir: Saldo insuficiente. Faltam R$ 150.00.
 --- operacao encerrada ---
 
+1 - Sacar | 2 - Depositar | 3 - Saldo | 0 - Sair
+Escolha uma opcao: 1
 Valor do saque: 15
-Nao foi possivel sacar: o caixa so possui notas de R$ 10.
+Nao foi possivel concluir: O caixa so possui notas de R$ 10.
 --- operacao encerrada ---
 
+1 - Sacar | 2 - Depositar | 3 - Saldo | 0 - Sair
+Escolha uma opcao: 1
+Valor do saque: abc
+Nao foi possivel concluir: Digite um numero maior que zero.
+--- operacao encerrada ---
+
+1 - Sacar | 2 - Depositar | 3 - Saldo | 0 - Sair
+Escolha uma opcao: 1
 Valor do saque: 50
 Saque realizado. Retire suas notas.
+--- operacao encerrada ---
+
+1 - Sacar | 2 - Depositar | 3 - Saldo | 0 - Sair
+Escolha uma opcao: 3
+Saldo: R$ 50.00
+--- operacao encerrada ---
+
+1 - Sacar | 2 - Depositar | 3 - Saldo | 0 - Sair
+Escolha uma opcao: 0
+Ate logo.
 --- operacao encerrada ---
 ```
 
 ## Critérios de aceitação
 
-- [ ] As três exceções estão no pacote `exception` e estendem a superclasse certa (checked × unchecked conforme o enunciado)
-- [ ] `sacar` DECLARA as checked com `throws` e o compilador te OBRIGOU a tratar no Main (perceba isso acontecendo)
-- [ ] Cada catch tem mensagem específica; nenhum catch vazio, nenhum `catch (Exception e)` genérico
-- [ ] Nenhuma entrada do usuário (nem letras no lugar de números) derruba o programa
+- [ ] `npx tsc --noEmit` passa sem erros e o programa executa com `node`
+- [ ] Letras no lugar do valor não derrubam o programa
+- [ ] Não há `catch` que engole erros
+- [ ] A conta não conhece `readline` nem imprime mensagens
+
+## Dica
+
+Junte a escolha das mensagens numa função que recebe `unknown`.
 
 ## Pergunta para responder em comentário
 
-Por que `ValorInvalidoException` faz sentido como unchecked, enquanto `SaldoInsuficienteException` faz sentido como checked? (Dica: qual das duas é um erro do PROGRAMADOR e qual é uma situação normal do NEGÓCIO?)
+Saldo insuficiente é um defeito do programa ou uma situação normal do negócio? Como ficaria `sacar` devolvendo um resultado em vez de lançar?
+
+---
+
+Gabarito: [gabaritos/modulo-15/ex02-caixa-eletronico/](../../gabaritos/modulo-15/ex02-caixa-eletronico/), depois de tentar, não antes.

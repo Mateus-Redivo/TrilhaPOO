@@ -47,7 +47,8 @@ Exercícios de leitura/análise (sem código para escrever do zero) têm gabarit
 | [12 — Sobrescrita e polimorfismo](../modulo-12-sobrescrita-e-polimorfismo/) | [ex01-instrumentos](modulo-12/ex01-instrumentos/) · [ex02-animais](modulo-12/ex02-animais/) · [ex03-central-de-notificacoes](modulo-12/ex03-central-de-notificacoes/) |
 | [13 — Abstração](../modulo-13-abstracao/) | [ex01-meios-de-transporte](modulo-13/ex01-meios-de-transporte/) · [ex02-formas-tridimensionais](modulo-13/ex02-formas-tridimensionais/) · [ex03-funcionarios](modulo-13/ex03-funcionarios/) |
 | [14 — Interfaces](../modulo-14-interfaces/) | [ex01-formas-de-pagamento](modulo-14/ex01-formas-de-pagamento/) · [ex02-dispositivos](modulo-14/ex02-dispositivos/) · [ex03-central-multimidia](modulo-14/ex03-central-multimidia/) |
-| 15 a 18 | Em construção: os gabaritos das pastas `modulo-15` a `modulo-17` são provisórios e ficam prontos junto com seus módulos. O módulo 18 (projeto integrador) não tem gabarito, de propósito. |
+| [15 — Exceções](../modulo-15-excecoes/) | [ex01-calculadora-de-desconto](modulo-15/ex01-calculadora-de-desconto/) · [ex02-caixa-eletronico](modulo-15/ex02-caixa-eletronico/) · [ex03-estacionamento-com-excecoes](modulo-15/ex03-estacionamento-com-excecoes/) |
+| 16 a 18 | Em construção: os gabaritos das pastas `modulo-16` a `modulo-17` são provisórios e ficam prontos junto com seus módulos. O módulo 18 (projeto integrador) não tem gabarito, de propósito. |
 
 Todo módulo de conteúdo tem exatamente 3 exercícios, em ordem crescente de dificuldade (fixação → aplicação → desafio). O módulo 18 não tem exercícios próprios: ele é, inteiro, o exercício final.
 

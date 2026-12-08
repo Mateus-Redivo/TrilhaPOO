@@ -1,6 +1,6 @@
 # Programação Orientada a Objetos com TypeScript
 
-> **Trilha em construção.** Os módulos **00 a 14** estão prontos. Os demais serão publicados aos poucos, na ordem.
+> **Trilha em construção.** Os módulos **00 a 15** estão prontos. Os demais serão publicados aos poucos, na ordem.
 
 Bem-vindo! Este repositório é a trilha oficial da disciplina de POO. Ele foi organizado como uma **sequência de módulos**: cada módulo é uma aula autocontida, com teoria, exemplo comentado, exercícios e um checklist para você saber se está pronto para avançar.
 
@@ -76,7 +76,7 @@ flowchart TD
 | [12](modulo-12-sobrescrita-e-polimorfismo/) | Sobrescrita e polimorfismo | Polimorfismo, ligação dinâmica, estreitamento com `instanceof` e união discriminada | Pronto |
 | [13](modulo-13-abstracao/) | Abstração | `abstract`, programar contra o tipo geral e `reduce` | Pronto |
 | [14](modulo-14-interfaces/) | Interfaces | `interface`, `implements`, formato contra nome e quando usar `type` | Pronto |
-| [15](modulo-15-excecoes/) | Exceções | `try/catch/finally`, `throw`, classes de erro personalizadas | Em construção |
+| [15](modulo-15-excecoes/) | Exceções | `throw`, `try`/`catch`/`finally`, erros próprios, `unknown` no `catch` e `cause` | Pronto |
 | [16](modulo-16-refatoracao/) | Refatoração | Extrair funções e classes, eliminar repetição, melhorar nomes | Em construção |
 | [17](modulo-17-estudo-de-caso-banco/) | Estudo de caso: banco | Um sistema completo que integra tudo que foi visto | Em construção |
 | [18](modulo-18-projeto-integrador/) | Projeto integrador | Você constrói seu próprio sistema, do zero | Em construção |
