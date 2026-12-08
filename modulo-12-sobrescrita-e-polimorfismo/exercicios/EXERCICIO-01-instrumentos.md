@@ -2,49 +2,67 @@
 
 | Nível | Tempo estimado | Conceitos |
 | --- | --- | --- |
-| 1 de 3 | 40 min | sobrescrita (revisão), sobrecarga (revisão), distinguir os dois na prática |
+| 1 de 3 | 40 min | assinaturas de sobrecarga, sobrescrita, lista polimórfica |
 
 ## Objetivo
 
-Aplicar, numa hierarquia pequena, a tabela "sobrecarga × sobrescrita" do módulo. Cada `new` e cada chamada de método no teste deve ser identificada por você como um caso de um ou de outro.
+Usar sobrecarga e sobrescrita na mesma hierarquia e identificar cada chamada.
 
 ## Requisitos
 
-### Classe Instrumento (pacote `model`)
+### Classe Instrumento (pasta `model/`)
 
-Atributo protegido:
+- `readonly nome: string`.
+- `tocar()`: imprime que o instrumento está tocando.
+- `afinar()` e `afinar(nivel: number)`: duas assinaturas e uma implementação.
 
-- `nome` (String)
+### Classes Violao e Bateria (pasta `model/`)
 
-Construtor: recebe `nome`.
+- Estendem `Instrumento` e sobrescrevem `tocar()`.
+- Sem construtor próprio.
 
-Métodos:
+### Programa TesteInstrumentos (pasta `app/`)
 
-- `tocar()`: imprime `"[nome] esta tocando."` Será sobrescrito pelas filhas.
-- `afinar()`: SOBRECARGA, imprime `"[nome] afinado no padrao."`
-- `afinar(int nivel)`: SOBRECARGA do método acima, imprime `"[nome] afinado no nivel " + nivel + "."`
+1. Crie um violão e uma bateria.
+2. Chame `afinar()` e `afinar(5)` no violão, com um comentário dizendo quem decide a forma da chamada.
+3. Chame `tocar()` nos dois, com um comentário dizendo quando a versão é escolhida.
+4. Percorra um `Instrumento[]` com os dois, num laço só.
 
-### Classe Violao (pacote `model`, herda de Instrumento)
+## Estrutura de pastas
 
-- Sobrescreve `tocar()` para imprimir `"[nome] esta sendo dedilhado."`
+```text
+minhas-solucoes/modulo-12/ex01/
+  model/
+    Instrumento.ts
+    Violao.ts
+    Bateria.ts
+  app/
+    TesteInstrumentos.ts
+```
 
-### Classe Bateria (pacote `model`, herda de Instrumento)
+## Exemplo de saída
 
-- Sobrescreve `tocar()` para imprimir `"[nome] esta sendo batucada."`
+```text
+Violao classico afinado no padrao.
+Violao classico afinado no nivel 5.
+Violao classico esta sendo dedilhado.
+Bateria acustica esta sendo batucada.
 
-### Classe TesteInstrumentos (pacote `app`)
-
-1. Crie um `Violao` e uma `Bateria`.
-2. Chame `afinar()` e `afinar(5)` no `Violao`. Num comentário ao lado de cada chamada, escreva: "sobrecarga, resolvida em compilação".
-3. Chame `tocar()` nos dois. Num comentário, escreva: "sobrescrita, resolvida em execução".
-4. Crie uma `List<Instrumento>` com o violão e a bateria, e percorra chamando `tocar()` de cada um num só laço.
+--- Lista polimorfica ---
+Violao classico esta sendo dedilhado.
+Bateria acustica esta sendo batucada.
+```
 
 ## Critérios de aceitação
 
-- [ ] `afinar()` e `afinar(5)` chamam métodos diferentes na MESMA classe (`Instrumento`), sem herança envolvida
-- [ ] `tocar()` produz uma saída diferente para `Violao` e `Bateria`, mesmo chamado a partir de uma variável do tipo `Instrumento`
-- [ ] Os comentários pedidos nos passos 2 e 3 estão presentes e corretos
-- [ ] O laço do passo 4 usa só o tipo `Instrumento`, sem `instanceof`
+- [ ] `npx tsc --noEmit` passa sem erros e o programa executa com `node`
+- [ ] `afinar` tem um único corpo
+- [ ] As filhas usam `override` em `tocar`
+- [ ] O laço não usa `instanceof`
+
+## Dica
+
+As assinaturas de sobrecarga terminam em `;`, sem chaves.
 
 ---
 

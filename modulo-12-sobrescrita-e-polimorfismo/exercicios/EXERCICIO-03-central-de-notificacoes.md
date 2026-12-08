@@ -2,67 +2,82 @@
 
 | Nível | Tempo estimado | Conceitos |
 | --- | --- | --- |
-| 3 de 3 | 1h | polimorfismo, extensão sem modificar código existente |
+| 3 de 3 | 1h | polimorfismo, extensão sem modificar código pronto |
 
 ## Objetivo
 
-Provar, na prática, o ganho prático do polimorfismo citado no módulo: **criar um tipo novo sem mudar uma linha do código que já existia**. A última parte deste exercício pede que você crie uma classe filha nova e comprove isso.
+Provar o ganho do polimorfismo: criar um tipo novo sem mudar uma linha da classe que já o usa.
 
 ## Requisitos
 
-### Classe Notificacao (pacote `model`)
+### Classe Notificacao (pasta `model/`)
 
-Atributos protegidos:
+- `readonly destinatario` e `readonly mensagem`.
+- `enviar()`: imprime para quem e o quê.
 
-- `destinatario` (String)
-- `mensagem` (String)
+### Classes EmailNotificacao e SmsNotificacao (pasta `model/`)
 
-Construtor: recebe os dois.
+- Sobrescrevem `enviar()`: chamam `super.enviar()` e acrescentam uma linha sobre o canal.
 
-Métodos:
+### Classe CentralDeNotificacoes (pasta `model/`)
 
-- `enviar()`: imprime `"Enviando para " + destinatario + ": " + mensagem` (comportamento genérico, será sobrescrito pelas filhas).
+- Fila privada de `Notificacao`.
+- `adicionar(notificacao)` e `enviarTodas()`.
 
-### Classe EmailNotificacao (pacote `model`, herda de Notificacao)
+### Programa TesteCentral (pasta `app/`)
 
-- Sobrescreve `enviar()`: chama `super.enviar()` e acrescenta uma linha `"  (via email, com assunto formatado)"`.
+1. Adicione um email e um SMS e envie tudo.
 
-### Classe SmsNotificacao (pacote `model`, herda de Notificacao)
+### Parte final
 
-- Sobrescreve `enviar()`: chama `super.enviar()` e acrescenta `"  (via SMS, mensagem cortada em 160 caracteres)"`.
+1. Só **depois** de a primeira parte funcionar, crie `PushNotificacao`.
+2. Adicione uma à fila e envie de novo, sem tocar na central.
 
-### Classe CentralDeNotificacoes (pacote `model`)
+## Estrutura de pastas
 
-Atributo:
+```text
+minhas-solucoes/modulo-12/ex03/
+  model/
+    Notificacao.ts
+    EmailNotificacao.ts
+    SmsNotificacao.ts
+    CentralDeNotificacoes.ts
+    PushNotificacao.ts
+  app/
+    TesteCentral.ts
+```
 
-- `fila` (`List<Notificacao>`)
+## Exemplo de saída
 
-Métodos:
+```text
+--- Primeiro envio (2 tipos) ---
+Enviando para ana@email.com: Sua fatura chegou.
+  (via email, com assunto formatado)
+Enviando para 11999998888: Seu pedido saiu para entrega.
+  (via SMS, cortada em 160 caracteres)
 
-- `adicionar(Notificacao notificacao)`: adiciona à fila.
-- `enviarTodas()`: percorre a fila e chama `enviar()` de cada uma, num único laço, sem `instanceof`.
-
-### Classe TesteCentral (pacote `app`)
-
-1. Crie uma `CentralDeNotificacoes`.
-2. Adicione pelo menos um `EmailNotificacao` e um `SmsNotificacao`.
-3. Chame `enviarTodas()` e confirme que cada tipo mostrou sua própria linha extra.
-
-### Parte final: a prova do polimorfismo
-
-1. **Sem alterar nenhuma linha de `CentralDeNotificacoes` ou `TesteCentral` feitas até aqui**, crie uma NOVA classe `PushNotificacao` (pacote `model`, herda de `Notificacao`), sobrescrevendo `enviar()` do seu próprio jeito (invente o texto extra).
-2. Adicione uma instância de `PushNotificacao` na fila (isso sim exige uma linha nova no `TesteCentral`, um `adicionar(...)` a mais) e rode de novo. Confirme que `enviarTodas()` já sabe lidar com o tipo novo.
+--- Segundo envio (3 tipos) ---
+Enviando para ana@email.com: Sua fatura chegou.
+  (via email, com assunto formatado)
+Enviando para 11999998888: Seu pedido saiu para entrega.
+  (via SMS, cortada em 160 caracteres)
+Enviando para dispositivo-123: Voce tem uma nova mensagem.
+  (via push, com o icone do aplicativo)
+```
 
 ## Critérios de aceitação
 
-- [ ] `enviarTodas()` não tem nenhum `instanceof` nem `cast`
-- [ ] `PushNotificacao` foi criada DEPOIS, sem exigir nenhuma mudança em `CentralDeNotificacoes`
-- [ ] A única mudança em `TesteCentral` para incluir o tipo novo foi adicionar a instância à fila
-- [ ] Os três tipos de notificação produzem saída visivelmente diferente ao rodar
+- [ ] `npx tsc --noEmit` passa sem erros e o programa executa com `node`
+- [ ] `CentralDeNotificacoes` não cita o nome de nenhuma filha
+- [ ] Criar `PushNotificacao` não exigiu mudar a central
+
+## Dica
+
+Escreva a central pensando só no tipo `Notificacao`.
 
 ## Para pensar (traga para a aula)
 
-Se `enviarTodas()` tivesse sido escrito com uma escada de `if (notificacao instanceof EmailNotificacao) { ... } else if (...)`, o que você precisaria ter mudado no passo 4? E no passo 5?
+Se `enviarTodas()` fosse uma escada de `instanceof`, o que precisaria mudar para incluir o push?
 
 ---
 

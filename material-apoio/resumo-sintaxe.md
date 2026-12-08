@@ -2,7 +2,7 @@
 
 Consulta rápida da sintaxe usada nos módulos, na ordem em que aparece. Para os conceitos, veja o [GLOSSARIO](../GLOSSARIO.md); aqui é só o "como se escreve".
 
-> Esta cola cobre os módulos **00 a 11**, já convertidos. As seções dos demais módulos entram aqui conforme cada módulo for convertido.
+> Esta cola cobre os módulos **00 a 12**, já convertidos. As seções dos demais módulos entram aqui conforme cada módulo for convertido.
 
 ## Verificar e executar (módulo 00)
 
@@ -331,7 +331,18 @@ export class Carro extends Veiculo {
 }
 ```
 
-## Quando o `tsc` reclama (módulos 00 a 11)
+## Polimorfismo (módulo 12)
+
+```ts
+const veiculos: Veiculo[] = [new Carro("a"), new Moto("b")];
+for (const v of veiculos) v.acelerar(10);      // Cada objeto roda a sua versão
+
+if (v instanceof Moto) v.empinar();            // Estreitamento
+
+default: { const faltou: never = forma; }      // Todos os casos tratados?
+```
+
+## Quando o `tsc` reclama (módulos 00 a 12)
 
 | Código | Mensagem (resumo) | Causa comum |
 | --- | --- | --- |
@@ -369,9 +380,11 @@ export class Carro extends Veiculo {
 | `TS4113` | This member cannot have an 'override' modifier because it is not declared in the base class | `override` num nome que a mãe não tem |
 | `TS4114` | This member must have an 'override' modifier because it overrides a member in the base class | Sobrescreveu sem avisar |
 | `TS2445` | Property is protected and only accessible within class and its subclasses | Acessou um membro `protected` de fora |
+| `TS2416` | Property in type is not assignable to the same property in base type | Sobrescrita com assinatura incompatível |
+| `TS2393` | Duplicate function implementation | Dois métodos com o mesmo nome e dois corpos |
 
 Já `TS2540` (escrever numa propriedade só de leitura) e `TS2564` (campo sem valor inicial) valem também para getters sem setter e para campos preenchidos só por setters.
 
 ## Seções dos próximos módulos
 
-As seções dos módulos 12 a 15 entram aqui conforme cada um for convertido.
+As seções dos módulos 13 a 15 entram aqui conforme cada um for convertido.

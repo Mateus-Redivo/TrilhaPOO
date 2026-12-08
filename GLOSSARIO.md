@@ -34,6 +34,8 @@ Os termos estão em ordem alfabética, e a marca no fim de cada verbete diz em q
 
 **Entrada de dados (`readline`)**: leitura do que a pessoa digita no terminal, feita com `node:readline/promises`. *(Módulo 09)*
 
+**Estreitamento (narrowing)**: o `tsc` passa a enxergar um tipo mais específico dentro de um `if` que o testa, por exemplo com `instanceof`. *(Módulo 12)*
+
 **Exceção**: um objeto que representa um erro durante a execução, lançado com `throw` e tratado com `try/catch`. Em TypeScript nada obriga a tratá-lo, e o valor capturado no `catch` chega como `unknown`. *(Módulo 15)*
 
 ## F
@@ -68,6 +70,8 @@ Os termos estão em ordem alfabética, e a marca no fim de cada verbete diz em q
 
 ## L
 
+**Ligação dinâmica**: a versão do método é escolhida na execução, conforme o objeto real. *(Módulo 12)*
+
 **Lista (array)**: sequência de valores do mesmo tipo, que cresce conforme necessário (`Aluno[]`) e costuma ser percorrida com `for...of`. *(Módulo 01)*
 
 ## M
@@ -92,7 +96,7 @@ Os termos estão em ordem alfabética, e a marca no fim de cada verbete diz em q
 
 **Parâmetro com valor padrão**: parâmetro que ganha um valor quando quem chama o omite, como em `altura: number = 1.70`. *(Módulo 04)*
 
-**Polimorfismo**: "muitas formas": tratar objetos de classes diferentes por um tipo comum e deixar cada um responder do seu jeito. *(Módulo 12)*
+**Polimorfismo**: tratar objetos de tipos diferentes pelo tipo comum, cada um respondendo à sua maneira. *(Módulo 12)*
 
 **`private` e `#campo`**: duas formas de esconder um atributo. `private` é uma conferência do `tsc` e some na execução, enquanto `#campo` é do próprio JavaScript e vale também quando o programa roda. *(Módulo 05)*
 
@@ -112,7 +116,7 @@ Os termos estão em ordem alfabética, e a marca no fim de cada verbete diz em q
 
 **Sobrecarga (overload)**: várias formas de chamar o mesmo método ou construtor. Em TypeScript são assinaturas sem corpo seguidas de uma única implementação, conferidas só pelo `tsc`. *(Módulo 04)*
 
-**Sobrescrita (override)**: a classe filha fornece uma nova implementação para um método herdado. Marcamos com a palavra `override`, e o `tsc` confere que o método existe na mãe. *(Módulo 11)*
+**Sobrescrita (override)**: a classe filha dá um corpo novo a um método da mãe, com assinatura compatível. *(Módulo 12)*
 
 **`static`**: marca membros que pertencem à classe, e não a cada objeto. Aparece nos métodos de fábrica do módulo 04 e é aprofundado no módulo 07. *(Módulo 04)*
 
@@ -133,6 +137,8 @@ Os termos estão em ordem alfabética, e a marca no fim de cada verbete diz em q
 **`tsc` e `node`**: o `tsc` verifica os tipos sem executar nada, e o `node` executa o arquivo apagando os tipos sem conferi-los. Por isso verificamos antes de executar. *(Módulo 00)*
 
 ## U
+
+**União discriminada**: união de formatos de objeto que têm um campo em comum dizendo qual é qual. *(Módulo 12)*
 
 **União literal**: um tipo que aceita só alguns valores exatos: `type Situacao = "aprovado" | "reprovado"`. *(Módulo 01)*
 

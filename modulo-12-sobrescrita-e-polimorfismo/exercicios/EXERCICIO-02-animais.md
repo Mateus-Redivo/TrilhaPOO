@@ -2,65 +2,48 @@
 
 | Nível | Tempo estimado | Conceitos |
 | --- | --- | --- |
-| 2 de 3 | 1h | herança, sobrescrita, sobrecarga, polimorfismo |
+| 2 de 3 | 1h | sobrescrita, valor padrão, ligação dinâmica pelo `this` |
 
 ## Objetivo
 
-Construir uma hierarquia de animais onde `emitirSom()` se comporta diferente para cada tipo, e provar isso com uma lista que trata todos pelo tipo comum, sem `instanceof`.
+Escrever o formato da mensagem uma vez só, na mãe, e deixar cada filha trocar apenas o som.
 
 ## Requisitos
 
-### Classe Animal (pacote `model`)
+### Classe Animal (pasta `model/`)
 
-Atributos protegidos:
+- `readonly nome` e `readonly idade`.
+- `som(): string`: devolve um som genérico.
+- `emitirSom(vezes = 1)`: imprime `"[nome] diz: [som]"` a quantidade pedida.
+- `exibirInfo()`.
 
-- `nome` (String)
-- `idade` (int)
+### Classes Cachorro, Gato e Passaro (pasta `model/`)
 
-Construtor: recebe `nome` e `idade`.
+- Sobrescrevem `som()`.
+- **Não** sobrescrevem `emitirSom`.
+- `Passaro` recebe também `voa: boolean` e acrescenta isso em `exibirInfo()`.
 
-Métodos:
+### Programa TesteAnimais (pasta `app/`)
 
-- `emitirSom()`: imprime `"[nome] faz um som generico."`. Será sobrescrito pelas filhas.
-- `emitirSom(int vezes)`: SOBRECARGA, chama `emitirSom()` repetidas vezes.
-- `exibirInfo()`: imprime nome e idade.
-
-### Classe Cachorro (pacote `model`, herda de Animal)
-
-- Construtor: recebe `nome` e `idade`, chama `super(...)`.
-- Sobrescreve `emitirSom()` para imprimir `"[nome] diz: Au au!"`.
-
-### Classe Gato (pacote `model`, herda de Animal)
-
-- Construtor: recebe `nome` e `idade`, chama `super(...)`.
-- Sobrescreve `emitirSom()` para imprimir `"[nome] diz: Miau!"`.
-
-### Classe Passaro (pacote `model`, herda de Animal)
-
-- Construtor: recebe `nome`, `idade` e `capazDeVoar` (boolean).
-- Sobrescreve `emitirSom()` para imprimir `"[nome] diz: Piu piu!"`.
-- Sobrescreve `exibirInfo()`: chama a versão da mãe com `super.exibirInfo()` e acrescenta se voa ou não.
-
-### Classe TesteAnimais (pacote `app`)
-
-1. Teste `emitirSom()` e `emitirSom(3)` (a sobrecarga) num `Cachorro`.
-2. Crie uma `List<Animal>` com pelo menos um `Cachorro`, um `Gato` e um `Passaro`.
-3. Em UM único laço `for`, chame `emitirSom()` de cada animal da lista.
-4. Num comentário, explique como o Java escolheu qual `emitirSom()` executar em cada volta, sem usar `instanceof` em nenhum lugar do código.
+1. Num cachorro, chame `emitirSom()` e `emitirSom(3)`.
+2. Monte um `Animal[]` com os três tipos e chame `emitirSom()` num laço.
+3. Num comentário, explique como o som certo foi encontrado.
+4. Exiba as informações de todos.
 
 ## Estrutura de pastas
 
 ```text
-model/
-  Animal.java
-  Cachorro.java
-  Gato.java
-  Passaro.java
-app/
-  TesteAnimais.java
+minhas-solucoes/modulo-12/ex02/
+  model/
+    Animal.ts
+    Cachorro.ts
+    Gato.ts
+    Passaro.ts
+  app/
+    TesteAnimais.ts
 ```
 
-## Exemplo de saída (trecho)
+## Exemplo de saída
 
 ```text
 Rex diz: Au au!
@@ -72,15 +55,24 @@ Rex diz: Au au!
 Rex diz: Au au!
 Mimi diz: Miau!
 Bibi diz: Piu piu!
+
+--- Informacoes ---
+Nome: Rex, Idade: 3
+Nome: Mimi, Idade: 2
+Nome: Bibi, Idade: 1
+Voa: sim
 ```
 
 ## Critérios de aceitação
 
-- [ ] `emitirSom()` de cada subclasse imprime uma mensagem diferente
-- [ ] `emitirSom(3)` chama `emitirSom()` três vezes: é a sobrecarga em ação, não um método novo
-- [ ] O laço da parte 3 usa só o tipo `Animal`, sem `instanceof` e sem cast
-- [ ] Cada `@Override` está presente e correto
+- [ ] `npx tsc --noEmit` passa sem erros e o programa executa com `node`
+- [ ] O texto `diz:` aparece uma única vez no código
+- [ ] Não há `instanceof` em lugar nenhum
 
 ## Dica
 
-Se o seu laço precisar de `instanceof` para funcionar, algo está errado: o `@Override` em cada filha existe exatamente para o laço não precisar saber o tipo concreto.
+Dentro de `emitirSom`, chame `this.som()`.
+
+---
+
+Gabarito: [gabaritos/modulo-12/ex02-animais/](../../gabaritos/modulo-12/ex02-animais/), depois de tentar, não antes.
