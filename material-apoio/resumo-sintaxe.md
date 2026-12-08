@@ -2,7 +2,7 @@
 
 Consulta rápida da sintaxe usada nos módulos, na ordem em que aparece. Para os conceitos, veja o [GLOSSARIO](../GLOSSARIO.md); aqui é só o "como se escreve".
 
-> Esta cola cobre os módulos **00 a 09**, já convertidos. As seções dos demais módulos entram aqui conforme cada módulo for convertido.
+> Esta cola cobre os módulos **00 a 10**, já convertidos. As seções dos demais módulos entram aqui conforme cada módulo for convertido.
 
 ## Verificar e executar (módulo 00)
 
@@ -304,7 +304,19 @@ async function ler(): Promise<string> {              // async devolve Promise
 for (const [posicao, item] of lista.entries()) { }   // Posição e item
 ```
 
-## Quando o `tsc` reclama (módulos 00 a 09)
+## Igualdade (módulo 10)
+
+```ts
+a === b;                                  // Mesmo objeto?
+mesmoAluno(outro: Aluno): boolean {       // Mesma identidade?
+    return this.matricula === outro.matricula;
+}
+lista.some((a) => a.mesmoAluno(novo));    // Existe alguém igual?
+porMatricula.set(novo.matricula, novo);   // Map por identidade não duplica
+objeto instanceof Aluno;                  // Veio da classe?
+```
+
+## Quando o `tsc` reclama (módulos 00 a 10)
 
 | Código | Mensagem (resumo) | Causa comum |
 | --- | --- | --- |
@@ -337,9 +349,10 @@ for (const [posicao, item] of lista.entries()) { }   // Posição e item
 | `TS2345` | Argument of type X is not assignable to parameter of type Y | Passou um argumento de tipo errado |
 | `TS2532` | Object is possibly undefined | Usou o resultado de `find` ou `get` sem conferir |
 | `TS1308` | await expressions are only allowed within async functions | Usou `await` numa função sem `async` |
+| `TS2367` | This comparison appears to be unintentional because the types have no overlap | Comparou valores de tipos que nunca seriam iguais |
 
 Já `TS2540` (escrever numa propriedade só de leitura) e `TS2564` (campo sem valor inicial) valem também para getters sem setter e para campos preenchidos só por setters.
 
 ## Seções dos próximos módulos
 
-As seções dos módulos 10 a 15 entram aqui conforme cada um for convertido.
+As seções dos módulos 11 a 15 entram aqui conforme cada um for convertido.

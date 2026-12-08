@@ -2,60 +2,57 @@
 
 | Nível | Tempo estimado | Conceitos |
 | --- | --- | --- |
-| 1 de 3 | 30 min | `equals`, `hashCode`, `==` × `equals` |
+| 1 de 3 | 30 min | referência, comparação por conteúdo, objeto imutável |
 
 ## Objetivo
 
-Sobrescrever `equals`/`hashCode` numa classe simples, e comprovar na prática a diferença entre `==` e `equals`, sem lista nenhuma envolvida ainda.
+Comprovar a diferença entre "o mesmo objeto" e "objetos com o mesmo conteúdo".
 
 ## Requisitos
 
-### Classe Ponto (pacote `model`)
+### Classe Ponto (pasta `model/`)
 
-Atributos:
+- `readonly x` e `readonly y`.
+- `igualA(outro: Ponto | undefined): boolean`: iguais quando `x` e `y` coincidem. Com `undefined`, devolve `false`.
+- `movido(dx: number, dy: number): Ponto`: devolve um ponto **novo**.
+- `toString()` no formato `(x, y)`.
 
-- `x` (int)
-- `y` (int)
+### Programa TestePonto (pasta `app/`)
 
-Construtor:
+1. Crie `a` e `b` com (3, 4) e `c` com (5, 4).
+2. Imprima `a === b`, `a.igualA(b)`, `a.igualA(c)` e `a.igualA(undefined)`.
+3. Crie `d` movendo `a` em (2, 0), imprima `a` e `d` e compare `d` com `c`.
 
-- Recebe os dois valores.
+## Estrutura de pastas
 
-Métodos:
-
-- `equals(Object o)`: dois pontos são iguais quando têm o MESMO `x` e o MESMO `y`.
-- `hashCode()`: usando os mesmos dois campos usados no `equals`.
-- `toString()` sobrescrito, no formato `(x, y)`.
-
-### Classe TestePonto (pacote `app`)
-
-1. Crie `Ponto a = new Ponto(3, 4);` e `Ponto b = new Ponto(3, 4);`.
-2. Imprima `a == b` (deve ser `false`: são dois objetos diferentes na memória).
-3. Imprima `a.equals(b)` (deve ser `true`: mesmo conteúdo).
-4. Imprima `a.hashCode()` e `b.hashCode()` (devem ser iguais, pelo contrato).
-5. Crie `Ponto c = new Ponto(5, 4);` (só o `x` diferente) e imprima `a.equals(c)` (deve ser `false`).
-6. Compare `a.equals(null)`: deve devolver `false`, não lançar exceção.
+```text
+minhas-solucoes/modulo-10/ex01/
+  model/
+    Ponto.ts
+  app/
+    TestePonto.ts
+```
 
 ## Exemplo de saída
 
 ```text
-a == b -> false
-a.equals(b) -> true
-a.hashCode() == b.hashCode() -> true
-a.equals(c) -> false
-a.equals(null) -> false
+a === b -> false
+a.igualA(b) -> true
+a.igualA(c) -> false
+a.igualA(undefined) -> false
+a = (3, 4), d = (5, 4)
+d.igualA(c) -> true
 ```
 
 ## Critérios de aceitação
 
-- [ ] `a == b` é `false` mesmo com os mesmos valores
-- [ ] `a.equals(b)` é `true` quando `x` e `y` são iguais nos dois
-- [ ] `a.hashCode()` e `b.hashCode()` são iguais quando `a.equals(b)` é `true`
-- [ ] `a.equals(null)` devolve `false` sem lançar `NullPointerException`
+- [ ] `npx tsc --noEmit` passa sem erros e o programa executa com `node`
+- [ ] `igualA` compara os dois campos
+- [ ] `movido` não altera o ponto original
 
 ## Dica
 
-Use `java.util.Objects.equals(...)` e `java.util.Objects.hash(...)` para não escrever a lógica de comparação na mão: é exatamente o que o exemplo guiado do módulo faz.
+Como os campos são `readonly`, a única forma de "mover" é criar outro objeto.
 
 ---
 

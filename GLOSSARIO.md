@@ -52,11 +52,13 @@ Os termos estão em ordem alfabética, e a marca no fim de cada verbete diz em q
 
 ## I
 
-**Igualdade (`===`)**: quando os dois lados são objetos, `===` compara referências, então dois objetos com o mesmo conteúdo criados separadamente são diferentes. Para comparar por conteúdo, escrevemos um método próprio. *(Módulo 10)*
+**Igualdade (`===`)**: entre objetos, `===` compara referências, então dois objetos com o mesmo conteúdo criados separadamente são diferentes. Para comparar por conteúdo, escrevemos um método próprio. *(Módulo 10)*
 
 **`import type`**: forma de importar algo que só existe para o `tsc`, como `interface` e `type`: `import type { Aluno } from "../types/Aluno.ts";`. O caminho termina sempre em `.ts`. *(Módulo 01)*
 
 **Inferência de tipo**: o TypeScript descobre o tipo sozinho quando o valor deixa isso óbvio: `const idade = 20` já é um `number`. *(Módulo 01)*
+
+**`instanceof`**: pergunta, na execução, se um objeto foi criado a partir de uma classe. *(Módulo 10)*
 
 **`interface`**: descreve a forma de um objeto, ou seja, quais campos ele tem e de que tipo. Não cria objeto nenhum e desaparece na execução. *(Módulo 01)*
 
@@ -96,6 +98,8 @@ Os termos estão em ordem alfabética, e a marca no fim de cada verbete diz em q
 
 **Refatoração**: melhorar a estrutura interna do código sem mudar o comportamento, como extrair funções e classes, renomear e eliminar repetição. *(Módulo 16)*
 
+**Referência**: o endereço de um objeto, que é o que a variável guarda. Atribuir ou passar para uma função copia o endereço, não o objeto. *(Módulo 10)*
+
 ## S
 
 **`Set`**: coleção que não repete valores. *(Módulo 08)*
@@ -113,6 +117,8 @@ Os termos estão em ordem alfabética, e a marca no fim de cada verbete diz em q
 ## T
 
 **`this`**: referência ao próprio objeto. Em TypeScript é obrigatório para acessar qualquer atributo ou método dele (`this.nome`). *(Módulo 03)*
+
+**Tipagem estrutural**: o TypeScript considera compatíveis os tipos que têm o mesmo formato, sem olhar o nome. *(Módulo 10)*
 
 **Tipo**: uma regra que diz que valores um dado aceita, como `string`, `number` e `boolean`. O `tsc` confere os tipos antes de o programa rodar, e eles desaparecem na execução. *(Módulo 01)*
 
