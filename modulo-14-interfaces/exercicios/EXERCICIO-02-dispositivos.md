@@ -2,59 +2,56 @@
 
 | Nível | Tempo estimado | Conceitos |
 | --- | --- | --- |
-| 2 de 3 | 1h30 | interface, implements, múltiplas interfaces, polimorfismo por interface |
+| 2 de 3 | 1h30 | múltiplas interfaces, função que recebe uma interface |
 
 ## Objetivo
 
-Modelar capacidades (conectar, carregar) como interfaces e provar que classes sem parentesco podem ser tratadas em conjunto.
+Modelar capacidades como interfaces e escrever um comportamento que serve a qualquer classe que as tenha.
 
 ## Requisitos
 
-### Interface Conectavel (pacote `model`)
+### Interfaces (pasta `types/`)
 
-- `void conectar(String rede)`
-- `void desconectar()`
-- `boolean isConectado()`
+- `Conectavel`: `readonly nome`, `readonly rede: string | undefined`, `conectar(rede)`, `desconectar()`.
+- `Carregavel`: `readonly nome`, `readonly bateria: number` (0 a 100), `carregar(minutos)`.
 
-### Interface Carregavel (pacote `model`)
+### Classes (pasta `model/`)
 
-- `void carregar(int minutos)`
-- `int getNivelBateria()`: 0 a 100
+| Classe | Contratos | Bateria |
+| --- | --- | --- |
+| `Smartphone` | os dois | começa em 50, ganha 1% por minuto |
+| `SmartTv` | `Conectavel` | não tem |
+| `FoneBluetooth` | `Carregavel` | começa em 20, ganha 2% por minuto |
 
-### Classes concretas (pacote `model`)
+Recuse rede com nome vazio e minutos menores ou iguais a zero.
 
-Crie três classes SEM herança entre si:
+### Função reconectar (arquivo `app/reconectar.ts`)
 
-- `Smartphone`: implementa `Conectavel` E `Carregavel`. Atributos: `modelo`, `nivelBateria` (começa em 50), `conectado`, `redeAtual`. Carregar aumenta 1% por minuto, travando em 100.
-- `SmartTv`: implementa apenas `Conectavel`. Atributos: `polegadas`, `conectado`, `redeAtual`. (TV fica na tomada: carregar não faz sentido para ela, e o modelo deve refletir isso.)
-- `FoneBluetooth`: implementa apenas `Carregavel`. Atributos: `marca`, `nivelBateria` (começa em 20). Carrega 2% por minuto.
+- `reconectar(aparelho: Conectavel)`: desconecta e conecta de novo na mesma rede; avisa se não estava conectado.
 
-Regras:
+### Programa TesteDispositivos (pasta `app/`)
 
-- `conectar` numa rede vazia deve ser recusado com aviso.
-- `carregar` com minutos <= 0 deve ser recusado com aviso.
-
-### Classe TesteDispositivos (pacote `app`)
-
-1. Crie um objeto de cada classe.
-2. Monte uma `List<Conectavel>` com quem pode conectar e conecte todos à rede "LabPOO" num único laço.
-3. Monte uma `List<Carregavel>` com quem pode carregar e carregue todos por 30 minutos num único laço, imprimindo a bateria de cada um.
-4. Observe que o `Smartphone` aparece NAS DUAS listas: escreva num comentário por que isso seria impossível só com herança.
+1. Conecte todos os conectáveis à rede `LabPOO` num laço.
+2. Carregue todos os carregáveis por 30 minutos num laço, mostrando a bateria.
+3. Reconecte a TV, tente conectar o celular numa rede vazia e carregar o fone por -5.
 
 ## Estrutura de pastas
 
 ```text
-model/
-  Conectavel.java
-  Carregavel.java
-  Smartphone.java
-  SmartTv.java
-  FoneBluetooth.java
-app/
-  TesteDispositivos.java
+minhas-solucoes/modulo-14/ex02/
+  types/
+    Conectavel.ts
+    Carregavel.ts
+  model/
+    Smartphone.ts
+    SmartTv.ts
+    FoneBluetooth.ts
+  app/
+    reconectar.ts
+    TesteDispositivos.ts
 ```
 
-## Exemplo de saída (trecho)
+## Exemplo de saída
 
 ```text
 Smartphone Galaxy conectado a rede LabPOO.
@@ -62,16 +59,24 @@ SmartTv 55pol conectada a rede LabPOO.
 
 Carregando por 30 minutos...
 Smartphone Galaxy: bateria 80%
-FoneBluetooth JBL: bateria 80%
+Fone JBL: bateria 80%
+
+SmartTv 55pol conectada a rede LabPOO.
+Nome de rede vazio
+Minutos devem ser maiores que zero
 ```
 
 ## Critérios de aceitação
 
-- [ ] Nenhuma herança entre as três classes concretas
-- [ ] Os laços dos itens 2 e 3 usam apenas os tipos das interfaces
-- [ ] Bateria nunca passa de 100 nem o programa aceita minutos negativos
-- [ ] O comentário do item 4 está escrito e faz sentido
+- [ ] `npx tsc --noEmit` passa sem erros e o programa executa com `node`
+- [ ] Não há herança entre as três classes
+- [ ] A bateria nunca passa de 100
+- [ ] `reconectar` não conhece nenhuma classe concreta
 
-## Desafio extra (opcional)
+## Dica
 
-Adicione um método `default` na interface `Conectavel` chamado `reconectar()`, que desconecta e conecta de novo na mesma rede. Pesquise "default method Java": é um recurso das interfaces modernas que os módulos não cobrem em aula.
+Guarde `aparelho.rede` numa constante antes de desconectar.
+
+---
+
+Gabarito: [gabaritos/modulo-14/ex02-dispositivos/](../../gabaritos/modulo-14/ex02-dispositivos/), depois de tentar, não antes.

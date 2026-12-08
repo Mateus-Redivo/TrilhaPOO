@@ -2,49 +2,68 @@
 
 | Nível | Tempo estimado | Conceitos |
 | --- | --- | --- |
-| 1 de 3 | 45 min | interface, `implements`, polimorfismo por interface |
+| 1 de 3 | 45 min | `interface`, `implements`, polimorfismo por interface |
 
 ## Objetivo
 
-Criar sua primeira interface do zero, com uma única interface implementada por classes sem parentesco, antes de combinar duas interfaces no próximo exercício.
+Escrever uma interface cumprida por duas classes sem parentesco.
 
 ## Requisitos
 
-### Interface MeioDePagamento (pacote `model`)
+### Interface MeioDePagamento (pasta `types/`)
 
-- `double calcularValorAPagar();`
-- `String getDescricao();`
+- `readonly descricao: string`
+- `valorAPagar(): number`
 
-### Classe Boleto (pacote `model`, implementa MeioDePagamento)
+### Classe Boleto (pasta `model/`)
 
-Atributos: `valor` (double), `diasParaVencer` (int).
+- Recebe o valor e os dias para vencer.
+- Vencido (dias negativos) paga 2% de multa.
+- `descricao`: `Boleto (vence em N dias)`.
 
-- `calcularValorAPagar()`: se `diasParaVencer` for negativo (vencido), aplica 2% de multa sobre `valor`; senão, devolve `valor` sem alteração.
-- `getDescricao()`: `"Boleto (vence em " + diasParaVencer + " dias)"`.
+### Classe Cartao (pasta `model/`)
 
-### Classe Cartao (pacote `model`, implementa MeioDePagamento)
+- Recebe o valor e as parcelas.
+- Com mais de uma parcela, 5% de juros.
+- `descricao`: `Cartao em Nx`.
 
-Atributos: `valor` (double), `numeroDeParcelas` (int).
+### Programa TestePagamentos (pasta `app/`)
 
-- `calcularValorAPagar()`: se `numeroDeParcelas` for maior que 1, aplica 5% de juros sobre `valor`; senão, devolve `valor` sem alteração.
-- `getDescricao()`: `"Cartao em " + numeroDeParcelas + "x"`.
+1. Monte um `MeioDePagamento[]` com boletos (200, vencido há 3 dias; 150, vence em 5) e cartões (300 em 3x; 100 em 1x).
+2. Num laço, mostre cada um e some o total.
 
-### Classe TestePagamentos (pacote `app`)
+## Estrutura de pastas
 
-1. Crie um `Boleto` vencido (`diasParaVencer` negativo) e um em dia.
-2. Crie um `Cartao` parcelado e um à vista (`numeroDeParcelas = 1`).
-3. Coloque os quatro numa `List<MeioDePagamento>`.
-4. Num único laço, exiba `getDescricao()` e `calcularValorAPagar()` de cada um, e some o total geral.
+```text
+minhas-solucoes/modulo-14/ex01/
+  types/
+    MeioDePagamento.ts
+  model/
+    Boleto.ts
+    Cartao.ts
+  app/
+    TestePagamentos.ts
+```
+
+## Exemplo de saída
+
+```text
+Boleto (vence em -3 dias): R$ 204.00
+Boleto (vence em 5 dias): R$ 150.00
+Cartao em 3x: R$ 315.00
+Cartao em 1x: R$ 100.00
+Total geral: R$ 769.00
+```
 
 ## Critérios de aceitação
 
-- [ ] `Boleto` e `Cartao` não têm nenhuma relação de herança entre si, só implementam a mesma interface
-- [ ] O laço do passo 4 usa só o tipo `MeioDePagamento`
-- [ ] A multa do boleto vencido e os juros do cartão parcelado são aplicados corretamente
+- [ ] `npx tsc --noEmit` passa sem erros e o programa executa com `node`
+- [ ] Não há herança entre `Boleto` e `Cartao`
+- [ ] Os percentuais são constantes com nome
 
 ## Dica
 
-Repare que esta interface se chama `MeioDePagamento`, não `Pagavel` como no exemplo guiado do módulo: são dois contratos diferentes, cada um pensado para seu próprio problema.
+`descricao` pode ser um `get`, porque o texto sai dos outros campos.
 
 ---
 

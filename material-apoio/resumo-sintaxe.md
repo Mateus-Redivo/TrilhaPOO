@@ -2,7 +2,7 @@
 
 Consulta rápida da sintaxe usada nos módulos, na ordem em que aparece. Para os conceitos, veja o [GLOSSARIO](../GLOSSARIO.md); aqui é só o "como se escreve".
 
-> Esta cola cobre os módulos **00 a 13**, já convertidos. As seções dos demais módulos entram aqui conforme cada módulo for convertido.
+> Esta cola cobre os módulos **00 a 14**, já convertidos. As seções dos demais módulos entram aqui conforme cada módulo for convertido.
 
 ## Verificar e executar (módulo 00)
 
@@ -354,7 +354,20 @@ export abstract class Forma {
 const total = formas.reduce((soma, f) => soma + f.area(), 0);
 ```
 
-## Quando o `tsc` reclama (módulos 00 a 13)
+## Interfaces (módulo 14)
+
+```ts
+export interface Pagavel {
+    readonly nome: string;
+    pagamento(): number;
+}
+export class Freelancer implements Pagavel, Avaliavel {}
+export interface Estudio extends Reproduzivel, Gravavel {}
+
+if ("avaliar" in item) {}   // Interface não existe na execução
+```
+
+## Quando o `tsc` reclama (módulos 00 a 14)
 
 | Código | Mensagem (resumo) | Causa comum |
 | --- | --- | --- |
@@ -397,9 +410,11 @@ const total = formas.reduce((soma, f) => soma + f.area(), 0);
 | `TS2511` | Cannot create an instance of an abstract class | `new` numa classe abstrata |
 | `TS2515` | Non-abstract class does not implement inherited abstract member | Filha sem um método obrigatório |
 | `TS1244` | Abstract methods can only appear within an abstract class | Método `abstract` em classe comum |
+| `TS2420` | Class incorrectly implements interface | Contrato assinado e não cumprido |
+| `TS2693` | 'X' only refers to a type, but is being used as a value here | `new` ou `instanceof` com interface |
 
 Já `TS2540` (escrever numa propriedade só de leitura) e `TS2564` (campo sem valor inicial) valem também para getters sem setter e para campos preenchidos só por setters.
 
 ## Seções dos próximos módulos
 
-As seções dos módulos 14 a 15 entram aqui conforme cada um for convertido.
+As seções dos módulos 15 a 15 entram aqui conforme cada um for convertido.

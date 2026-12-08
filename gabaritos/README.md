@@ -46,7 +46,8 @@ Exercícios de leitura/análise (sem código para escrever do zero) têm gabarit
 | [11 — Herança](../modulo-11-heranca/) | [ex01-moto](modulo-11/ex01-moto/) · [ex02-rpg](modulo-11/ex02-rpg/) · [ex03-eletrodomesticos](modulo-11/ex03-eletrodomesticos/) |
 | [12 — Sobrescrita e polimorfismo](../modulo-12-sobrescrita-e-polimorfismo/) | [ex01-instrumentos](modulo-12/ex01-instrumentos/) · [ex02-animais](modulo-12/ex02-animais/) · [ex03-central-de-notificacoes](modulo-12/ex03-central-de-notificacoes/) |
 | [13 — Abstração](../modulo-13-abstracao/) | [ex01-meios-de-transporte](modulo-13/ex01-meios-de-transporte/) · [ex02-formas-tridimensionais](modulo-13/ex02-formas-tridimensionais/) · [ex03-funcionarios](modulo-13/ex03-funcionarios/) |
-| 14 a 18 | Em construção: os gabaritos das pastas `modulo-14` a `modulo-17` são provisórios e ficam prontos junto com seus módulos. O módulo 18 (projeto integrador) não tem gabarito, de propósito. |
+| [14 — Interfaces](../modulo-14-interfaces/) | [ex01-formas-de-pagamento](modulo-14/ex01-formas-de-pagamento/) · [ex02-dispositivos](modulo-14/ex02-dispositivos/) · [ex03-central-multimidia](modulo-14/ex03-central-multimidia/) |
+| 15 a 18 | Em construção: os gabaritos das pastas `modulo-15` a `modulo-17` são provisórios e ficam prontos junto com seus módulos. O módulo 18 (projeto integrador) não tem gabarito, de propósito. |
 
 Todo módulo de conteúdo tem exatamente 3 exercícios, em ordem crescente de dificuldade (fixação → aplicação → desafio). O módulo 18 não tem exercícios próprios: ele é, inteiro, o exercício final.
 

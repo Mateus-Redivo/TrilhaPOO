@@ -2,61 +2,80 @@
 
 | Nível | Tempo estimado | Conceitos |
 | --- | --- | --- |
-| 3 de 3 | 1h30 | três interfaces, constante de interface, justificar a escolha interface × classe abstrata |
+| 3 de 3 | 1h30 | interface que estende interfaces, constante exportada |
 
 ## Objetivo
 
-Combinar três interfaces numa única classe, usar uma constante declarada na interface, e justificar por escrito por que cada uma das suas classes usou interface em vez de classe abstrata.
+Combinar três capacidades numa classe e justificar por que interface foi a ferramenta certa.
 
 ## Requisitos
 
-### Interface Reproduzivel (pacote `model`)
+### Pasta `types/`
 
-- `int VOLUME_MAXIMO = 100;` (numa interface, isso já é implicitamente `public static final`, mas escreva os modificadores por extenso mesmo assim, para deixar claro).
-- `void tocar();`
-- `void pausar();`
+- `Reproduzivel`: `tocar()` e `pausar()`. No mesmo arquivo, `export const VOLUME_MAXIMO = 100`.
+- `Gravavel`: `gravar(conteudo)`.
+- `Compartilhavel`: `compartilhar(destino)`.
+- `Estudio`: estende `Reproduzivel` e `Gravavel`.
 
-### Interface Gravavel (pacote `model`)
+### Pasta `model/`
 
-- `void gravar(String conteudo);`
+- `CaixaDeSom` cumpre `Reproduzivel`.
+- `Microfone` cumpre `Gravavel`.
+- `Smartphone` cumpre `Estudio` e `Compartilhavel`.
 
-### Interface Compartilhavel (pacote `model`)
+Ao tocar, mostre o volume máximo. Escreva um comentário explicando por que não há classe abstrata aqui.
 
-- `void compartilhar(String destino);`
+### Programa TesteCentral (pasta `app/`)
 
-### Classe CaixaDeSom (pacote `model`, implementa Reproduzivel)
+1. Toque tudo o que é `Reproduzivel`.
+2. Grave `nota de voz` em tudo o que é `Gravavel`.
+3. Compartilhe pelo smartphone com `grupo da familia`.
 
-- Atributo: `nome` (String).
-- `tocar()`: imprime que está tocando, mencionando `VOLUME_MAXIMO` na mensagem (ex.: `"volume maximo suportado: " + VOLUME_MAXIMO`).
-- `pausar()`: imprime que pausou.
+## Estrutura de pastas
 
-### Classe Microfone (pacote `model`, implementa Gravavel)
+```text
+minhas-solucoes/modulo-14/ex03/
+  types/
+    Reproduzivel.ts
+    Gravavel.ts
+    Compartilhavel.ts
+    Estudio.ts
+  model/
+    CaixaDeSom.ts
+    Microfone.ts
+    Smartphone.ts
+  app/
+    TesteCentral.ts
+```
 
-- Atributo: `nome` (String).
-- `gravar(String conteudo)`: imprime o que está gravando.
+## Exemplo de saída
 
-### Classe Smartphone (pacote `model`, implementa Reproduzivel, Gravavel e Compartilhavel)
+```text
+--- Reproduzivel ---
+Caixa JBL tocando (volume maximo: 100)
+Galaxy S24 tocando (volume maximo: 100)
 
-- Atributo: `nome` (String).
-- Implementa os quatro métodos das três interfaces.
+--- Gravavel ---
+Microfone de estudio gravando: nota de voz
+Galaxy S24 gravando: nota de voz
 
-### Classe TesteCentral (pacote `app`)
-
-1. Crie uma `CaixaDeSom`, um `Microfone` e um `Smartphone`.
-2. Monte uma `List<Reproduzivel>` com quem pode tocar (`CaixaDeSom` e `Smartphone`) e chame `tocar()` de cada um num laço.
-3. Monte uma `List<Gravavel>` com quem pode gravar (`Microfone` e `Smartphone`) e chame `gravar(...)` de cada um.
-4. Chame `compartilhar(...)` diretamente no `Smartphone` (só ele tem essa capacidade).
+--- Compartilhavel ---
+Galaxy S24 compartilhando com grupo da familia
+```
 
 ## Critérios de aceitação
 
-- [ ] `Smartphone` implementa as três interfaces e todos os métodos delas
-- [ ] `VOLUME_MAXIMO` é usado a partir de `CaixaDeSom` sem `Reproduzivel.VOLUME_MAXIMO` explícito (o nome sozinho já funciona, por herança de interface)
-- [ ] As listas dos passos 2 e 3 usam só os tipos de interface, sem `instanceof`
-- [ ] Cada uma das três classes tem um comentário explicando por que interface foi a ferramenta certa (em vez de classe abstrata), usando a tabela de decisão do módulo
+- [ ] `npx tsc --noEmit` passa sem erros e o programa executa com `node`
+- [ ] O número 100 aparece uma única vez
+- [ ] Os laços usam só tipos de interface
+
+## Dica
+
+Um mesmo `import` traz o valor e o tipo: `import { VOLUME_MAXIMO, type Reproduzivel } from "..."`.
 
 ## Para pensar (traga para a aula)
 
-`Smartphone` "é um" `Reproduzivel` E "é um" `Gravavel` E "é um" `Compartilhavel`, tudo ao mesmo tempo. Se essas três capacidades fossem três CLASSES abstratas em vez de interfaces, `Smartphone` conseguiria herdar das três? Por quê?
+Se as três capacidades fossem classes abstratas, `Smartphone` conseguiria estender todas?
 
 ---
 

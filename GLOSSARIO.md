@@ -28,6 +28,8 @@ Os termos estão em ordem alfabética, e a marca no fim de cada verbete diz em q
 
 **Construtor**: o método chamado na hora do `new`, responsável por inicializar o objeto. Em TypeScript tem sempre o nome `constructor` e não declara tipo de retorno. *(Módulo 03)*
 
+**Contrato**: o conjunto de membros que uma interface exige. *(Módulo 14)*
+
 ## E
 
 **Encapsulamento**: proteger os dados do objeto (`private`) e controlar o acesso por métodos e acessores. Impede que qualquer parte do programa mexa direto no atributo. *(Módulo 05)*
@@ -58,13 +60,15 @@ Os termos estão em ordem alfabética, e a marca no fim de cada verbete diz em q
 
 **Igualdade (`===`)**: entre objetos, `===` compara referências, então dois objetos com o mesmo conteúdo criados separadamente são diferentes. Para comparar por conteúdo, escrevemos um método próprio. *(Módulo 10)*
 
+**`implements`**: declara que uma classe cumpre uma interface, e o `tsc` confere. *(Módulo 14)*
+
 **`import type`**: forma de importar algo que só existe para o `tsc`, como `interface` e `type`: `import type { Aluno } from "../types/Aluno.ts";`. O caminho termina sempre em `.ts`. *(Módulo 01)*
 
 **Inferência de tipo**: o TypeScript descobre o tipo sozinho quando o valor deixa isso óbvio: `const idade = 20` já é um `number`. *(Módulo 01)*
 
 **`instanceof`**: pergunta, na execução, se um objeto foi criado a partir de uma classe. *(Módulo 10)*
 
-**`interface`**: descreve a forma de um objeto, ou seja, quais campos ele tem e de que tipo. Não cria objeto nenhum e desaparece na execução. *(Módulo 01)*
+**Interface**: descreve o que um objeto precisa ter, sem implementação. Some antes da execução. *(Módulo 14)*
 
 **Interface como contrato**: uma `interface` que declara métodos sem implementação, e quem usa `implements` é obrigado a escrevê-los. Uma classe pode implementar várias. *(Módulo 14)*
 
