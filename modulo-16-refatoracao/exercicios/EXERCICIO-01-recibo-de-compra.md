@@ -2,34 +2,53 @@
 
 | Nível | Tempo estimado | Conceitos |
 | --- | --- | --- |
-| 1 de 3 | 40 min | extração de método, DRY |
+| 1 de 3 | 40 min | extração de função, não repetir código |
 
 ## Objetivo
 
-Sua primeira refatoração: só extração de método, sem extração de classe ainda (isso vem no próximo exercício). A fórmula `preco * quantidade` está repetida três vezes: resolva com UM método.
+Fazer a primeira refatoração só com funções, sem criar classe.
 
-## O que fazer
+## Requisitos
 
-1. Compile e execute [codigo-inicial-recibo/ReciboDeCompra.java](codigo-inicial-recibo/ReciboDeCompra.java) e anote a saída exata.
-2. Crie um método `static double calcularSubtotal(double preco, int quantidade)` que devolve `preco * quantidade`.
-3. Troque as três contas repetidas (`subtotal1 = preco1 * quantidade1`, etc.) por chamadas a esse método.
-4. Rode de novo e confirme que a saída é EXATAMENTE igual à anotada no passo 1.
+Parta de [codigo-inicial-recibo/ReciboDeCompra.ts](codigo-inicial-recibo/ReciboDeCompra.ts).
+
+1. Rode o original e guarde a saída.
+2. Extraia `calcularSubtotal(preco: number, quantidade: number): number`.
+3. Extraia também a impressão da linha, numa função que devolve o subtotal para a soma.
+4. Rode e compare com a saída guardada.
 
 ## Estrutura de pastas
 
 ```text
-ReciboDeCompra.java   (sem pacote, mesmo padrão do código inicial)
+minhas-solucoes/modulo-16/ex01/
+  app/
+    ReciboDeCompra.ts
+```
+
+## Exemplo de saída
+
+É a mesma antes e depois.
+
+```text
+=== RECIBO ===
+
+Caderno x3 = R$ 38.70
+Caneta x5 = R$ 12.50
+Mochila x1 = R$ 89.90
+
+Total: R$ 141.10
 ```
 
 ## Critérios de aceitação
 
-- [ ] A fórmula `preco * quantidade` aparece escrita **uma única vez** no arquivo inteiro (dentro do método)
-- [ ] A saída depois da refatoração é idêntica à de antes, char por char
-- [ ] Nenhuma classe nova foi criada; a mudança é só a extração do método
+- [ ] `npx tsc --noEmit` passa sem erros e o programa executa com `node`
+- [ ] A conta `preco * quantidade` aparece uma única vez
+- [ ] Não há variáveis numeradas
+- [ ] A saída é idêntica à do original
 
 ## Dica
 
-Isso é exatamente o "Ato 1" do exemplo guiado do módulo: identificar o bloco repetido, criar um método que faz aquele cálculo, e trocar as repetições pela chamada.
+Faça um passo de cada vez: primeiro o subtotal, rode, depois a linha.
 
 ---
 

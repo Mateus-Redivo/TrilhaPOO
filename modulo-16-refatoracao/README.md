@@ -1,120 +1,186 @@
-# Módulo 15 — Refatoração: de código que funciona para código bom
+# Módulo 16 — Refatoração
 
-Você já sabe todos os conceitos de POO dos módulos anteriores. Este módulo ensina uma habilidade diferente, e talvez a mais usada na vida profissional: **melhorar código existente sem mudar o que ele faz**. É aqui que a POO deixa de ser sintaxe e vira ferramenta de pensamento.
+Você já conhece os conceitos de POO da trilha. Este módulo ensina uma habilidade diferente, e talvez a mais usada no trabalho: **melhorar um código existente sem mudar o que ele faz**. É aqui que a POO deixa de ser sintaxe e vira ferramenta de pensamento.
 
 ## Objetivos de aprendizagem
 
 Ao final deste módulo você será capaz de:
 
-- [ ] Identificar sinais de código com problema: duplicação, main gigante, variáveis numeradas
-- [ ] Extrair um trecho repetido para um método (extração de método)
-- [ ] Extrair dados + comportamento relacionados para uma classe (extração de classe)
-- [ ] Aplicar o princípio DRY (Don't Repeat Yourself, não se repita)
-- [ ] Refatorar em passos pequenos, testando a cada passo
+- [ ] Reconhecer sinais de problema: repetição, variáveis numeradas, números soltos
+- [ ] Extrair um trecho repetido para uma função ou método
+- [ ] Extrair dados e comportamento para uma classe
+- [ ] Usar o `tsc` como rede de segurança durante a mudança
+- [ ] Refatorar em passos pequenos, conferindo a cada passo
 
 ## Pré-requisitos
 
-[Módulo 14](../modulo-15-excecoes/) concluído.
+[Módulo 15](../modulo-15-excecoes/) concluído.
 
 ## Conceito
 
 ### Refatorar não é reescrever
 
-Refatoração tem uma regra sagrada: **o comportamento observável não muda**. Antes e depois, o programa imprime as mesmas coisas para as mesmas entradas. O que muda é a estrutura interna, e portanto o custo de dar manutenção amanhã.
+A regra é uma só: **o comportamento observável não muda**. Antes e depois, o programa imprime as mesmas coisas para as mesmas entradas. O que muda é a estrutura, e com ela o custo de manter o código amanhã.
 
-### Os "cheiros" de código (code smells)
+### Os sinais de problema (code smells)
 
-Sinais de que um código pede refatoração. Aprenda a farejá-los:
-
-| Cheiro | Como reconhecer |
+| Sinal | Como reconhecer |
 | --- | --- |
-| Código duplicado | O mesmo bloco copiado e colado, com pequenas variações |
-| Variáveis numeradas | `nome1, nome2, nome3...`, implorando para virar objetos numa lista |
-| Main gigante | Um método que faz tudo: lê, calcula, valida, imprime |
-| Números mágicos | `if (media >= 6.0)`. O que é 6.0? Por que 6.0? |
-| Nomes vagos | `x`, `aux`, `dados2`, `metodo1` |
+| Código duplicado | O mesmo bloco copiado, com pequenas variações |
+| Variáveis numeradas | `nome1`, `nome2`, `nome3`, pedindo para virar objetos numa lista |
+| Arquivo que faz tudo | Lê, valida, calcula e imprime no mesmo lugar |
+| Números mágicos | `if (media >= 6)`. O que é 6? |
+| Nomes vagos | `x`, `aux`, `dados2`, `fazer()` |
+| `any` | Um tipo que desliga a conferência justamente onde ela ajudaria |
 
-### O processo, passo a passo
+```ts
+// Antes: o que é 6?
+if (media >= 6) { }
 
-Nunca refatore tudo de uma vez. O ciclo seguro é:
+// Depois: o nome responde
+if (media >= NOTA_DE_APROVACAO) { }
+```
+
+### O ciclo seguro
 
 ```mermaid
 flowchart LR
-    A["Rodar e ANOTAR<br>a saida atual"] --> B["UMA melhoria<br>pequena"]
-    B --> C["Compilar e rodar"]
-    C --> D{"Saida identica?"}
+    A["Rodar e guardar<br>a saida atual"] --> B["Uma melhoria<br>pequena"]
+    B --> C["tsc e node"]
+    C --> D{"Saida igual?"}
     D -->|"sim"| B
-    D -->|"nao"| E["Desfazer e<br>tentar menor"]
+    D -->|"nao"| E["Desfazer e tentar<br>um passo menor"]
     E --> B
 ```
 
-### O exemplo do módulo, em três atos
-
-Abra [exemplo/antes/SistemaNotas.java](exemplo/antes/SistemaNotas.java): um sistema de notas com três alunos, todo dentro do `main`, com o cálculo de média e a regra de aprovação **copiados três vezes**.
-
-**Ato 1: Extração de método.** O bloco que calcula média e situação é idêntico nos três alunos; só mudam os valores. Primeiro passo natural:
-
-```java
-static String calcularSituacao(double media) {
-    if (media >= 6.0) return "Aprovado";
-    if (media >= 4.0) return "Recuperacao";
-    return "Reprovado";
-}
-```
-
-Já elimina a duplicação da REGRA. Mas os dados (`nome1`, `prova1a`...) continuam soltos e numerados: o cheiro persiste.
-
-**Ato 2: Extração de classe.** A pergunta-chave da POO: *quais dados andam sempre juntos, e que comportamento pertence a eles?* Nome e notas andam juntos; média e situação são calculadas A PARTIR deles. Isso é uma classe pedindo para existir, em [exemplo/depois/model/Aluno.java](exemplo/depois/model/Aluno.java):
-
-- `nome1, prova1a, prova1b, trabalho1` viram `new Aluno("Ana")` + `adicionarNota(...)`
-- o cálculo repetido vira o método `calcularMedia()`
-- a regra de aprovação vira `getSituacao()`, escrita UMA vez, no único lugar lógico
-
-**Ato 3: Mais uma classe.** A média da turma era uma conta solta no fim do main. De quem é essa responsabilidade? Da [Turma](exemplo/depois/model/Turma.java). Resultado final em [exemplo/depois/app/SistemaNotas.java](exemplo/depois/app/SistemaNotas.java): um main que só monta objetos e delega.
-
-Execute os dois e compare as saídas, devem ser equivalentes:
+Para guardar a saída e comparar depois, no PowerShell:
 
 ```bash
-cd exemplo/antes
-javac SistemaNotas.java && java SistemaNotas
-
-cd ../depois
-javac -d bin model/*.java app/*.java
-java -cp bin app.SistemaNotas
+node modulo-16-refatoracao/exemplo/antes/SistemaNotas.ts > antes.txt
+node modulo-16-refatoracao/exemplo/depois/app/SistemaNotas.ts > depois.txt
 ```
+
+Abra os dois arquivos lado a lado no editor, ou use o comando de comparação do seu terminal.
+
+### O tsc como rede de segurança
+
+Renomeie um método e o `tsc` aponta **todos** os lugares que ainda usam o nome antigo. Mude o tipo de um campo e ele mostra quem dependia do tipo anterior. No VS Code, a tecla F2 renomeia um símbolo no projeto inteiro. Isso só funciona onde há tipos: cada `any` é um buraco na rede.
+
+O `tsc` confere os tipos, não o resultado. Trocar `+` por `-` passa sem reclamação, e por isso a comparação das saídas continua necessária.
+
+### Uma tabela no lugar de uma escada
+
+Quando uma escada de `if` apenas **escolhe um valor** conforme o texto, um `Record` resolve, e o `tsc` cobra uma entrada para cada opção:
+
+```ts
+type Plano = "basico" | "premium";
+
+const MENSALIDADE: Record<Plano, number> = {
+    basico: 79,
+    premium: 129,
+};
+```
+
+| A escada escolhe | Use |
+| --- | --- |
+| Um valor fixo | `Record` |
+| Um comportamento diferente por tipo | Classes e polimorfismo |
+
+## Exemplo guiado
+
+A mesma aplicação em duas versões:
+
+- [antes/SistemaNotas.ts](exemplo/antes/SistemaNotas.ts): três alunos, tudo solto, a regra copiada três vezes.
+- [depois/model/Aluno.ts](exemplo/depois/model/Aluno.ts): os dados e as regras sobre eles.
+- [depois/model/Turma.ts](exemplo/depois/model/Turma.ts): a lista e a média geral.
+- [depois/app/SistemaNotas.ts](exemplo/depois/app/SistemaNotas.ts): só monta os objetos e delega.
+
+```bash
+npx tsc --noEmit
+node modulo-16-refatoracao/exemplo/antes/SistemaNotas.ts
+node modulo-16-refatoracao/exemplo/depois/app/SistemaNotas.ts
+```
+
+Roteiro de leitura, em três atos:
+
+1. **Extrair uma função.** O bloco que decide a situação é igual nos três alunos:
+
+   ```ts
+   function situacao(media: number): string {
+       if (media >= 6) return "Aprovado";
+       if (media >= 4) return "Recuperacao";
+       return "Reprovado";
+   }
+   ```
+
+   A regra deixa de se repetir, mas os dados continuam soltos e numerados.
+
+2. **Extrair uma classe.** Pergunte: quais dados andam juntos, e que comportamento pertence a eles? Nome e notas andam juntos; média e situação saem deles. Isso é a classe `Aluno`.
+
+3. **Extrair outra.** A média da turma era uma conta no fim do arquivo. A responsabilidade é da `Turma`.
+
+   ```mermaid
+   classDiagram
+       class Turma {
+           -_alunos : Aluno[]
+           +matricular(alunos)
+           +media() number
+       }
+       class Aluno {
+           +nome : string
+           -_notas : number[]
+           +media() number
+           +situacao() Situacao
+       }
+       Turma o-- Aluno
+   ```
 
 ### O teste do "e se mudar?"
 
-A prova de que a refatoração valeu a pena é perguntar "e se...":
-
-| Mudança pedida | Versão antes | Versão depois |
+| Mudança pedida | Antes | Depois |
 | --- | --- | --- |
-| Nota de corte vira 7.0 | Alterar em 3 lugares (esquecer 1 = bug) | Alterar 1 linha em `getSituacao()` |
-| Adicionar 4o aluno | Copiar e colar 15 linhas, renumerar tudo | 3 linhas: `new`, notas, `matricular` |
-| Aluno com 4 notas | Reescrever a fórmula da média daquele aluno | Nada muda: a lista aceita N notas |
+| A nota de aprovação vira 7 | Três lugares, e esquecer um é um bug | Uma constante |
+| Entra um quarto aluno | Copiar quinze linhas e renumerar | Uma linha |
+| Um aluno tem quatro notas | Reescrever a conta dele | Nada muda |
+
+Experimente: mude a nota de aprovação para 7 nas duas versões e conte as linhas alteradas.
+
+### Experimente quebrar
+
+Cada linha abaixo simula um passo malfeito de refatoração:
+
+| Sabotagem | O que acontece |
+| --- | --- |
+| Renomear `media()` e esquecer uma chamada antiga | `TS2339: Property 'calcularMedia' does not exist on type 'Aluno'.` |
+| Comparar a situação com um texto que não existe | `TS2367: This comparison appears to be unintentional because the types 'Situacao' and '"Aprovada"' have no overlap.` |
+| Acrescentar um plano e não preencher o `Record` | `TS2741: Property 'anual' is missing in type '{ basico: number; premium: number; }' but required in type 'Record<Plano, number>'.` |
+| Passar um texto onde entrou uma nota | `TS2345: Argument of type 'string' is not assignable to parameter of type 'number'.` |
 
 ## Exercícios
 
-1. [EXERCICIO-01-recibo-de-compra.md](exercicios/EXERCICIO-01-recibo-de-compra.md) (fixação): só extração de método, sem classe nova.
-2. [EXERCICIO-02-refatorar-farmacia.md](exercicios/EXERCICIO-02-refatorar-farmacia.md) (aplicação): você recebe um código monolítico funcionando e o transforma em POO, nos mesmos três atos.
-3. [EXERCICIO-03-eliminando-a-escada-de-if.md](exercicios/EXERCICIO-03-eliminando-a-escada-de-if.md) (desafio): substituir escada de `if` por polimorfismo.
+Cada exercício parte de um código que já funciona. Copie-o para `minhas-solucoes/modulo-16/exNN/` e refatore a cópia.
+
+1. [EXERCICIO-01-recibo-de-compra.md](exercicios/EXERCICIO-01-recibo-de-compra.md) (fixação): só extração de função.
+2. [EXERCICIO-02-refatorar-farmacia.md](exercicios/EXERCICIO-02-refatorar-farmacia.md) (aplicação): de variáveis soltas para uma classe.
+3. [EXERCICIO-03-eliminando-a-escada-de-if.md](exercicios/EXERCICIO-03-eliminando-a-escada-de-if.md) (desafio): polimorfismo no lugar da escada.
 
 ## Auto-avaliação
 
-- [ ] Sei apontar pelo menos três cheiros num código monolítico
-- [ ] Sei a diferença entre extração de método e extração de classe, e quando cada uma basta
-- [ ] Refatorei mantendo a saída idêntica (comparei de verdade)
-- [ ] Sei explicar DRY com um exemplo concreto de custo de manutenção
+- [ ] Sei apontar três sinais de problema num código
+- [ ] Sei quando uma função basta e quando os dados pedem uma classe
+- [ ] Comparei de verdade a saída antes e depois
+- [ ] Sei o que o `tsc` garante numa refatoração e o que ele não garante
 
 ## Erros comuns
 
 | Erro | O que está acontecendo |
 | --- | --- |
-| Refatorar e "aproveitar para melhorar" o comportamento | Duas mudanças ao mesmo tempo: se quebrar, você não sabe qual foi |
-| Extrair métodos que só repassam parâmetros entre si | Sinal de que os dados pedem uma CLASSE, não mais métodos |
-| Criar classes para tudo (`CalculadoraDeMedia`, `ImpressoraDeBoletim`...) | Fragmentação excessiva; comece pelo que os dados pedem |
-| Refatorar sem rodar o programa antes | Sem a saída original anotada, você não tem como saber se preservou o comportamento |
+| Refatorar e mudar o comportamento junto | Duas mudanças de uma vez: se quebrar, você não sabe qual foi |
+| Começar sem rodar o original | Sem a saída guardada não há como saber se foi preservada |
+| Funções que só repassam os mesmos parâmetros | Os dados pedem uma classe |
+| Criar classe para tudo | Fragmentação. Comece pelo que os dados pedem |
+| Calar o `tsc` com `any` ou `as` durante a mudança | A rede some justamente quando você precisa dela |
 
 ---
 
-Anterior: [Módulo 14](../modulo-15-excecoes/) | Próximo: [Módulo 16 — Estudo de caso: banco](../modulo-17-estudo-de-caso-banco/)
+Anterior: [Módulo 15 — Exceções](../modulo-15-excecoes/) | Próximo: [Módulo 17 — Estudo de caso: banco](../modulo-17-estudo-de-caso-banco/)

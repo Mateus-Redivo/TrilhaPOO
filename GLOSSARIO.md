@@ -26,6 +26,8 @@ Os termos estão em ordem alfabética, e a marca no fim de cada verbete diz em q
 
 **Classe utilitária**: classe que só tem membros `static` e um `private constructor`, usada para agrupar funções e constantes relacionadas. *(Módulo 07)*
 
+**Code smell**: sinal de que um código pede refatoração, como repetição ou números sem nome. *(Módulo 16)*
+
 **Construtor**: o método chamado na hora do `new`, responsável por inicializar o objeto. Em TypeScript tem sempre o nome `constructor` e não declara tipo de retorno. *(Módulo 03)*
 
 **Contrato**: o conjunto de membros que uma interface exige. *(Módulo 14)*
@@ -114,9 +116,11 @@ Os termos estão em ordem alfabética, e a marca no fim de cada verbete diz em q
 
 ## R
 
+**`Record`**: tipo de um objeto com uma entrada para cada chave de uma união. *(Módulo 16)*
+
 **`reduce`**: percorre um array acumulando um único resultado. *(Módulo 13)*
 
-**Refatoração**: melhorar a estrutura interna do código sem mudar o comportamento, como extrair funções e classes, renomear e eliminar repetição. *(Módulo 16)*
+**Refatoração**: mudar a estrutura de um código sem mudar o que ele faz. *(Módulo 16)*
 
 **Referência**: o endereço de um objeto, que é o que a variável guarda. Atribuir ou passar para uma função copia o endereço, não o objeto. *(Módulo 10)*
 

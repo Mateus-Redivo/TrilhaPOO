@@ -2,60 +2,73 @@
 
 | Nível | Tempo estimado | Conceitos |
 | --- | --- | --- |
-| 2 de 3 | 1h30 | extração de método, extração de classe, DRY |
+| 2 de 3 | 1h30 | extração de classe, constantes, `reduce` |
 
 ## Objetivo
 
-Você recebeu um programa que FUNCIONA: [codigo-inicial/Farmacia.java](codigo-inicial/Farmacia.java) calcula o total de uma venda com regras de desconto. Sua missão é transformá-lo em POO **sem alterar a saída**.
+Transformar em POO um programa que funciona, sem alterar a saída.
 
-## Passo 0 (obrigatório)
+## Requisitos
 
-Compile e execute o código inicial. Copie a saída para um arquivo de texto (ou print). Essa é a sua referência: ao final, a saída da versão refatorada deve ser idêntica.
+Parta de [codigo-inicial/Farmacia.ts](codigo-inicial/Farmacia.ts). Rode-o e guarde a saída antes de qualquer mudança.
 
-```bash
-cd codigo-inicial
-javac Farmacia.java
-java Farmacia
-```
+Responda num comentário no topo do seu programa:
 
-## O que refatorar
+1. Que bloco está repetido?
+2. Que variáveis estão numeradas?
+3. Que números mágicos existem e o que significam?
 
-Identifique no código inicial (anote como comentário no seu código final):
+### Classe ItemVenda (pasta `model/`)
 
-1. Qual bloco está duplicado três vezes?
-2. Quais variáveis estão "numeradas" (`nome1`, `nome2`...)?
-3. Quais números mágicos existem e o que significam?
+- Nome, preço, quantidade e se é genérico.
+- `subtotal()`, `desconto()` e `total()`.
+- A regra de desconto (20% para genérico; senão 10% acima de 100; senão zero) escrita uma vez, com constantes nomeadas.
+- `toString()` no formato da linha original.
 
-## Resultado esperado
+### Programa Farmacia (pasta `app/`)
+
+- Cria os itens numa lista, imprime cada um e o total.
+- Um quarto item deve custar uma linha.
+
+## Estrutura de pastas
 
 ```text
-model/
-  ItemVenda.java   (nome, preco, quantidade, generico)
-app/
-  Farmacia.java    (main enxuto: cria itens, imprime, soma)
+minhas-solucoes/modulo-16/ex02/
+  model/
+    ItemVenda.ts
+  app/
+    Farmacia.ts
 ```
 
-Requisitos da classe `ItemVenda`:
+## Exemplo de saída
 
-- Atributos privados com construtor.
-- `calcularSubtotal()`: preço x quantidade.
-- `calcularDesconto()`: A REGRA (20% genérico; senão 10% acima de R$ 100; senão zero) escrita UMA única vez. Extraia os percentuais para constantes com nome (`DESCONTO_GENERICO = 0.20`).
-- `calcularTotal()`: subtotal menos desconto.
-- `exibirLinha()`: imprime a linha do item no MESMO formato do original.
+É a mesma antes e depois.
 
-Requisitos do novo `main`:
+```text
+=== FARMACIA BEM BARATA ===
 
-- Cria os três itens, exibe cada um e imprime o total da venda.
-- Deve ser possível adicionar um quarto item com no máximo 2 linhas novas.
+Dipirona x3: R$ 20.40 (desconto R$ 5.10)
+Vitamina C x4: R$ 162.00 (desconto R$ 18.00)
+Protetor solar x1: R$ 60.00 (desconto R$ 0.00)
+
+Total da venda: R$ 242.40
+```
 
 ## Critérios de aceitação
 
-- [ ] Saída idêntica à versão original (compare linha a linha)
-- [ ] A regra de desconto existe em exatamente UM lugar
-- [ ] Nenhuma variável numerada sobreviveu
-- [ ] Os percentuais têm nome (constantes), não são números mágicos soltos
-- [ ] Comentário no código responde às 3 perguntas da seção "O que refatorar"
+- [ ] `npx tsc --noEmit` passa sem erros e o programa executa com `node`
+- [ ] A regra de desconto existe num lugar só
+- [ ] Não há variáveis numeradas nem números soltos
+- [ ] A saída é idêntica à do original
+
+## Dica
+
+Crie a classe, use-a num item só, compare a saída e então troque os outros.
 
 ## Desafio extra (opcional)
 
-Crie uma classe `Venda` que guarda uma `List<ItemVenda>` e sabe `calcularTotalVenda()` e `exibirCupom()`, o mesmo movimento do `Turma` no exemplo do módulo. Depois responda: se a farmácia criar um desconto novo para idosos, quantos arquivos você tocaria na sua versão? E na original?
+Crie uma classe `Venda` que guarda os itens e calcula o total. Se surgir um desconto para idosos, quantos arquivos você tocaria?
+
+---
+
+Gabarito: [gabaritos/modulo-16/ex02-refatorar-farmacia/](../../gabaritos/modulo-16/ex02-refatorar-farmacia/), depois de tentar, não antes.
