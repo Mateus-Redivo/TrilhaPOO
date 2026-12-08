@@ -12,6 +12,8 @@ Os termos estão em ordem alfabética, e a marca no fim de cada verbete diz em q
 
 **`as const`**: pede ao `tsc` que trate os valores de um objeto como fixos, cada um com seu próprio tipo literal. Usado para representar um conjunto fechado de valores. *(Módulo 07)*
 
+**`async` e `await`**: `await` espera o valor de uma Promise. Só vale dentro de uma função `async` ou direto no arquivo. *(Módulo 09)*
+
 **Atributo**: uma variável que pertence ao objeto e guarda o estado dele, declarada com seu tipo no topo da classe. `nome` e `idade` são atributos de `Pessoa`. *(Módulo 03)*
 
 ## C
@@ -28,7 +30,7 @@ Os termos estão em ordem alfabética, e a marca no fim de cada verbete diz em q
 
 **Encapsulamento**: proteger os dados do objeto (`private`) e controlar o acesso por métodos e acessores. Impede que qualquer parte do programa mexa direto no atributo. *(Módulo 05)*
 
-**Entrada de dados (`readline`)**: leitura do que o usuário digita no terminal, feita com o módulo `node:readline/promises` e `async/await`. *(Módulo 09)*
+**Entrada de dados (`readline`)**: leitura do que a pessoa digita no terminal, feita com `node:readline/promises`. *(Módulo 09)*
 
 **Exceção**: um objeto que representa um erro durante a execução, lançado com `throw` e tratado com `try/catch`. Em TypeScript nada obriga a tratá-lo, e o valor capturado no `catch` chega como `unknown`. *(Módulo 15)*
 
@@ -87,6 +89,8 @@ Os termos estão em ordem alfabética, e a marca no fim de cada verbete diz em q
 **Polimorfismo**: "muitas formas": tratar objetos de classes diferentes por um tipo comum e deixar cada um responder do seu jeito. *(Módulo 12)*
 
 **`private` e `#campo`**: duas formas de esconder um atributo. `private` é uma conferência do `tsc` e some na execução, enquanto `#campo` é do próprio JavaScript e vale também quando o programa roda. *(Módulo 05)*
+
+**Promise**: objeto que representa um valor que ainda vai chegar. Seu tipo diz o que vem dentro: `Promise<string>`. *(Módulo 09)*
 
 ## R
 

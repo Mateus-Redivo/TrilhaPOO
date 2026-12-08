@@ -173,4 +173,4 @@ Crie cada solução em `minhas-solucoes/modulo-08/exNN/`.
 
 ---
 
-Anterior: [Módulo 07 — static e classes utilitárias](../modulo-07-static-e-classes-utilitarias/) | Próximo: [Módulo 09 — Entrada de dados e menus](../modulo-09-scanner-e-menus/)
+Anterior: [Módulo 07 — static e classes utilitárias](../modulo-07-static-e-classes-utilitarias/) | Próximo: [Módulo 09 — Entrada de dados e menus](../modulo-09-entrada-e-menus/)

@@ -2,7 +2,7 @@
 
 Consulta rápida da sintaxe usada nos módulos, na ordem em que aparece. Para os conceitos, veja o [GLOSSARIO](../GLOSSARIO.md); aqui é só o "como se escreve".
 
-> Esta cola cobre os módulos **00 a 08**, já convertidos. As seções dos demais módulos entram aqui conforme cada módulo for convertido.
+> Esta cola cobre os módulos **00 a 09**, já convertidos. As seções dos demais módulos entram aqui conforme cada módulo for convertido.
 
 ## Verificar e executar (módulo 00)
 
@@ -287,7 +287,24 @@ get alunos(): readonly Aluno[] {         // Entrega só para leitura
 }
 ```
 
-## Quando o `tsc` reclama (módulos 00 a 08)
+## Entrada de dados (módulo 09)
+
+```ts
+import { createInterface } from "node:readline/promises";
+
+const rl = createInterface({ input: process.stdin, output: process.stdout });
+const texto = (await rl.question("Idade: ")).trim();
+const numero = texto === "" ? NaN : Number(texto);   // Number("") seria 0
+rl.close();
+
+async function ler(): Promise<string> {              // async devolve Promise
+    return await rl.question("Nome: ");
+}
+
+for (const [posicao, item] of lista.entries()) { }   // Posição e item
+```
+
+## Quando o `tsc` reclama (módulos 00 a 09)
 
 | Código | Mensagem (resumo) | Causa comum |
 | --- | --- | --- |
@@ -319,9 +336,10 @@ get alunos(): readonly Aluno[] {         // Entrega só para leitura
 | `TS2408` | Setters cannot return a value | Usou `return false` (ou outro valor) dentro de um `set` |
 | `TS2345` | Argument of type X is not assignable to parameter of type Y | Passou um argumento de tipo errado |
 | `TS2532` | Object is possibly undefined | Usou o resultado de `find` ou `get` sem conferir |
+| `TS1308` | await expressions are only allowed within async functions | Usou `await` numa função sem `async` |
 
 Já `TS2540` (escrever numa propriedade só de leitura) e `TS2564` (campo sem valor inicial) valem também para getters sem setter e para campos preenchidos só por setters.
 
 ## Seções dos próximos módulos
 
-As seções dos módulos 09 a 15 entram aqui conforme cada um for convertido.
+As seções dos módulos 10 a 15 entram aqui conforme cada um for convertido.
