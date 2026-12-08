@@ -2,8 +2,6 @@
 
 Consulta rápida da sintaxe usada nos módulos, na ordem em que aparece. Para os conceitos, veja o [GLOSSARIO](../GLOSSARIO.md); aqui é só o "como se escreve".
 
-> Esta cola cobre os módulos **00 a 17**, já convertidos. As seções dos demais módulos entram aqui conforme cada módulo for convertido.
-
 ## Verificar e executar (módulo 00)
 
 ```bash
@@ -396,7 +394,7 @@ constructor(nome: string, ...notas: number[]) {}   // Quantas notas vierem
 
 Ciclo: rodar e guardar a saída, mudar pouco, `tsc`, rodar, comparar.
 
-## Quando o `tsc` reclama (módulos 00 a 16)
+## Quando o `tsc` reclama
 
 | Código | Mensagem (resumo) | Causa comum |
 | --- | --- | --- |

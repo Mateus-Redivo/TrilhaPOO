@@ -1,7 +1,5 @@
 # Programação Orientada a Objetos com TypeScript
 
-> **Trilha em construção.** Os módulos **00 a 17** estão prontos. Os demais serão publicados aos poucos, na ordem.
-
 Bem-vindo! Este repositório é a trilha oficial da disciplina de POO. Ele foi organizado como uma **sequência de módulos**: cada módulo é uma aula autocontida, com teoria, exemplo comentado, exercícios e um checklist para você saber se está pronto para avançar.
 
 A trilha ensina POO com **TypeScript**, executado direto pelo **Node.js** (versão LTS). Você vai trabalhar com uma regra simples em todos os módulos: **tipo primeiro**. Antes de escrever o código que faz o trabalho, você descreve os dados com tipos; só depois constrói as funções e as classes em cima deles.
@@ -79,9 +77,7 @@ flowchart TD
 | [15](modulo-15-excecoes/) | Exceções | `throw`, `try`/`catch`/`finally`, erros próprios, `unknown` no `catch` e `cause` | Pronto |
 | [16](modulo-16-refatoracao/) | Refatoração | Extração de função e de classe, `tsc` como rede de segurança e `Record` | Pronto |
 | [17](modulo-17-estudo-de-caso-banco/) | Estudo de caso: banco | Leitura crítica de um sistema completo e como estendê-lo | Pronto |
-| [18](modulo-18-projeto-integrador/) | Projeto integrador | Você constrói seu próprio sistema, do zero | Em construção |
-
-> As pastas dos módulos marcados "Em construção" guardam material provisório: espere o módulo ficar pronto antes de estudar por ele. Os temas listados para eles são o plano e podem ser ajustados.
+| [18](modulo-18-projeto-integrador/) | Projeto integrador | Você constrói seu próprio sistema, do zero | Pronto |
 
 ## Os 4 pilares da POO e onde eles aparecem
 
