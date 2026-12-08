@@ -1,87 +1,92 @@
-# Exercício 03 — Eletrodomésticos de cozinha (desafio)
+# Exercício 03 — Eletrodomésticos (desafio)
 
 | Nível | Tempo estimado | Conceitos |
 | --- | --- | --- |
-| 3 de 3 | 1h | herança em três níveis, `super` chamando `super` |
+| 3 de 3 | 1h | três níveis de herança, `super` em cadeia, tipo literal |
 
 ## Objetivo
 
-Os exercícios anteriores tinham hierarquias de um nível (mãe → filha). Aqui você vai construir três níveis (avó → mãe → filha), e vai ver `super.exibirInfo()` disparar uma cadeia: a filha chama a mãe, que chama a avó.
+Construir três níveis de herança e ver `super.exibirInfo()` disparar uma cadeia: a filha chama a mãe, que chama a avó.
 
 ## Requisitos
 
-### Classe Eletrodomestico (pacote `model`), nível avó
+### Classe Eletrodomestico (pasta `model/`)
 
-Atributos protegidos:
+- `readonly marca: string` e `readonly voltagem: 110 | 220`.
+- Estado ligado privado, começando desligado.
+- `ligar()`, `desligar()` e `exibirInfo()`.
 
-- `marca` (String)
-- `voltagem` (int): `110` ou `220`
-- `ligado` (boolean), inicia `false`
+### Classe AparelhoCozinha (estende Eletrodomestico)
 
-Construtor: recebe `marca` e `voltagem`.
+- `readonly potencia: number`.
+- `exibirInfo()` acrescenta a potência.
 
-Métodos:
+### Classe Geladeira (estende AparelhoCozinha)
 
-- `ligar()`: muda `ligado` para `true`, imprime confirmação.
-- `desligar()`: muda `ligado` para `false`, imprime confirmação.
-- `exibirInfo()`: imprime marca, voltagem e se está ligado.
+- Temperatura começando em 4 graus.
+- **Sem construtor próprio.**
+- `resfriar(graus)`: recusa se a temperatura fosse passar de -5.
+- `exibirInfo()` acrescenta a temperatura.
 
-### Classe AparelhoCozinha (pacote `model`, herda de Eletrodomestico), nível mãe
+### Classe Microondas (estende AparelhoCozinha)
 
-Atributo protegido adicional:
+- `readonly tempoMaximo: number`.
+- `aquecer(minutos)`: recusa acima do máximo.
+- `exibirInfo()` acrescenta o tempo máximo.
 
-- `potenciaWatts` (int)
+### Programa TesteEletrodomesticos (pasta `app/`)
 
-Construtor: recebe `marca`, `voltagem` e `potenciaWatts`; repassa o que é da avó via `super(...)`.
+1. Crie e ligue uma geladeira (Brastemp, 220, 150) e um micro-ondas (Electrolux, 110, 1200, 10).
+2. Exiba as informações dos dois.
+3. Resfrie a geladeira em 3 graus e depois em 15.
+4. Aqueça por 5 e por 20 minutos.
 
-Sobrescrita:
+## Estrutura de pastas
 
-- `exibirInfo()`: chama `super.exibirInfo()` (que é o da `Eletrodomestico`) e acrescenta a potência.
+```text
+minhas-solucoes/modulo-11/ex03/
+  model/
+    Eletrodomestico.ts
+    AparelhoCozinha.ts
+    Geladeira.ts
+    Microondas.ts
+  app/
+    TesteEletrodomesticos.ts
+```
 
-### Classe Geladeira (pacote `model`, herda de AparelhoCozinha), nível filha
+## Exemplo de saída
 
-Atributo adicional:
+```text
+Brastemp ligado.
+Electrolux ligado.
 
-- `temperaturaAtual` (int), em graus Celsius, inicia em `4`
+--- Geladeira ---
+Marca: Brastemp | Voltagem: 220V | Ligado: sim
+Potencia: 150W
+Temperatura atual: 4 graus
 
-Construtor: recebe `marca`, `voltagem` e `potenciaWatts`; repassa via `super(...)`.
+--- Microondas ---
+Marca: Electrolux | Voltagem: 110V | Ligado: sim
+Potencia: 1200W
+Tempo maximo: 10 minutos
 
-Métodos:
+Geladeira resfriada para 1 graus.
+Erro: nao e possivel resfriar abaixo de -5 graus.
 
-- `resfriar(int graus)`: diminui `temperaturaAtual` em `graus`; recusa se o resultado for menor que `-5`.
-- `exibirInfo()` (sobrescrita): chama `super.exibirInfo()` (o da `AparelhoCozinha`, que por sua vez já chamou o da `Eletrodomestico`) e acrescenta a temperatura atual.
-
-### Classe Microondas (pacote `model`, herda de AparelhoCozinha), nível filha
-
-Atributo adicional:
-
-- `tempoMaximoMinutos` (int)
-
-Construtor: recebe `marca`, `voltagem`, `potenciaWatts` e `tempoMaximoMinutos`.
-
-Métodos:
-
-- `aquecer(int minutos)`: se `minutos` for maior que `tempoMaximoMinutos`, recusa e avisa o máximo permitido. Senão, imprime confirmação.
-- `exibirInfo()` (sobrescrita): chama `super.exibirInfo()` e acrescenta o tempo máximo.
-
-### Classe TesteEletrodomesticos (pacote `app`)
-
-1. Crie uma `Geladeira` e um `Microondas`.
-2. Ligue os dois.
-3. Chame `exibirInfo()` de cada um e confirme, lendo a saída, que os dados aparecem na ordem: avó, depois mãe, depois filha.
-4. Resfrie a geladeira em `15` graus (a partir de `4`, deve recusar por passar de `-5`... ajuste o teste para um valor que funcione e um que recuse).
-5. Aqueça o micro-ondas por um tempo válido, depois tente por um tempo além do máximo.
+Aquecendo por 5 minutos.
+Erro: o maximo permitido e 10 minutos.
+```
 
 ## Critérios de aceitação
 
-- [ ] Existe uma hierarquia de 3 níveis: `Eletrodomestico` → `AparelhoCozinha` → (`Geladeira` e `Microondas`)
-- [ ] `Geladeira.exibirInfo()` produz uma saída com informação dos TRÊS níveis, nessa ordem
-- [ ] Cada construtor chama `super(...)` na primeira linha, repassando só o que é da mãe/avó
-- [ ] `resfriar` e `aquecer` têm suas próprias regras de recusa, específicas de cada classe filha
+- [ ] `npx tsc --noEmit` passa sem erros e o programa executa com `node`
+- [ ] As informações saem na ordem avó, mãe, filha
+- [ ] `new Geladeira("X", 127, 100)` não compila
+- [ ] `Geladeira` não declara `constructor`
 
 ## Dica
 
-Pense em `super.exibirInfo()` como "primeiro deixa quem vier antes de mim terminar o trabalho dela". Quando `Geladeira.exibirInfo()` chama `super.exibirInfo()`, ela está chamando a versão de `AparelhoCozinha`, que, por sua vez, TAMBÉM chama `super.exibirInfo()` (a de `Eletrodomestico`) antes de acrescentar a potência. A cadeia se desenrola de trás para frente.
+Cada `exibirInfo` começa chamando `super.exibirInfo()`, e a cadeia se resolve sozinha.
 
 ---
 

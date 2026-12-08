@@ -2,7 +2,7 @@
 
 Consulta rápida da sintaxe usada nos módulos, na ordem em que aparece. Para os conceitos, veja o [GLOSSARIO](../GLOSSARIO.md); aqui é só o "como se escreve".
 
-> Esta cola cobre os módulos **00 a 10**, já convertidos. As seções dos demais módulos entram aqui conforme cada módulo for convertido.
+> Esta cola cobre os módulos **00 a 11**, já convertidos. As seções dos demais módulos entram aqui conforme cada módulo for convertido.
 
 ## Verificar e executar (módulo 00)
 
@@ -316,7 +316,22 @@ porMatricula.set(novo.matricula, novo);   // Map por identidade não duplica
 objeto instanceof Aluno;                  // Veio da classe?
 ```
 
-## Quando o `tsc` reclama (módulos 00 a 10)
+## Herança (módulo 11)
+
+```ts
+export class Carro extends Veiculo {
+    constructor(marca: string, portas: number) {
+        super(marca);                 // Antes de usar this
+        this.portas = portas;
+    }
+
+    override exibirInfo(): void {
+        super.exibirInfo();           // Reaproveita a mãe
+    }
+}
+```
+
+## Quando o `tsc` reclama (módulos 00 a 11)
 
 | Código | Mensagem (resumo) | Causa comum |
 | --- | --- | --- |
@@ -350,9 +365,13 @@ objeto instanceof Aluno;                  // Veio da classe?
 | `TS2532` | Object is possibly undefined | Usou o resultado de `find` ou `get` sem conferir |
 | `TS1308` | await expressions are only allowed within async functions | Usou `await` numa função sem `async` |
 | `TS2367` | This comparison appears to be unintentional because the types have no overlap | Comparou valores de tipos que nunca seriam iguais |
+| `TS2377` | Constructors for derived classes must contain a 'super' call | Construtor da filha sem `super(...)` |
+| `TS4113` | This member cannot have an 'override' modifier because it is not declared in the base class | `override` num nome que a mãe não tem |
+| `TS4114` | This member must have an 'override' modifier because it overrides a member in the base class | Sobrescreveu sem avisar |
+| `TS2445` | Property is protected and only accessible within class and its subclasses | Acessou um membro `protected` de fora |
 
 Já `TS2540` (escrever numa propriedade só de leitura) e `TS2564` (campo sem valor inicial) valem também para getters sem setter e para campos preenchidos só por setters.
 
 ## Seções dos próximos módulos
 
-As seções dos módulos 11 a 15 entram aqui conforme cada um for convertido.
+As seções dos módulos 12 a 15 entram aqui conforme cada um for convertido.

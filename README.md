@@ -1,6 +1,6 @@
 # Programação Orientada a Objetos com TypeScript
 
-> **Trilha em construção.** Os módulos **00 a 10** estão prontos. Os demais serão publicados aos poucos, na ordem.
+> **Trilha em construção.** Os módulos **00 a 11** estão prontos. Os demais serão publicados aos poucos, na ordem.
 
 Bem-vindo! Este repositório é a trilha oficial da disciplina de POO. Ele foi organizado como uma **sequência de módulos**: cada módulo é uma aula autocontida, com teoria, exemplo comentado, exercícios e um checklist para você saber se está pronto para avançar.
 
@@ -72,7 +72,7 @@ flowchart TD
 | [08](modulo-08-colecoes/) | Coleções | Listas tipadas, `find` e `filter`, listas `readonly`, `Map` e `Set` | Pronto |
 | [09](modulo-09-entrada-e-menus/) | Entrada de dados e menus | `readline` com `async`/`await`, conversão de texto, menus e cadastro em memória | Pronto |
 | [10](modulo-10-igualdade-de-objetos/) | Igualdade de objetos | Referências, `===`, comparação por identidade, `Map` por chave e tipagem estrutural | Pronto |
-| [11](modulo-11-heranca/) | Herança | `extends`, `super`, `override`, reaproveitamento de código | Em construção |
+| [11](modulo-11-heranca/) | Herança | `extends`, `super`, `override` e `protected` | Pronto |
 | [12](modulo-12-sobrescrita-e-polimorfismo/) | Sobrescrita e polimorfismo | Sobrecarga × sobrescrita, polimorfismo | Em construção |
 | [13](modulo-13-abstracao/) | Abstração | Classes e métodos abstratos | Em construção |
 | [14](modulo-14-interfaces/) | Interfaces | Contratos entre classes, `implements`, múltiplas interfaces | Em construção |

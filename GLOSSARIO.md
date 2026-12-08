@@ -22,6 +22,8 @@ Os termos estão em ordem alfabética, e a marca no fim de cada verbete diz em q
 
 **Classe abstrata**: classe marcada com `abstract`, que não pode ser criada com `new` e existe para ser mãe de outras. Pode ter métodos sem corpo, que as filhas são obrigadas a implementar. *(Módulo 13)*
 
+**Classe mãe e classe filha**: a filha declara `extends` e recebe os campos e métodos da mãe, podendo acrescentar ou substituir. *(Módulo 11)*
+
 **Classe utilitária**: classe que só tem membros `static` e um `private constructor`, usada para agrupar funções e constantes relacionadas. *(Módulo 07)*
 
 **Construtor**: o método chamado na hora do `new`, responsável por inicializar o objeto. Em TypeScript tem sempre o nome `constructor` e não declara tipo de retorno. *(Módulo 03)*
@@ -48,7 +50,7 @@ Os termos estão em ordem alfabética, e a marca no fim de cada verbete diz em q
 
 ## H
 
-**Herança**: uma classe (`Carro`) reaproveita e estende outra (`Veiculo`) usando `extends`. A filha ganha os membros da mãe e pode adicionar os seus. *(Módulo 11)*
+**Herança**: mecanismo que modela a relação "é um", reunindo o que é comum numa classe mãe. *(Módulo 11)*
 
 ## I
 
@@ -84,6 +86,8 @@ Os termos estão em ordem alfabética, e a marca no fim de cada verbete diz em q
 
 **Objeto (ou instância)**: um exemplar concreto criado a partir da classe com `new`, com valores próprios. Mudar um objeto não afeta o outro. *(Módulo 03)*
 
+**`override`**: marca um método que substitui o da classe mãe, e faz o `tsc` conferir isso. *(Módulo 11)*
+
 ## P
 
 **Parâmetro com valor padrão**: parâmetro que ganha um valor quando quem chama o omite, como em `altura: number = 1.70`. *(Módulo 04)*
@@ -93,6 +97,8 @@ Os termos estão em ordem alfabética, e a marca no fim de cada verbete diz em q
 **`private` e `#campo`**: duas formas de esconder um atributo. `private` é uma conferência do `tsc` e some na execução, enquanto `#campo` é do próprio JavaScript e vale também quando o programa roda. *(Módulo 05)*
 
 **Promise**: objeto que representa um valor que ainda vai chegar. Seu tipo diz o que vem dentro: `Promise<string>`. *(Módulo 09)*
+
+**`protected`**: visível na própria classe e nas filhas. *(Módulo 11)*
 
 ## R
 
@@ -112,7 +118,7 @@ Os termos estão em ordem alfabética, e a marca no fim de cada verbete diz em q
 
 **`static readonly`**: constante da classe. O `tsc` impede reatribuí-la, mas a proteção desaparece na execução. *(Módulo 07)*
 
-**`super`**: dentro da classe filha, referencia a classe mãe. `super(...)` chama o construtor dela e vem antes de qualquer uso de `this`. *(Módulo 11)*
+**`super`**: acesso à classe mãe: `super(...)` chama o construtor dela e `super.metodo()` chama a versão dela de um método. *(Módulo 11)*
 
 ## T
 

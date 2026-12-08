@@ -2,46 +2,73 @@
 
 | Nível | Tempo estimado | Conceitos |
 | --- | --- | --- |
-| 1 de 3 | 30 min | extends, super, @Override |
+| 1 de 3 | 30 min | `extends`, `super`, `override` |
 
 ## Objetivo
 
-Criar mais uma filha para a hierarquia de veículos do exemplo: o aquecimento perfeito antes do exercício do RPG.
+Criar mais uma filha para a hierarquia de veículos do exemplo.
 
 ## Requisitos
 
-Partindo do código do exemplo (copie `Veiculo.java` e `Carro.java` para a sua pasta de solução):
+Copie [Veiculo.ts](../exemplo/model/Veiculo.ts) para a sua pasta de solução.
 
-### Classe Moto (pacote `model`)
+### Classe Moto (pasta `model/`)
 
-- Herda de `Veiculo`.
-- Atributos adicionais: `cilindradas` (int) e `temBau` (boolean).
-- Construtor recebendo tudo e repassando o que é de `Veiculo` via `super(...)`.
-- Sobrescreva `fazerBarulho()` imprimindo algo digno de uma moto.
-- Sobrescreva `exibirInfo()` chamando `super.exibirInfo()` e acrescentando os dados da moto.
-- Método próprio: `empinar()`, só imprime se a velocidade atual for maior que 20 km/h; caso contrário avisa que é preciso ganhar velocidade.
+- Estende `Veiculo`.
+- `readonly cilindradas: number` e `readonly temBau: boolean`.
+- Construtor que repassa o que é de `Veiculo` com `super(...)`.
+- Sobrescreva `fazerBarulho()`.
+- Sobrescreva `exibirInfo()`, chamando a versão da mãe e acrescentando os dados da moto.
+- Método próprio `empinar()`: só funciona acima de 20 km/h, senão avisa.
 
-### Classe TesteMoto (pacote `app`)
+### Programa TesteMoto (pasta `app/`)
 
-1. Crie uma moto e exiba as informações completas.
-2. Tente `empinar()` parado (deve recusar).
-3. Acelere além de 20 km/h e `empinar()` de novo (deve funcionar).
-4. Chame `frear()`, método herdado, sem sobrescrever, para provar que veio de graça.
+1. Crie uma moto, exiba as informações e faça o barulho.
+2. Tente empinar parada.
+3. Acelere para 30 km/h e tente de novo.
+4. Freie, usando o método herdado.
 
 ## Estrutura de pastas
 
 ```text
-model/
-  Veiculo.java   (copiado do exemplo)
-  Carro.java     (copiado do exemplo)
-  Moto.java      (novo)
-app/
-  TesteMoto.java (novo)
+minhas-solucoes/modulo-11/ex01/
+  model/
+    Veiculo.ts
+    Moto.ts
+  app/
+    TesteMoto.ts
+```
+
+## Exemplo de saída
+
+```text
+Marca: Honda
+Modelo: CB 500
+Ano: 2024
+Velocidade: 0 km/h
+Cilindradas: 500
+Tem bau: Sim
+Vrum vrum vrum!
+
+Velocidade baixa demais para empinar: acelere acima de 20 km/h.
+
+Acelerando... Velocidade atual: 30 km/h
+A moto empinou! Segura firme!
+
+Freando... Velocidade atual: 20 km/h
 ```
 
 ## Critérios de aceitação
 
-- [ ] `Moto` não redeclara nenhum atributo que já existe em `Veiculo`
-- [ ] Construtor usa `super(...)` na primeira linha
-- [ ] As duas sobrescritas têm `@Override`
-- [ ] `empinar()` usa o getter/atributo herdado de velocidade para decidir
+- [ ] `npx tsc --noEmit` passa sem erros e o programa executa com `node`
+- [ ] `Moto` não redeclara nada que já existe em `Veiculo`
+- [ ] As duas sobrescritas usam `override`
+- [ ] `Veiculo.ts` não foi alterado
+
+## Dica
+
+Para consultar a velocidade, a classe mãe já oferece um `get`.
+
+---
+
+Gabarito: [gabaritos/modulo-11/ex01-moto/](../../gabaritos/modulo-11/ex01-moto/), depois de tentar, não antes.

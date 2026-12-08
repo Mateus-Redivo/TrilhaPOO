@@ -2,120 +2,90 @@
 
 | Nível | Tempo estimado | Conceitos |
 | --- | --- | --- |
-| 2 de 3 | 1h30 | herança, super, @Override, primeiro contato com polimorfismo |
+| 2 de 3 | 1h30 | herança, `super`, `override`, `protected` |
 
 ## Objetivo
 
-Construir uma hierarquia de personagens de RPG exercitando todas as ferramentas da herança, terminando com uma demonstração de polimorfismo que prepara o módulo 11.
+Construir uma hierarquia de personagens em que a regra da vida mora num lugar só e a classe filha não consegue burlá-la.
 
 ## Requisitos
 
-### Classe base Personagem (pacote `model`)
+### Classe Personagem (pasta `model/`)
 
-Atributos:
+- `readonly nome`, `classe` e `nivel`.
+- Vida privada, começando em 100, com `get vida`.
+- `protected alterarVida(variacao: number)`: soma a variação mantendo a vida entre 0 e 100.
+- `atacar(dano: number)`: o personagem sofre o dano. Recusa dano menor ou igual a zero.
+- `descansar(horas: number)`: recupera 5 por hora. Recusa horas menores ou iguais a zero.
+- `usarHabilidade()` e `exibirInfo()`.
 
-- `nome` (String)
-- `classe` (String)
-- `nivel` (int)
-- `vida` (double), valor inicial 100.0
+### Classe Guerreiro (pasta `model/`)
 
-Construtor:
+- Estende `Personagem`. O construtor recebe nome, nível, arma e armadura; a classe é sempre "Guerreiro".
+- Sobrescreve `usarHabilidade()`, `atacar()` (mensagem própria e depois a da mãe) e `exibirInfo()`.
+- `defender()`: perde 10 de vida.
+- `berrar()`.
 
-- Receba `nome`, `classe` e `nivel` como parâmetros.
+### Programa TestePersonagens (pasta `app/`)
 
-Métodos:
-
-- `atacar(double dano)`: reduz a vida do personagem e imprime a vida atual
-- `descansar(int horas)`: aumenta a vida em `horas * 5`
-- `usarHabilidade()`: imprime "O personagem esta usando uma habilidade!"
-- `exibirInfo()`: mostra as informações básicas
-- Getters para todos os atributos
-
-### Classe filha Guerreiro (pacote `model`)
-
-Atributos adicionais:
-
-- `arma` (String)
-- `armadura` (boolean)
-
-Construtor:
-
-- Receba `nome`, `nivel`, `arma` e status de armadura. A `classe` deve ser definida automaticamente como "Guerreiro".
-
-Métodos sobrescritos:
-
-- `usarHabilidade()`: imprime "Golpe devastador!"
-- `atacar(double dano)`: imprime uma mensagem específica ANTES de chamar o método da classe mãe
-- `exibirInfo()`: chama a versão da mãe e acrescenta arma e armadura
-
-Métodos específicos:
-
-- `defender()`: reduz a vida em 10 e imprime mensagem
-- `berrar()`: imprime "O guerreiro esta berrando de raiva!"
-
-### Classe TestePersonagens (pacote `app`)
-
-1. Crie um personagem genérico e teste os métodos básicos.
-2. Crie um guerreiro e teste a herança e as sobrescritas.
-3. Teste os métodos específicos do guerreiro.
-4. Demonstre polimorfismo: declare `Personagem p = new Guerreiro(...)` e chame `p.usarHabilidade()`. Observe QUAL versão executa e escreva a resposta num comentário do código.
+1. Teste um personagem genérico.
+2. Teste um guerreiro.
+3. Chame os métodos que só o guerreiro tem.
+4. Guarde um guerreiro numa variável do tipo `Personagem`, chame `usarHabilidade()` e escreva num comentário qual versão rodou.
 
 ## Estrutura de pastas
 
 ```text
-model/
-  Personagem.java
-  Guerreiro.java
-app/
-  TestePersonagens.java
+minhas-solucoes/modulo-11/ex02/
+  model/
+    Personagem.ts
+    Guerreiro.ts
+  app/
+    TestePersonagens.ts
 ```
 
 ## Exemplo de saída
 
 ```text
-=== TESTE DE HERANCA - PERSONAGENS RPG ===
-
-1. Criando um personagem generico:
+1. Um personagem generico:
 Nome: Merlin
 Classe: Mago
 Nivel: 10
-Vida: 100.0
-
-2. Testando metodos basicos:
-Merlin recebeu 20.0 de dano! Vida atual: 80.0
-Merlin descansou 4 horas. Vida atual: 100.0
+Vida: 100
+Merlin sofreu 20 de dano, vida restante: 80
+Merlin descansou por 4 horas, vida atual: 100
 O personagem esta usando uma habilidade!
 
-3. Criando um guerreiro:
+2. Um guerreiro:
 Nome: Conan
 Classe: Guerreiro
 Nivel: 8
-Vida: 100.0
+Vida: 100
 Arma: Espada de Ferro
-Armadura: true
-
-4. Testando heranca:
+Armadura: Equipada
 Guerreiro Conan esta sendo atacado...
-Conan recebeu 15.0 de dano! Vida atual: 85.0
+Conan sofreu 15 de dano, vida restante: 85
 Golpe devastador!
 
-5. Metodos especificos:
-Conan esta defendendo!
+3. So o guerreiro faz:
+Conan esta defendendo! Vida: 75
 O guerreiro esta berrando de raiva!
 
-=== FIM DO TESTE ===
+4. Guerreiro guardado como Personagem:
+Golpe devastador!
 ```
 
 ## Critérios de aceitação
 
-- [ ] `Guerreiro` chama `super(...)` no construtor e define a classe como "Guerreiro" sem receber por parâmetro
-- [ ] `atacar` do guerreiro NÃO duplica a lógica de reduzir vida (usa `super.atacar(dano)`)
-- [ ] Todas as sobrescritas com `@Override`
-- [ ] O item 4 do teste está feito e o comentário explica qual versão rodou e por quê
-- [ ] A vida nunca fica negativa (decida onde essa regra deve morar; dica: na mãe, uma vez só)
+- [ ] `npx tsc --noEmit` passa sem erros e o programa executa com `node`
+- [ ] O limite entre 0 e 100 está escrito uma única vez
+- [ ] `atacar` do guerreiro não repete a conta da vida
+- [ ] O campo da vida continua `private`
 
-## Dicas
+## Dica
 
-- Use `super()` no construtor da classe filha.
-- Use `super.metodo()` para chamar métodos da classe mãe.
-- O gabarito comentado está em [gabaritos/modulo-11/ex02-rpg](../../gabaritos/modulo-11/ex02-rpg/), só depois de tentar.
+`Math.min` e `Math.max` juntos prendem um número dentro de um intervalo.
+
+---
+
+Gabarito: [gabaritos/modulo-11/ex02-rpg/](../../gabaritos/modulo-11/ex02-rpg/), depois de tentar, não antes.
