@@ -66,13 +66,19 @@ Não comece pelo código.
 
 ```mermaid
 flowchart TD
-    A["1. Escolher o dominio e escrever<br>em 5 linhas o que o sistema faz"] --> B["2. Modelar: diagrama de classes<br>no papel ou em Mermaid"]
-    B --> C["3. Validar o modelo com o professor"]
-    C --> D["4. Implementar o model,<br>classe por classe, testando"]
-    D --> E["5. Implementar o menu"]
-    E --> F["6. Adicionar erros e validacoes"]
-    F --> G["7. Refatorar: repeticao e nomes"]
-    G --> H["8. Testar todos os fluxos e entregar"]
+    subgraph L1 [" "]
+        direction LR
+        A["1. Escolher o dominio e escrever<br>em 5 linhas o que o sistema faz"] --> B["2. Modelar: diagrama de classes<br>no papel ou em Mermaid"] --> C["3. Validar o modelo com o professor"]
+    end
+    subgraph L2 [" "]
+        direction LR
+        D["4. Implementar o model,<br>classe por classe, testando"] --> E["5. Implementar o menu"] --> F["6. Adicionar erros e validacoes"]
+    end
+    subgraph L3 [" "]
+        direction LR
+        G["7. Refatorar: repeticao e nomes"] --> H["8. Testar todos os fluxos e entregar"]
+    end
+    L1 --> L2 --> L3
 ```
 
 A fase 2 malfeita é a principal causa de projeto refeito na última semana. Um diagrama de 20 minutos economiza dias.

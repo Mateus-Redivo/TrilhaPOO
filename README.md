@@ -1,17 +1,12 @@
 # Programação Orientada a Objetos com TypeScript
 
-Bem-vindo! Este repositório é a trilha oficial da disciplina de POO. Ele foi organizado como uma **sequência de módulos**: cada módulo é uma aula autocontida, com teoria, exemplo comentado, exercícios e um checklist para você saber se está pronto para avançar.
+Bem-vindo! Este repositório é a trilha oficial da disciplina de **POO** com TypeScript. Ele foi organizado como uma **sequência de módulos**: cada módulo é uma aula autocontida, com teoria, exemplos, exercícios e um checklist para você saber se está pronto para avançar.
 
 A trilha ensina POO com **TypeScript**, executado direto pelo **Node.js** (versão LTS). Você vai trabalhar com uma regra simples em todos os módulos: **tipo primeiro**. Antes de escrever o código que faz o trabalho, você descreve os dados com tipos; só depois constrói as funções e as classes em cima deles.
 
-Nunca programou antes? Comece pelo [Guia do aluno](GUIA-DO-ALUNO.md).
+## Público-alvo
 
-## Como estudar com este repositório
-
-1. **Siga a ordem dos módulos.** Cada um assume que você concluiu o anterior.
-2. Em cada módulo, **leia o README primeiro** (a teoria), depois **execute o código de `exemplo/`** e só então **faça os exercícios** de `exercicios/`.
-3. Use o **checklist de auto-avaliação** no fim de cada módulo. Se algum item falhar, revise antes de seguir.
-4. Só consulte a pasta [gabaritos/](gabaritos/) **depois de tentar de verdade**. Errar tentando ensina mais do que ler a resposta.
+Estudantes de tecnologia e iniciantes em programação que queiram aprender POO de forma aplicada com TypeScript, além de quem deseja revisar os fundamentos com uma progressão organizada.
 
 ## Requisitos
 
@@ -23,9 +18,30 @@ Nunca programou antes? Comece pelo [Guia do aluno](GUIA-DO-ALUNO.md).
 
 O TypeScript (`tsc`) não precisa ser instalado à parte: o `npm install` na raiz do repositório já o traz. O passo a passo está no [Guia do aluno](GUIA-DO-ALUNO.md).
 
+**Conhecimento prévio:** nenhum. O [Guia do aluno](GUIA-DO-ALUNO.md) começa do zero.
+
+### Verificar e executar
+
+Na raiz do repositório:
+
+```bash
+npm install                  # Uma vez só
+npx tsc --noEmit             # Verifica os tipos (não executa nada)
+node caminho/do/arquivo.ts   # Executa um programa
+npm run verificar            # Verifica tudo e roda todos os programas de entrada
+```
+
+## Como estudar com este repositório
+
+1. **Siga a ordem dos módulos.** Cada módulo assume que você concluiu o anterior.
+2. Em cada módulo, **leia o README primeiro** (a teoria), depois **execute o código de `exemplo/`** e só então **faça os exercícios** de `exercicios/`.
+3. Use o **checklist de auto-avaliação** no fim de cada módulo. Se algum item falhar, revise antes de seguir.
+4. Só consulte a pasta [gabaritos/](gabaritos/) **depois de tentar de verdade**. Errar tentando ensina mais do que ler a resposta.
+5. Nunca programou antes? Comece pelo [Guia do aluno](GUIA-DO-ALUNO.md).
+
 ## A trilha de aprendizagem
 
-Os módulos estão agrupados em cinco fases. Na hora de revisar, procure primeiro a fase e depois o módulo:
+O fluxograma mostra a trilha inteira, agrupada por fase. Cada seta quer dizer "o que vem depois assume que você concluiu o anterior".
 
 ```mermaid
 flowchart TD
@@ -57,31 +73,27 @@ flowchart TD
     F --> P --> D --> R --> C
 ```
 
-| Módulo | Tema | O que você vai aprender | Situação |
-| --- | --- | --- | --- |
-| [00](modulo-00-preparacao/) | Preparação do ambiente | Instalar o Node, verificar com `tsc`, executar com `node` | Pronto |
-| [01](modulo-01-tipos/) | Tipos | `string`, `number`, `boolean`, listas, `interface`, união literal, `types/` e `import type` | Pronto |
-| [02](modulo-02-por-que-poo/) | Por que POO? | O problema que a orientação a objetos resolve, comparando o procedural bem escrito com a classe | Pronto |
-| [03](modulo-03-classes-e-objetos/) | Classes e objetos | Classe, objeto, atributo, método, construtor, `this` | Pronto |
-| [04](modulo-04-construtores-e-sobrecarga/) | Construtores e sobrecarga | Valores padrão, assinaturas de sobrecarga e métodos estáticos de fábrica | Pronto |
-| [05](modulo-05-encapsulamento/) | Encapsulamento | `private` e `#campo`, `get`/`set`, propriedade só de leitura, `toString()` | Pronto |
-| [06](modulo-06-validacao-e-integridade/) | Validação e integridade | Recusar valores inválidos (inclusive `NaN`), construtor que valida | Pronto |
-| [07](modulo-07-static-e-classes-utilitarias/) | static e classes utilitárias | Membros `static`, `static readonly`, classes utilitárias e `as const` | Pronto |
-| [08](modulo-08-colecoes/) | Coleções | Listas tipadas, `find` e `filter`, listas `readonly`, `Map` e `Set` | Pronto |
-| [09](modulo-09-entrada-e-menus/) | Entrada de dados e menus | `readline` com `async`/`await`, conversão de texto, menus e cadastro em memória | Pronto |
-| [10](modulo-10-igualdade-de-objetos/) | Igualdade de objetos | Referências, `===`, comparação por identidade, `Map` por chave e tipagem estrutural | Pronto |
-| [11](modulo-11-heranca/) | Herança | `extends`, `super`, `override` e `protected` | Pronto |
-| [12](modulo-12-sobrescrita-e-polimorfismo/) | Sobrescrita e polimorfismo | Polimorfismo, ligação dinâmica, estreitamento com `instanceof` e união discriminada | Pronto |
-| [13](modulo-13-abstracao/) | Abstração | `abstract`, programar contra o tipo geral e `reduce` | Pronto |
-| [14](modulo-14-interfaces/) | Interfaces | `interface`, `implements`, formato contra nome e quando usar `type` | Pronto |
-| [15](modulo-15-excecoes/) | Exceções | `throw`, `try`/`catch`/`finally`, erros próprios, `unknown` no `catch` e `cause` | Pronto |
-| [16](modulo-16-refatoracao/) | Refatoração | Extração de função e de classe, `tsc` como rede de segurança e `Record` | Pronto |
-| [17](modulo-17-estudo-de-caso-banco/) | Estudo de caso: banco | Leitura crítica de um sistema completo e como estendê-lo | Pronto |
-| [18](modulo-18-projeto-integrador/) | Projeto integrador | Você constrói seu próprio sistema, do zero | Pronto |
-
-## Revisões
-
-Cada fase tem uma [revisão](revisoes/README.md) com três exercícios que misturam o que os módulos dela ensinaram. Não são pré-requisito de nenhum módulo.
+| Módulo | Tema | O que você vai aprender |
+| --- | --- | --- |
+| [00](modulo-00-preparacao/) | Preparação do ambiente | Instalar o Node, verificar com `tsc`, executar com `node` |
+| [01](modulo-01-tipos/) | Tipos | `string`, `number`, `boolean`, listas, `interface`, união literal, `types/` e `import type` |
+| [02](modulo-02-por-que-poo/) | Por que POO? | O problema que a orientação a objetos resolve, comparando o procedural bem escrito com a classe |
+| [03](modulo-03-classes-e-objetos/) | Classes e objetos | Classe, objeto, atributo, método, construtor, `this` |
+| [04](modulo-04-construtores-e-sobrecarga/) | Construtores e sobrecarga | Valores padrão, assinaturas de sobrecarga e métodos estáticos de fábrica |
+| [05](modulo-05-encapsulamento/) | Encapsulamento | `private` e `#campo`, `get`/`set`, propriedade só de leitura, `toString()` |
+| [06](modulo-06-validacao-e-integridade/) | Validação e integridade | Recusar valores inválidos (inclusive `NaN`), construtor que valida |
+| [07](modulo-07-static-e-classes-utilitarias/) | static e classes utilitárias | Membros `static`, `static readonly`, classes utilitárias e `as const` |
+| [08](modulo-08-colecoes/) | Coleções | Listas tipadas, `find` e `filter`, listas `readonly`, `Map` e `Set` |
+| [09](modulo-09-entrada-e-menus/) | Entrada de dados e menus | `readline` com `async`/`await`, conversão de texto, menus e cadastro em memória |
+| [10](modulo-10-igualdade-de-objetos/) | Igualdade de objetos | Referências, `===`, comparação por identidade, `Map` por chave e tipagem estrutural |
+| [11](modulo-11-heranca/) | Herança | `extends`, `super`, `override` e `protected` |
+| [12](modulo-12-sobrescrita-e-polimorfismo/) | Sobrescrita e polimorfismo | Polimorfismo, ligação dinâmica, estreitamento com `instanceof` e união discriminada |
+| [13](modulo-13-abstracao/) | Abstração | `abstract`, programar contra o tipo geral e `reduce` |
+| [14](modulo-14-interfaces/) | Interfaces | `interface`, `implements`, formato contra nome e quando usar `type` |
+| [15](modulo-15-excecoes/) | Exceções | `throw`, `try`/`catch`/`finally`, erros próprios, `unknown` no `catch` e `cause` |
+| [16](modulo-16-refatoracao/) | Refatoração | Extração de função e de classe, `tsc` como rede de segurança e `Record` |
+| [17](modulo-17-estudo-de-caso-banco/) | Estudo de caso: banco | Leitura crítica de um sistema completo e como estendê-lo |
+| [18](modulo-18-projeto-integrador/) | Projeto integrador | Você constrói seu próprio sistema, do zero |
 
 ## Os 4 pilares da POO e onde eles aparecem
 
@@ -93,6 +105,10 @@ A orientação a objetos se apoia em quatro ideias centrais. Elas são apresenta
 | Herança | Classes podem reaproveitar e especializar outras classes | 11 |
 | Polimorfismo | O mesmo comando se comporta diferente conforme o objeto real | 12, 14 |
 | Abstração | Modelar só o que importa do problema, escondendo detalhes | 02, 13, 14 |
+
+## Revisões
+
+Cada fase tem uma [revisão](revisoes/README.md) com três exercícios que misturam o que foi ensinado nela. Não são pré-requisito de nenhum módulo.
 
 ## Estrutura de cada módulo
 
@@ -110,17 +126,6 @@ modulo-XX-nome/
 
 Essa separação em pastas (`types`, `model`, `util`, `exception`, `app`) é uma convenção usada em todos os módulos e muito parecida com a que você encontrará em projetos profissionais. Ela também segue a receita da trilha: **tipos primeiro**, depois o código que os usa, por último o programa que executa tudo.
 
-## Verificar e executar
-
-Na raiz do repositório:
-
-```bash
-npm install                  # Uma vez só
-npx tsc --noEmit             # Verifica os tipos (não executa nada)
-node caminho/do/arquivo.ts   # Executa um programa
-npm run verificar            # Verifica tudo e roda todos os programas de entrada
-```
-
 ## Material de apoio
 
 - [GUIA-DO-ALUNO.md](GUIA-DO-ALUNO.md): como instalar tudo e como verificar e executar os projetos.
@@ -128,10 +133,6 @@ npm run verificar            # Verifica tudo e roda todos os programas de entrad
 - [material-apoio/resumo-sintaxe.md](material-apoio/resumo-sintaxe.md): cola rápida da sintaxe TypeScript usada nos módulos.
 - [material-apoio/rubrica-avaliacao.md](material-apoio/rubrica-avaliacao.md): como os exercícios são avaliados.
 - [gabaritos/](gabaritos/): resoluções comentadas dos exercícios (use com responsabilidade).
-
-## Público-alvo
-
-Estudantes de tecnologia e iniciantes em programação que queiram aprender POO de forma aplicada com TypeScript, além de quem deseja revisar os fundamentos com uma progressão organizada.
 
 ## Licença
 
