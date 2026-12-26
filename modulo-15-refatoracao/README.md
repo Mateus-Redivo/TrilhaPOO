@@ -150,6 +150,8 @@ Experimente: mude a nota de corte para 7.0 nas duas versões e conte quantas lin
 | Criar classes para tudo (`CalculadoraDeMedia`, `ImpressoraDeBoletim`...) | Fragmentação excessiva; comece pelo que os dados pedem |
 | Refatorar sem rodar o programa antes | Sem a saída original anotada, você não tem como saber se preservou o comportamento |
 
+Este módulo fecha a fase Robustez. Antes de seguir, vale fazer a [revisão da fase](../revisoes/README.md), que mistura o que ela ensinou.
+
 ---
 
 Anterior: [Módulo 14](../modulo-14-excecoes/) | Próximo: [Módulo 16 — Estudo de caso: banco](../modulo-16-estudo-de-caso-banco/)

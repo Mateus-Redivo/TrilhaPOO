@@ -77,6 +77,10 @@ flowchart TD
 | [16](modulo-16-estudo-de-caso-banco/) | Estudo de caso: banco | Um sistema completo que integra tudo que foi visto |
 | [17](modulo-17-projeto-integrador/) | Projeto integrador | Você constrói seu próprio sistema, do zero |
 
+## Revisões
+
+Cada fase tem uma [revisão](revisoes/README.md) com três exercícios que misturam o que os módulos dela ensinaram. Não são pré-requisito de nenhum módulo.
+
 ## Os 4 pilares da POO e onde eles aparecem
 
 A orientação a objetos se apoia em quatro ideias centrais. Elas são apresentadas aos poucos, sempre com código:

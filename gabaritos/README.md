@@ -50,6 +50,11 @@ Exercícios de leitura/análise (sem código para escrever do zero) têm gabarit
 | [15 — Refatoração](../modulo-15-refatoracao/) | [ex01-recibo-de-compra](modulo-15/ex01-recibo-de-compra/) · [ex02-refatorar-farmacia](modulo-15/ex02-refatorar-farmacia/) · [ex03-eliminando-a-escada-de-if](modulo-15/ex03-eliminando-a-escada-de-if/) |
 | [16 — Estudo de caso: banco](../modulo-16-estudo-de-caso-banco/) | ex01 sem gabarito (de propósito) · [ex02-polimorfismo](modulo-16/ex02-polimorfismo/) · [ex03-excecoes](modulo-16/ex03-excecoes/) |
 | [17 — Projeto integrador](../modulo-17-projeto-integrador/) | sem gabarito (é o projeto final, sua vez de criar do zero) |
+| [Revisão: Fundamentos](../revisoes/README.md) | [ex01-ficha-do-filme](revisoes/fundamentos/ex01-ficha-do-filme/) · [ex02-lugares-da-sala](revisoes/fundamentos/ex02-lugares-da-sala/) · [ex03-a-sessao](revisoes/fundamentos/ex03-a-sessao/) |
+| [Revisão: Objetos bem protegidos](../revisoes/README.md) | [ex01-o-ingresso](revisoes/objetos-protegidos/ex01-o-ingresso/) · [ex02-cartao-fidelidade](revisoes/objetos-protegidos/ex02-cartao-fidelidade/) · [ex03-a-bomboniere](revisoes/objetos-protegidos/ex03-a-bomboniere/) |
+| [Revisão: Dados e interação](../revisoes/README.md) | [ex01-o-catalogo](revisoes/dados-e-interacao/ex01-o-catalogo/) · [ex02-mapa-de-poltronas](revisoes/dados-e-interacao/ex02-mapa-de-poltronas/) · [ex03-o-balcao](revisoes/dados-e-interacao/ex03-o-balcao/) |
+| [Revisão: Reuso e contratos](../revisoes/README.md) | [ex01-tipos-de-ingresso](revisoes/reuso-e-contratos/ex01-tipos-de-ingresso/) · [ex02-formas-de-pagamento](revisoes/reuso-e-contratos/ex02-formas-de-pagamento/) · [ex03-a-programacao](revisoes/reuso-e-contratos/ex03-a-programacao/) |
+| [Revisão: Robustez](../revisoes/README.md) | [ex01-venda-que-reclama](revisoes/robustez/ex01-venda-que-reclama/) · [ex02-a-bilheteria-repetida](revisoes/robustez/ex02-a-bilheteria-repetida/) · [ex03-o-caixa-do-cinema](revisoes/robustez/ex03-o-caixa-do-cinema/) |
 
 Todo módulo de conteúdo (02 a 16) tem exatamente 3 exercícios, em ordem crescente de dificuldade (fixação → aplicação → desafio). Os módulos 00 e 01 também têm 3, adaptados ao início da trilha. O módulo 17 não tem exercícios próprios: ele é, inteiro, o exercício final.
 

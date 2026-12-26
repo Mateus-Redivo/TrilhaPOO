@@ -127,6 +127,8 @@ Experimente: tente escrever `new Validacoes()` em algum lugar do código. Leia a
 | Esquecer o `final` numa constante que nunca deveria mudar | Nada impede outro código de reatribuir o valor depois |
 | Tentar `new Validacoes()` | Erro de compilação: o construtor é privado de propósito |
 
+Este módulo fecha a fase Objetos bem protegidos. Antes de seguir, vale fazer a [revisão da fase](../revisoes/README.md), que mistura o que ela ensinou.
+
 ---
 
 Anterior: [Módulo 05](../modulo-05-validacao-e-integridade/) | Próximo: [Módulo 07 — Coleções](../modulo-07-colecoes/)

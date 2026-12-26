@@ -84,6 +84,8 @@ Experimente: comente as sobrescritas de `equals`/`hashCode` em `Aluno.java`, rec
 | Sobrescrever `equals` e esquecer `hashCode` | Contrato quebrado: o objeto se perde em `HashSet`/`HashMap` |
 | Comparar `o.getClass() != this.getClass()` esquecido | Sem essa checagem, `equals` pode aceitar comparar com um tipo totalmente diferente |
 
+Este módulo fecha a fase Dados e interação. Antes de seguir, vale fazer a [revisão da fase](../revisoes/README.md), que mistura o que ela ensinou.
+
 ---
 
 Anterior: [Módulo 08](../modulo-08-scanner-e-menus/) | Próximo: [Módulo 10 — Herança](../modulo-10-heranca/)

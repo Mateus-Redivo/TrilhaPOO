@@ -124,6 +124,8 @@ Experimente: apague o método `calcularPagamento()` de `FuncionarioClt` e compil
 | Colocar atributos de instância na interface | Interfaces só têm constantes (`public static final`); estado fica nas classes |
 | Usar `extends` para interface em classe | Classe usa `implements`; `extends` entre interfaces existe, mas é outra história |
 
+Este módulo fecha a fase Reuso e contratos. Antes de seguir, vale fazer a [revisão da fase](../revisoes/README.md), que mistura o que ela ensinou.
+
 ---
 
 Anterior: [Módulo 12](../modulo-12-abstracao/) | Próximo: [Módulo 14 — Exceções](../modulo-14-excecoes/)

@@ -116,6 +116,8 @@ Roteiro de leitura sugerido:
 | Criar um construtor com retorno (`public void Pessoa(...)`) | Com `void` deixa de ser construtor e vira um método comum que nunca é chamado |
 | Imprimir o objeto com `System.out.println(pessoa)` | Aparece algo como `model.Pessoa@1b6d3586`. É o comportamento padrão do Java sem `toString()` sobrescrito, não um bug. Você resolve isso no [módulo 04](../modulo-04-encapsulamento/) |
 
+Este módulo fecha a fase Fundamentos. Antes de seguir, vale fazer a [revisão da fase](../revisoes/README.md), que mistura o que ela ensinou.
+
 ---
 
 Anterior: [Módulo 01](../modulo-01-por-que-poo/) | Próximo: [Módulo 03 — Construtores e sobrecarga](../modulo-03-construtores-e-sobrecarga/)
