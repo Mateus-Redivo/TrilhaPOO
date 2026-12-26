@@ -1,15 +1,10 @@
 # Programação Orientada a Objetos com Java
 
-Bem-vindo! Este repositório é a trilha oficial da disciplina de POO. Ele foi organizado como uma **sequência de módulos**: cada módulo é uma aula autocontida, com teoria, exemplo comentado, exercícios e um checklist para você saber se está pronto para avançar.
+Bem-vindo! Este repositório é a trilha oficial da disciplina de **POO** com Java. Ele foi organizado como uma **sequência de módulos**: cada módulo é uma aula autocontida, com teoria, exemplos, exercícios e um checklist para você saber se está pronto para avançar.
 
-Nunca programou antes? Comece pelo [Guia do aluno](GUIA-DO-ALUNO.md).
+## Público-alvo
 
-## Como estudar com este repositório
-
-1. **Siga a ordem dos módulos.** Cada um assume que você concluiu o anterior.
-2. Em cada módulo, **leia o README primeiro** (a teoria), depois **execute o código de `exemplo/`** e só então **faça os exercícios** de `exercicios/`.
-3. Use o **checklist de auto-avaliação** no fim de cada módulo. Se algum item falhar, revise antes de seguir.
-4. Só consulte a pasta [gabaritos/](gabaritos/) **depois de tentar de verdade**. Errar tentando ensina mais do que ler a resposta.
+Estudantes de tecnologia e iniciantes em Java que queiram aprender POO de forma aplicada, além de quem deseja revisar os fundamentos com uma progressão organizada.
 
 ## Requisitos
 
@@ -22,9 +17,19 @@ O código da trilha funciona a partir do JDK 17. Os quadros **Novidade do Java**
 
 O passo a passo de instalação está no [Guia do aluno](GUIA-DO-ALUNO.md).
 
+**Conhecimento prévio:** nenhum. O [Guia do aluno](GUIA-DO-ALUNO.md) começa do zero.
+
+## Como estudar com este repositório
+
+1. **Siga a ordem dos módulos.** Cada módulo assume que você concluiu o anterior.
+2. Em cada módulo, **leia o README primeiro** (a teoria), depois **execute o código de `exemplo/`** e só então **faça os exercícios** de `exercicios/`.
+3. Use o **checklist de auto-avaliação** no fim de cada módulo. Se algum item falhar, revise antes de seguir.
+4. Só consulte a pasta [gabaritos/](gabaritos/) **depois de tentar de verdade**. Errar tentando ensina mais do que ler a resposta.
+5. Nunca programou antes? Comece pelo [Guia do aluno](GUIA-DO-ALUNO.md).
+
 ## A trilha de aprendizagem
 
-Os módulos estão agrupados em cinco fases. Na hora de revisar, procure primeiro a fase e depois o módulo:
+O fluxograma mostra a trilha inteira, agrupada por fase. Cada seta quer dizer "o que vem depois assume que você concluiu o anterior".
 
 ```mermaid
 flowchart TD
@@ -77,10 +82,6 @@ flowchart TD
 | [16](modulo-16-estudo-de-caso-banco/) | Estudo de caso: banco | Um sistema completo que integra tudo que foi visto |
 | [17](modulo-17-projeto-integrador/) | Projeto integrador | Você constrói seu próprio sistema, do zero |
 
-## Revisões
-
-Cada fase tem uma [revisão](revisoes/README.md) com três exercícios que misturam o que os módulos dela ensinaram. Não são pré-requisito de nenhum módulo.
-
 ## Os 4 pilares da POO e onde eles aparecem
 
 A orientação a objetos se apoia em quatro ideias centrais. Elas são apresentadas aos poucos, sempre com código:
@@ -91,6 +92,10 @@ A orientação a objetos se apoia em quatro ideias centrais. Elas são apresenta
 | Herança | Classes podem reaproveitar e especializar outras classes | 10 |
 | Polimorfismo | O mesmo comando se comporta diferente conforme o objeto real | 11, 13 |
 | Abstração | Modelar só o que importa do problema, escondendo detalhes | 01, 12, 13 |
+
+## Revisões
+
+Cada fase tem uma [revisão](revisoes/README.md) com três exercícios que misturam o que foi ensinado nela. Não são pré-requisito de nenhum módulo.
 
 ## Estrutura de cada módulo
 
@@ -114,10 +119,6 @@ Essa separação em pacotes (`model`, `app`, `util`, `exception`) é uma conven�
 - [material-apoio/resumo-sintaxe.md](material-apoio/resumo-sintaxe.md): cola rápida da sintaxe Java usada nos módulos.
 - [material-apoio/rubrica-avaliacao.md](material-apoio/rubrica-avaliacao.md): como os exercícios são avaliados.
 - [gabaritos/](gabaritos/): resoluções comentadas dos exercícios (use com responsabilidade).
-
-## Público-alvo
-
-Estudantes de tecnologia e iniciantes em Java que queiram aprender POO de forma aplicada, além de quem deseja revisar os fundamentos com uma progressão organizada.
 
 ## Licença
 
