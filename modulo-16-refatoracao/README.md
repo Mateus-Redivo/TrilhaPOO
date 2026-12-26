@@ -181,6 +181,8 @@ Cada exercício parte de um código que já funciona. Copie-o para `minhas-soluc
 | Criar classe para tudo | Fragmentação. Comece pelo que os dados pedem |
 | Calar o `tsc` com `any` ou `as` durante a mudança | A rede some justamente quando você precisa dela |
 
+Este módulo fecha a fase Robustez. Antes de seguir, vale fazer a [revisão da fase](../revisoes/README.md), que mistura o que ela ensinou.
+
 ---
 
 Anterior: [Módulo 15 — Exceções](../modulo-15-excecoes/) | Próximo: [Módulo 17 — Estudo de caso: banco](../modulo-17-estudo-de-caso-banco/)

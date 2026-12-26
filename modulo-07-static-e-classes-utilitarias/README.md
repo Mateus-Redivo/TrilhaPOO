@@ -212,6 +212,8 @@ Crie cada solução em `minhas-solucoes/modulo-07/exNN/`.
 | Esquecer o `as const` | O `tsc` entende os valores como `string`, e o tipo deixa de limitar |
 | Repetir o número da constante em outro ponto | Quando a regra mudar, uma das cópias fica para trás |
 
+Este módulo fecha a fase Objetos bem protegidos. Antes de seguir, vale fazer a [revisão da fase](../revisoes/README.md), que mistura o que ela ensinou.
+
 ---
 
 Anterior: [Módulo 06 — Validação e integridade](../modulo-06-validacao-e-integridade/) | Próximo: [Módulo 08 — Coleções](../modulo-08-colecoes/)

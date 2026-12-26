@@ -144,6 +144,8 @@ Crie cada solução em `minhas-solucoes/modulo-10/exNN/`.
 | Copiar com `{ ...objeto }` e chamar um método | O resultado não é da classe |
 | Alterar um objeto recebido sem querer alterar o original | A função recebeu a referência, não uma cópia |
 
+Este módulo fecha a fase Dados e interação. Antes de seguir, vale fazer a [revisão da fase](../revisoes/README.md), que mistura o que ela ensinou.
+
 ---
 
 Anterior: [Módulo 09 — Entrada de dados e menus](../modulo-09-entrada-e-menus/) | Próximo: [Módulo 11 — Herança](../modulo-11-heranca/)

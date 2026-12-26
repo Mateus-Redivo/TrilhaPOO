@@ -186,6 +186,8 @@ Crie cada solução em `minhas-solucoes/modulo-03/exNN/`, com as pastas `model/`
 | Declarar `let p: Pessoa;` e não fazer `new` | Variável sem objeto: `TS2454` no `tsc`. Sem o `tsc` no caminho, a execução quebra com `TypeError: Cannot read properties of undefined` |
 | Imprimir o objeto com `console.log(pessoa)` | Aparece `Pessoa { nome: 'Maria', idade: 30, altura: 1.65 }`: o Node mostra os campos, não é um bug. Já `${pessoa}` num texto vira `[object Object]`. Você resolve isso no [módulo 05](../modulo-05-encapsulamento/) |
 
+Este módulo fecha a fase Fundamentos. Antes de seguir, vale fazer a [revisão da fase](../revisoes/README.md), que mistura o que ela ensinou.
+
 ---
 
 Anterior: [Módulo 02 — Por que POO?](../modulo-02-por-que-poo/) | Próximo: [Módulo 04 — Construtores e sobrecarga](../modulo-04-construtores-e-sobrecarga/)

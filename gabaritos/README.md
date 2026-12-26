@@ -51,6 +51,11 @@ Exercícios de leitura/análise (sem código para escrever do zero) têm gabarit
 | [16 — Refatoração](../modulo-16-refatoracao/) | [ex01-recibo-de-compra](modulo-16/ex01-recibo-de-compra/) · [ex02-refatorar-farmacia](modulo-16/ex02-refatorar-farmacia/) · [ex03-eliminando-a-escada-de-if](modulo-16/ex03-eliminando-a-escada-de-if/) |
 | [17 — Estudo de caso: banco](../modulo-17-estudo-de-caso-banco/) | [ex02-polimorfismo](modulo-17/ex02-polimorfismo/) · [ex03-excecoes](modulo-17/ex03-excecoes/) |
 | [18 — Projeto integrador](../modulo-18-projeto-integrador/) | Não tem gabarito, de propósito. |
+| [Revisão: Fundamentos](../revisoes/README.md) | [ex01-ficha-da-obra](revisoes/fundamentos/ex01-ficha-da-obra/) · [ex02-sala-do-museu](revisoes/fundamentos/ex02-sala-do-museu/) · [ex03-visita-guiada](revisoes/fundamentos/ex03-visita-guiada/) |
+| [Revisão: Objetos bem protegidos](../revisoes/README.md) | [ex01-o-ingresso](revisoes/objetos-protegidos/ex01-o-ingresso/) · [ex02-passe-anual](revisoes/objetos-protegidos/ex02-passe-anual/) · [ex03-loja-do-museu](revisoes/objetos-protegidos/ex03-loja-do-museu/) |
+| [Revisão: Dados e interação](../revisoes/README.md) | [ex01-o-acervo](revisoes/dados-e-interacao/ex01-o-acervo/) · [ex02-agendamentos](revisoes/dados-e-interacao/ex02-agendamentos/) · [ex03-o-balcao](revisoes/dados-e-interacao/ex03-o-balcao/) |
+| [Revisão: Reuso e contratos](../revisoes/README.md) | [ex01-tipos-de-entrada](revisoes/reuso-e-contratos/ex01-tipos-de-entrada/) · [ex02-o-que-cada-espaco-faz](revisoes/reuso-e-contratos/ex02-o-que-cada-espaco-faz/) · [ex03-programacao-do-dia](revisoes/reuso-e-contratos/ex03-programacao-do-dia/) |
+| [Revisão: Robustez](../revisoes/README.md) | [ex01-reserva-que-reclama](revisoes/robustez/ex01-reserva-que-reclama/) · [ex02-a-bilheteria-repetida](revisoes/robustez/ex02-a-bilheteria-repetida/) · [ex03-o-caixa-do-museu](revisoes/robustez/ex03-o-caixa-do-museu/) |
 
 Todo módulo de conteúdo tem exatamente 3 exercícios, em ordem crescente de dificuldade (fixação → aplicação → desafio). O módulo 18 não tem exercícios próprios: ele é, inteiro, o exercício final.
 

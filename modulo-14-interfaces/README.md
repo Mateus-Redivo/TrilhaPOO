@@ -162,6 +162,8 @@ Crie cada solução em `minhas-solucoes/modulo-14/exNN/`.
 | Esperar que `implements` traga código pronto | Interface não tem corpo. Herança de código é com `extends` |
 | Importar a interface sem `type` | Com `verbatimModuleSyntax`, tipos usam `import type` |
 
+Este módulo fecha a fase Reuso e contratos. Antes de seguir, vale fazer a [revisão da fase](../revisoes/README.md), que mistura o que ela ensinou.
+
 ---
 
 Anterior: [Módulo 13 — Abstração](../modulo-13-abstracao/) | Próximo: [Módulo 15 — Exceções](../modulo-15-excecoes/)
